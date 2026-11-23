@@ -200,12 +200,12 @@ class _CustomAlertSignupDailogWidgetState
                       FFButtonWidget(
                         onPressed: () async {
                           logFirebaseEvent(
-                              'CUSTOM_ALERT_SIGNUP_DAILOG_SIGN_UP_BTN_O');
+                              'CUSTOM_ALERT_SIGNUP_DAILOG_SIGN_IN_BTN_O');
                           logFirebaseEvent('Button_navigate_to');
 
                           context.pushNamed(LoginScreenWidget.routeName);
                         },
-                        text: 'SIGN UP',
+                        text: 'SIGN IN',
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(

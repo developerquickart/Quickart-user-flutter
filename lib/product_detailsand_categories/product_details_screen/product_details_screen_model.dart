@@ -2,6 +2,7 @@ import '/backend/api_requests/api_calls.dart';
 import '/components/custom_alert_dailog/custom_alert_dailog_widget.dart';
 import '/components/empty_data_two_line_component/empty_data_two_line_component_widget.dart';
 import '/components/similar_pproduct/similar_pproduct_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -60,6 +61,12 @@ class ProductDetailsScreenModel
   dynamic selectedVariantDataJson;
 
   bool isLoaderIndicator = false;
+
+  String surgeCharge = 'surge_charge';
+
+  String cashback = 'cashback';
+
+  String discount = 'discount';
 
   ///  State fields for stateful widgets in this page.
 

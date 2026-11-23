@@ -2,6 +2,7 @@ import '/backend/api_requests/api_calls.dart';
 import '/components/custom_alert_dailog/custom_alert_dailog_widget.dart';
 import '/components/empty_data_two_line_component/empty_data_two_line_component_widget.dart';
 import '/components/similar_pproduct/similar_pproduct_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -64,18 +65,19 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
   @override
   void initState() {
     super.initState();
+    _model = createModel(context, () => ProductDetailsScreenModel());
     WidgetsBinding.instance.addObserver(this);
     _reloadPage();
   }
 
   @override
   void dispose() {
-    _model.dispose();
     WidgetsBinding.instance.removeObserver(this);
+
     super.dispose();
   }
 
-  //Page Load bacome in foreground...G1
+//Page Load bacome in foreground...G1
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
@@ -88,8 +90,6 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
   void _reloadPage() {
     setState(() {
       //Add initstate code
-      _model = createModel(context, () => ProductDetailsScreenModel());
-
       logFirebaseEvent('screen_view',
           parameters: {'screen_name': 'product_details_screen'});
       // On page load action.
@@ -166,7 +166,10 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
     return FutureBuilder<ApiCallResponse>(
       future: (_model.apiRequestCompleter ??= Completer<ApiCallResponse>()
             ..complete(QuickartGroup.productDetailCall.call(
-              storeID: FFAppState().storeID,
+              storeID: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.store_id''',
+              ).toString(),
               userID: FFAppState().userID,
               productID: widget!.id != null
                   ? valueOrDefault<String>(
@@ -175,6 +178,10 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                     )
                   : FFAppState().productID,
               platform: isiOS ? 'ios' : 'android',
+              zoneID: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.store_id''',
+              ).toString(),
             )))
           .future,
       builder: (context, snapshot) {
@@ -217,9 +224,8 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                   FFAppState().isSubcribeCartVisible = false;
                   safeSetState(() {});
                   if (FFAppState().isUserLogin == true) {
-                    logFirebaseEvent('IconButton_navigate_to');
-
-                    context.pushNamed(DashboardScreenWidget.routeName);
+                    logFirebaseEvent('IconButton_navigate_back');
+                    context.safePop();
                   } else {
                     logFirebaseEvent('IconButton_navigate_to');
 
@@ -785,6 +791,46 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                               safeSetState(
                                                                   () {});
                                                               logFirebaseEvent(
+                                                                  'Icon_custom_action');
+                                                              await actions
+                                                                  .facebookEventClass(
+                                                                getJsonField(
+                                                                  productDetailsScreenProductDetailResponse
+                                                                      .jsonBody,
+                                                                  r'''$.detail.product_id''',
+                                                                ).toString(),
+                                                                getJsonField(
+                                                                  productDetailsScreenProductDetailResponse
+                                                                      .jsonBody,
+                                                                  r'''$.detail.product_name''',
+                                                                ).toString(),
+                                                                '0',
+                                                                functions
+                                                                    .stringToDouble(
+                                                                        getJsonField(
+                                                                  productDetailsScreenProductDetailResponse
+                                                                      .jsonBody,
+                                                                  r'''$.detail.price''',
+                                                                ).toString()),
+                                                                0,
+                                                                functions
+                                                                    .stringToDouble(
+                                                                        getJsonField(
+                                                                  productDetailsScreenProductDetailResponse
+                                                                      .jsonBody,
+                                                                  r'''$.detail.mrp''',
+                                                                ).toString()),
+                                                                'productShare',
+                                                                FFAppState()
+                                                                    .emptyJson,
+                                                                '0',
+                                                                FFAppState()
+                                                                    .userID,
+                                                                '0',
+                                                                '0',
+                                                                '0',
+                                                              );
+                                                              logFirebaseEvent(
                                                                   'Icon_share');
                                                               await Share.share(
                                                                 'Product details: https://www.quickart.ae/product-details?id=${FFAppState().productID}',
@@ -874,8 +920,11 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     userid: FFAppState()
                                                                         .userID,
                                                                     storeID:
-                                                                        FFAppState()
-                                                                            .storeID,
+                                                                        getJsonField(
+                                                                      FFAppState()
+                                                                          .zoneInfo,
+                                                                      r'''$.store_id''',
+                                                                    ).toString(),
                                                                     varientID:
                                                                         getJsonField(
                                                                       productDetailsScreenProductDetailResponse
@@ -1072,8 +1121,11 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     userid: FFAppState()
                                                                         .userID,
                                                                     storeID:
-                                                                        FFAppState()
-                                                                            .storeID,
+                                                                        getJsonField(
+                                                                      FFAppState()
+                                                                          .zoneInfo,
+                                                                      r'''$.store_id''',
+                                                                    ).toString(),
                                                                     varientID:
                                                                         getJsonField(
                                                                       productDetailsScreenProductDetailResponse
@@ -1992,8 +2044,17 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                           true) {
                                         return Row(
                                           mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment: ((FFAppConstants
+                                                          .quickAvailability ==
+                                                      getJsonField(
+                                                        productDetailsScreenProductDetailResponse
+                                                            .jsonBody,
+                                                        r'''$.detail.availability''',
+                                                      ).toString()
+                                                  ? FFMainAxisAlignment.start
+                                                  : FFMainAxisAlignment
+                                                      .spaceBetween))
+                                              .flutterValue,
                                           children: [
                                             Builder(
                                               builder: (context) {
@@ -2022,8 +2083,9 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                       mainAxisSize:
                                                           MainAxisSize.max,
                                                       mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceEvenly,
+                                                          (FFMainAxisAlignment
+                                                                  .spaceEvenly)
+                                                              .flutterValue,
                                                       children: [
                                                         Builder(
                                                           builder: (context) {
@@ -2072,53 +2134,101 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                       () async {
                                                                     logFirebaseEvent(
                                                                         'PRODUCT_DETAILS_SCREEN_Container_n8y2nz4');
-                                                                    logFirebaseEvent(
-                                                                        'Container_navigate_to');
+                                                                    if (getJsonField(
+                                                                          FFAppState()
+                                                                              .appInfo,
+                                                                          r'''$.user_type''',
+                                                                        ) ==
+                                                                        null) {
+                                                                      logFirebaseEvent(
+                                                                          'Container_navigate_to');
 
-                                                                    context.pushNamed(
-                                                                        CartSubscriptionScreenWidget
-                                                                            .routeName);
+                                                                      context.pushNamed(
+                                                                          CartSubscriptionScreenWidget
+                                                                              .routeName);
 
-                                                                    logFirebaseEvent(
-                                                                        'Container_update_app_state');
-                                                                    FFAppState()
-                                                                            .categoryName =
-                                                                        'sub';
-                                                                    safeSetState(
-                                                                        () {});
-                                                                    logFirebaseEvent(
-                                                                        'Container_custom_action');
-                                                                    await actions
-                                                                        .facebookEventClass(
+                                                                      logFirebaseEvent(
+                                                                          'Container_update_app_state');
                                                                       FFAppState()
-                                                                          .userID,
-                                                                      ' ',
-                                                                      ' ',
-                                                                      FFAppState()
-                                                                          .cartTotalPrice,
-                                                                      FFAppState()
-                                                                          .cartTotalCount,
-                                                                      0.0,
-                                                                      'cart',
-                                                                      FFAppState()
-                                                                          .emptyJson,
-                                                                      'subscription cart',
-                                                                      ' ',
-                                                                      ' ',
-                                                                      ' ',
-                                                                      ' ',
-                                                                    );
-                                                                    logFirebaseEvent(
-                                                                        'Container_google_analytics_event');
-                                                                    logFirebaseEvent(
-                                                                      'Navigation',
-                                                                      parameters: {
-                                                                        'Screen Name':
-                                                                            'Product Detail Screen',
-                                                                        'Navigate To':
-                                                                            'Subscription Cart Screen',
-                                                                      },
-                                                                    );
+                                                                              .categoryName =
+                                                                          'sub';
+                                                                      safeSetState(
+                                                                          () {});
+                                                                      logFirebaseEvent(
+                                                                          'Container_custom_action');
+                                                                      await actions
+                                                                          .facebookEventClass(
+                                                                        FFAppState()
+                                                                            .userID,
+                                                                        ' ',
+                                                                        ' ',
+                                                                        FFAppState()
+                                                                            .cartTotalPrice,
+                                                                        FFAppState()
+                                                                            .cartTotalCount,
+                                                                        0.0,
+                                                                        'cart',
+                                                                        FFAppState()
+                                                                            .emptyJson,
+                                                                        'subscription cart',
+                                                                        ' ',
+                                                                        ' ',
+                                                                        ' ',
+                                                                        ' ',
+                                                                      );
+                                                                      logFirebaseEvent(
+                                                                          'Container_google_analytics_event');
+                                                                      logFirebaseEvent(
+                                                                        'Navigation',
+                                                                        parameters: {
+                                                                          'Screen Name':
+                                                                              'Product Detail Screen',
+                                                                          'Navigate To':
+                                                                              'Subscription Cart Screen',
+                                                                        },
+                                                                      );
+                                                                    } else {
+                                                                      logFirebaseEvent(
+                                                                          'Container_navigate_to');
+
+                                                                      context.pushNamed(
+                                                                          DailyCartScreenWidget
+                                                                              .routeName);
+
+                                                                      logFirebaseEvent(
+                                                                          'Container_google_analytics_event');
+                                                                      logFirebaseEvent(
+                                                                        'Navigation',
+                                                                        parameters: {
+                                                                          'Screen Name':
+                                                                              'Product Detail Screen',
+                                                                          'Navigate To':
+                                                                              'Daily Cart Screen',
+                                                                        },
+                                                                      );
+                                                                      logFirebaseEvent(
+                                                                          'Container_custom_action');
+                                                                      await actions
+                                                                          .facebookEventClass(
+                                                                        FFAppState()
+                                                                            .userID,
+                                                                        ' ',
+                                                                        ' ',
+                                                                        FFAppState()
+                                                                            .cartTotalPrice,
+                                                                        FFAppState()
+                                                                            .cartTotalCount,
+                                                                        0.0,
+                                                                        'cart',
+                                                                        FFAppState()
+                                                                            .emptyJson,
+                                                                        'daily cart',
+                                                                        ' ',
+                                                                        ' ',
+                                                                        ' ',
+                                                                        ' ',
+                                                                      );
+                                                                    }
                                                                   },
                                                                   child:
                                                                       Container(
@@ -2238,6 +2348,26 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                         true;
                                                                     safeSetState(
                                                                         () {});
+                                                                    logFirebaseEvent(
+                                                                        'Container_custom_action');
+                                                                    await actions
+                                                                        .facebookEventClass(
+                                                                      FFAppState()
+                                                                          .userID,
+                                                                      '0',
+                                                                      '0',
+                                                                      0.0,
+                                                                      0,
+                                                                      0.0,
+                                                                      'timeSlotView',
+                                                                      FFAppState()
+                                                                          .emptyJson,
+                                                                      '0',
+                                                                      'SubscriptionCart',
+                                                                      '0',
+                                                                      '0',
+                                                                      '0',
+                                                                    );
                                                                     logFirebaseEvent(
                                                                         'Container_backend_call');
                                                                     _model.apiResultWeek1 =
@@ -2411,10 +2541,12 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                                       ).toString()) {
                                                                                     return ' ';
                                                                                   } else if (FFAppState().qtyZeroCheck ==
-                                                                                      getJsonField(
+                                                                                      ((String var1) {
+                                                                                        return int.tryParse(var1 ?? '') ?? 0;
+                                                                                      }(getJsonField(
                                                                                         productDetailsScreenProductDetailResponse.jsonBody,
                                                                                         r'''$.detail.percentage''',
-                                                                                      )) {
+                                                                                      ).toString()))) {
                                                                                     return ' ';
                                                                                   } else {
                                                                                     return '& SAVE ${getJsonField(
@@ -2459,7 +2591,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                   );
                                                 } else {
                                                   return Text(
-                                                    'j',
+                                                    '',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -2602,8 +2734,11 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     userid: FFAppState()
                                                                         .userID,
                                                                     storeid:
-                                                                        FFAppState()
-                                                                            .storeID,
+                                                                        getJsonField(
+                                                                      FFAppState()
+                                                                          .zoneInfo,
+                                                                      r'''$.store_id''',
+                                                                    ).toString(),
                                                                     varientid:
                                                                         getJsonField(
                                                                       _model
@@ -2629,6 +2764,12 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     platform: isiOS
                                                                         ? 'ios'
                                                                         : 'android',
+                                                                    zoneID:
+                                                                        getJsonField(
+                                                                      FFAppState()
+                                                                          .zoneInfo,
+                                                                      r'''$.zone_id''',
+                                                                    ).toString(),
                                                                   );
 
                                                                   if ((_model
@@ -2668,6 +2809,14 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     FFAppState()
                                                                             .refreshTrigger =
                                                                         true;
+                                                                    FFAppState()
+                                                                            .cartMessage =
+                                                                        getJsonField(
+                                                                      (_model.apiResultAddCart
+                                                                              ?.jsonBody ??
+                                                                          ''),
+                                                                      r'''$.data.small_order_message''',
+                                                                    ).toString();
                                                                     safeSetState(
                                                                         () {});
                                                                     logFirebaseEvent(
@@ -3996,7 +4145,12 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                             ),
                             child: Container(
                               width: double.infinity,
-                              height: 500.0,
+                              height: valueOrDefault<double>(
+                                (_model.datePicked != null) == true
+                                    ? 550.0
+                                    : 410.0,
+                                600.0,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.only(
@@ -4795,7 +4949,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                             decoration: BoxDecoration(
                                               color: functions.setDaysbgColor(
                                                   functions.checkAvailableDays(
-                                                      'fir',
+                                                      'fri',
                                                       getJsonField(
                                                         productDetailsScreenProductDetailResponse
                                                             .jsonBody,
@@ -5362,7 +5516,10 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                           _model.apiResultTimeSlot =
                                               await QuickartGroup.timeslotCall
                                                   .call(
-                                            storeID: FFAppState().storeID,
+                                            storeID: getJsonField(
+                                              FFAppState().zoneInfo,
+                                              r'''$.store_id''',
+                                            ).toString(),
                                             selectedDate: dateTimeFormat(
                                                 "yyyy-MM-dd",
                                                 _model.datePicked),
@@ -5376,6 +5533,10 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                     FFAppState().isFriSelected,
                                                     FFAppState().isSatSelected),
                                             platform: isiOS ? 'ios' : 'android',
+                                            zoneID: getJsonField(
+                                              FFAppState().zoneInfo,
+                                              r'''$.zone_id''',
+                                            ).toString(),
                                             variantID: getJsonField(
                                               _model.selectedVariantDataJson,
                                               r'''$.varient_id''',
@@ -5797,7 +5958,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                   context)
                                                               .width *
                                                           1.0,
-                                                      height: 50.0,
+                                                      height: 90.0,
                                                       decoration:
                                                           BoxDecoration(),
                                                       child: Padding(
@@ -5830,116 +5991,365 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                 final timeSlotModelItem =
                                                                     timeSlotModel[
                                                                         timeSlotModelIndex];
-                                                                return Align(
-                                                                  alignment:
-                                                                      AlignmentDirectional(
-                                                                          0.0,
-                                                                          0.0),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsetsDirectional
-                                                                        .fromSTEB(
+                                                                return Column(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  children: [
+                                                                    Align(
+                                                                      alignment:
+                                                                          AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsetsDirectional.fromSTEB(
                                                                             0.0,
                                                                             0.0,
                                                                             10.0,
                                                                             0.0),
-                                                                    child:
-                                                                        InkWell(
-                                                                      splashColor:
-                                                                          Colors
-                                                                              .transparent,
-                                                                      focusColor:
-                                                                          Colors
-                                                                              .transparent,
-                                                                      hoverColor:
-                                                                          Colors
-                                                                              .transparent,
-                                                                      highlightColor:
-                                                                          Colors
-                                                                              .transparent,
-                                                                      onTap:
-                                                                          () async {
-                                                                        logFirebaseEvent(
-                                                                            'PRODUCT_DETAILS_SCREEN_Container_fqfwqtn');
-                                                                        logFirebaseEvent(
-                                                                            'Container_update_app_state');
-                                                                        FFAppState().isDeliveryTimeSlotSelected =
-                                                                            getJsonField(
-                                                                          timeSlotModelItem,
-                                                                          r'''$.timeslot''',
-                                                                        ).toString();
-                                                                        safeSetState(
-                                                                            () {});
-                                                                        logFirebaseEvent(
-                                                                            'Container_google_analytics_event');
-                                                                        logFirebaseEvent(
-                                                                          'Selection',
-                                                                          parameters: {
-                                                                            'Screen Name':
-                                                                                'Product Detail Screen',
-                                                                            'Selected':
-                                                                                'Time',
-                                                                          },
-                                                                        );
-                                                                      },
-                                                                      child:
-                                                                          Container(
-                                                                        width:
-                                                                            150.0,
-                                                                        height:
-                                                                            30.0,
-                                                                        decoration:
-                                                                            BoxDecoration(
-                                                                          color: functions.setbackgroundColor(
-                                                                              FFAppState().isDeliveryTimeSlotSelected,
+                                                                        child:
+                                                                            InkWell(
+                                                                          splashColor:
+                                                                              Colors.transparent,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                          hoverColor:
+                                                                              Colors.transparent,
+                                                                          highlightColor:
+                                                                              Colors.transparent,
+                                                                          onTap:
+                                                                              () async {
+                                                                            logFirebaseEvent('PRODUCT_DETAILS_SCREEN_Container_fqfwqtn');
+                                                                            logFirebaseEvent('Container_custom_action');
+                                                                            await actions.facebookEventClass(
+                                                                              FFAppState().userID,
+                                                                              _model.subscriptionDate!,
                                                                               getJsonField(
                                                                                 timeSlotModelItem,
                                                                                 r'''$.timeslot''',
                                                                               ).toString(),
+                                                                              0.0,
                                                                               0,
-                                                                              0),
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(14.0),
-                                                                          border:
-                                                                              Border.all(
-                                                                            color:
-                                                                                Color(0xFFE0E0E0),
-                                                                            width:
-                                                                                1.0,
-                                                                          ),
-                                                                        ),
-                                                                        child:
-                                                                            Row(
-                                                                          mainAxisSize:
-                                                                              MainAxisSize.max,
-                                                                          mainAxisAlignment:
-                                                                              MainAxisAlignment.center,
-                                                                          children: [
-                                                                            Padding(
-                                                                              padding: EdgeInsetsDirectional.fromSTEB(2.0, 2.0, 2.0, 2.0),
-                                                                              child: Text(
+                                                                              0.0,
+                                                                              FFAppState().isDeliveryTimeSlotSelected != null && FFAppState().isDeliveryTimeSlotSelected != '' ? 'timeSlotChanges' : 'timeSlotSelected',
+                                                                              FFAppState().emptyJson,
+                                                                              '0',
+                                                                              'subcriptionCart',
+                                                                              '0',
+                                                                              '0',
+                                                                              '0',
+                                                                            );
+                                                                            logFirebaseEvent('Container_update_app_state');
+                                                                            FFAppState().isDeliveryTimeSlotSelected =
                                                                                 getJsonField(
-                                                                                  timeSlotModelItem,
-                                                                                  r'''$.timeslot''',
-                                                                                ).toString(),
-                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                      font: GoogleFonts.readexPro(
-                                                                                        fontWeight: FontWeight.normal,
-                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                      ),
-                                                                                      color: FFAppConstants.blackColor0A0A0A,
-                                                                                      fontSize: 10.0,
-                                                                                      letterSpacing: 0.0,
-                                                                                      fontWeight: FontWeight.normal,
-                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                    ),
+                                                                              timeSlotModelItem,
+                                                                              r'''$.timeslot''',
+                                                                            ).toString();
+                                                                            safeSetState(() {});
+                                                                            logFirebaseEvent('Container_google_analytics_event');
+                                                                            logFirebaseEvent(
+                                                                              'Selection',
+                                                                              parameters: {
+                                                                                'Screen Name': 'Product Detail Screen',
+                                                                                'Selected': 'Time',
+                                                                              },
+                                                                            );
+                                                                          },
+                                                                          child:
+                                                                              Container(
+                                                                            width:
+                                                                                150.0,
+                                                                            height:
+                                                                                30.0,
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              color: functions.setbackgroundColor(
+                                                                                  FFAppState().isDeliveryTimeSlotSelected,
+                                                                                  getJsonField(
+                                                                                    timeSlotModelItem,
+                                                                                    r'''$.timeslot''',
+                                                                                  ).toString(),
+                                                                                  0,
+                                                                                  0),
+                                                                              borderRadius: BorderRadius.circular(14.0),
+                                                                              border: Border.all(
+                                                                                color: Color(0xFFE0E0E0),
+                                                                                width: 1.0,
                                                                               ),
                                                                             ),
-                                                                          ],
+                                                                            child:
+                                                                                Row(
+                                                                              mainAxisSize: MainAxisSize.max,
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: [
+                                                                                Padding(
+                                                                                  padding: EdgeInsetsDirectional.fromSTEB(2.0, 2.0, 2.0, 2.0),
+                                                                                  child: Text(
+                                                                                    getJsonField(
+                                                                                      timeSlotModelItem,
+                                                                                      r'''$.timeslot''',
+                                                                                    ).toString(),
+                                                                                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                          font: GoogleFonts.readexPro(
+                                                                                            fontWeight: FontWeight.normal,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                          ),
+                                                                                          color: FFAppConstants.blackColor0A0A0A,
+                                                                                          fontSize: 12.0,
+                                                                                          letterSpacing: 0.0,
+                                                                                          fontWeight: FontWeight.normal,
+                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                        ),
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
                                                                         ),
                                                                       ),
                                                                     ),
-                                                                  ),
+                                                                    if (functions
+                                                                            .isDiscountEmpty(getJsonField(
+                                                                          timeSlotModelItem,
+                                                                          r'''$.value''',
+                                                                        ).toString()) ==
+                                                                        true)
+                                                                      Align(
+                                                                        alignment: AlignmentDirectional(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Padding(
+                                                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                                                              0.0,
+                                                                              5.0,
+                                                                              10.0,
+                                                                              0.0),
+                                                                          child:
+                                                                              Container(
+                                                                            width:
+                                                                                150.0,
+                                                                            height:
+                                                                                40.0,
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              color: _model.surgeCharge ==
+                                                                                      getJsonField(
+                                                                                        timeSlotModelItem,
+                                                                                        r'''$.pricing_type''',
+                                                                                      ).toString()
+                                                                                  ? FFAppConstants.redLightBG
+                                                                                  : FFAppConstants.greenLightBG,
+                                                                              borderRadius: BorderRadius.circular(20.0),
+                                                                              shape: BoxShape.rectangle,
+                                                                              border: Border.all(
+                                                                                color: Colors.white,
+                                                                                width: 0.0,
+                                                                              ),
+                                                                            ),
+                                                                            child:
+                                                                                Column(
+                                                                              mainAxisSize: MainAxisSize.max,
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: [
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                  child: Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(9.0, 3.0, 9.0, 0.0),
+                                                                                    child: RichText(
+                                                                                      textScaler: MediaQuery.of(context).textScaler,
+                                                                                      text: TextSpan(
+                                                                                        children: [
+                                                                                          TextSpan(
+                                                                                            text: FFAppConstants.zeroValue ==
+                                                                                                    getJsonField(
+                                                                                                      timeSlotModelItem,
+                                                                                                      r'''$.value_type''',
+                                                                                                    )
+                                                                                                ? 'Flat ${FFAppConstants.currancyAED}'
+                                                                                                : (_model.surgeCharge ==
+                                                                                                        getJsonField(
+                                                                                                          timeSlotModelItem,
+                                                                                                          r'''$.pricing_type''',
+                                                                                                        ).toString()
+                                                                                                    ? ''
+                                                                                                    : 'Get '),
+                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                    fontWeight: FontWeight.w500,
+                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                  ),
+                                                                                                  color: _model.surgeCharge ==
+                                                                                                          getJsonField(
+                                                                                                            timeSlotModelItem,
+                                                                                                            r'''$.pricing_type''',
+                                                                                                          ).toString()
+                                                                                                      ? FFAppConstants.redDF3F56
+                                                                                                      : FFAppConstants.darkGreen,
+                                                                                                  fontSize: 10.0,
+                                                                                                  letterSpacing: 0.0,
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                          ),
+                                                                                          TextSpan(
+                                                                                            text: '${getJsonField(
+                                                                                              timeSlotModelItem,
+                                                                                              r'''$.value''',
+                                                                                            ).toString()}${FFAppConstants.zeroValue == getJsonField(
+                                                                                                  timeSlotModelItem,
+                                                                                                  r'''$.value_type''',
+                                                                                                ) ? ' ' : ' % '}',
+                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                    fontWeight: FontWeight.bold,
+                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                  ),
+                                                                                                  color: _model.surgeCharge ==
+                                                                                                          getJsonField(
+                                                                                                            timeSlotModelItem,
+                                                                                                            r'''$.pricing_type''',
+                                                                                                          ).toString()
+                                                                                                      ? FFAppConstants.redDF3F56
+                                                                                                      : FFAppConstants.darkGreen,
+                                                                                                  fontSize: 10.0,
+                                                                                                  letterSpacing: 0.0,
+                                                                                                  fontWeight: FontWeight.bold,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                          ),
+                                                                                          TextSpan(
+                                                                                            text: _model.surgeCharge ==
+                                                                                                    getJsonField(
+                                                                                                      timeSlotModelItem,
+                                                                                                      r'''$.pricing_type''',
+                                                                                                    ).toString()
+                                                                                                ? 'surge charge applied'
+                                                                                                : getJsonField(
+                                                                                                    timeSlotModelItem,
+                                                                                                    r'''$.pricing_type''',
+                                                                                                  ).toString(),
+                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                    fontWeight: FontWeight.w500,
+                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                  ),
+                                                                                                  color: _model.surgeCharge ==
+                                                                                                          getJsonField(
+                                                                                                            timeSlotModelItem,
+                                                                                                            r'''$.pricing_type''',
+                                                                                                          ).toString()
+                                                                                                      ? FFAppConstants.redDF3F56
+                                                                                                      : FFAppConstants.darkGreen,
+                                                                                                  fontSize: 10.0,
+                                                                                                  letterSpacing: 0.0,
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                          )
+                                                                                        ],
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              font: GoogleFonts.montserrat(
+                                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                      ),
+                                                                                      textAlign: TextAlign.center,
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                  child: Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 7.0, 0.0),
+                                                                                    child: Container(
+                                                                                      decoration: BoxDecoration(),
+                                                                                      child: Visibility(
+                                                                                        visible: (getJsonField(
+                                                                                                  timeSlotModelItem,
+                                                                                                  r'''$.max_cap''',
+                                                                                                ) !=
+                                                                                                null) &&
+                                                                                            (_model.surgeCharge !=
+                                                                                                getJsonField(
+                                                                                                  timeSlotModelItem,
+                                                                                                  r'''$.pricing_type''',
+                                                                                                ).toString()),
+                                                                                        child: Align(
+                                                                                          alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                          child: Padding(
+                                                                                            padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 10.0, 0.0),
+                                                                                            child: RichText(
+                                                                                              textScaler: MediaQuery.of(context).textScaler,
+                                                                                              text: TextSpan(
+                                                                                                children: [
+                                                                                                  TextSpan(
+                                                                                                    text: 'up to  ',
+                                                                                                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                          font: GoogleFonts.montserrat(
+                                                                                                            fontWeight: FontWeight.w500,
+                                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                          ),
+                                                                                                          color: FFAppConstants.blackColor0A0A0A,
+                                                                                                          fontSize: 10.0,
+                                                                                                          letterSpacing: 0.0,
+                                                                                                          fontWeight: FontWeight.w500,
+                                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                        ),
+                                                                                                  ),
+                                                                                                  TextSpan(
+                                                                                                    text: '${FFAppConstants.zeroValue == getJsonField(
+                                                                                                          timeSlotModelItem,
+                                                                                                          r'''$.max_cap''',
+                                                                                                        ) ? '' : FFAppConstants.currancyAED}${FFAppConstants.zeroValue == getJsonField(
+                                                                                                          timeSlotModelItem,
+                                                                                                          r'''$.max_cap''',
+                                                                                                        ) ? '' : getJsonField(
+                                                                                                        timeSlotModelItem,
+                                                                                                        r'''$.max_cap''',
+                                                                                                      ).toString()}',
+                                                                                                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                          font: GoogleFonts.montserrat(
+                                                                                                            fontWeight: FontWeight.bold,
+                                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                          ),
+                                                                                                          color: FFAppConstants.blackColor0A0A0A,
+                                                                                                          fontSize: 10.0,
+                                                                                                          letterSpacing: 0.0,
+                                                                                                          fontWeight: FontWeight.bold,
+                                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                        ),
+                                                                                                  )
+                                                                                                ],
+                                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                      font: GoogleFonts.montserrat(
+                                                                                                        fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                      ),
+                                                                                                      letterSpacing: 0.0,
+                                                                                                      fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                    ),
+                                                                                              ),
+                                                                                              textAlign: TextAlign.center,
+                                                                                            ),
+                                                                                          ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                  ],
                                                                 );
                                                               },
                                                             );
@@ -6191,8 +6601,11 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                           userid: FFAppState()
                                                               .userID,
                                                           qty: '1',
-                                                          storeid: FFAppState()
-                                                              .storeID,
+                                                          storeid: getJsonField(
+                                                            FFAppState()
+                                                                .zoneInfo,
+                                                            r'''$.store_id''',
+                                                          ).toString(),
                                                           varientid:
                                                               getJsonField(
                                                             _model
@@ -6280,133 +6693,181 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                       .primaryPurpleE4D8F5,
                                                             ),
                                                           );
-                                                          logFirebaseEvent(
-                                                              'Button_navigate_to');
+                                                          if (getJsonField(
+                                                                FFAppState()
+                                                                    .appInfo,
+                                                                r'''$.user_type''',
+                                                              ) ==
+                                                              null) {
+                                                            logFirebaseEvent(
+                                                                'Button_navigate_to');
 
-                                                          context.pushNamed(
-                                                              CartSubscriptionScreenWidget
-                                                                  .routeName);
+                                                            context.pushNamed(
+                                                                CartSubscriptionScreenWidget
+                                                                    .routeName);
 
-                                                          logFirebaseEvent(
-                                                              'Button_update_app_state');
-                                                          FFAppState()
-                                                                  .isWedSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isSunSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isMonSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isTueSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isThuSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isFriSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isSatSelected =
-                                                              false;
-                                                          FFAppState()
-                                                                  .categoryName =
-                                                              'sub';
-                                                          FFAppState()
-                                                              .isWeekSelected = 0;
-                                                          FFAppState()
-                                                                  .isSubcribeCartVisible =
-                                                              false;
-                                                          FFAppState()
-                                                                  .isDeliveryTimeSlotSelected =
-                                                              'no';
-                                                          FFAppState()
-                                                                  .subCartTotalItem =
-                                                              QuickartGroup
-                                                                  .addtosubcartCall
-                                                                  .totalItems(
-                                                            (_model.apiResultco2
-                                                                    ?.jsonBody ??
-                                                                ''),
-                                                          )!;
-                                                          FFAppState()
-                                                                  .subCartTotalPrice =
-                                                              QuickartGroup
-                                                                  .addtosubcartCall
-                                                                  .totalPrice(
-                                                            (_model.apiResultco2
-                                                                    ?.jsonBody ??
-                                                                ''),
-                                                          )!;
-                                                          FFAppState()
-                                                                  .subCartSavingAmount =
-                                                              QuickartGroup
-                                                                  .addtosubcartCall
-                                                                  .savingPrice(
-                                                            (_model.apiResultco2
-                                                                    ?.jsonBody ??
-                                                                ''),
-                                                          )!;
-                                                          FFAppState()
-                                                                  .refreshTrigger =
-                                                              true;
-                                                          safeSetState(() {});
-                                                          logFirebaseEvent(
-                                                              'Button_custom_action');
-                                                          await actions
-                                                              .facebookEventClass(
-                                                            getJsonField(
-                                                              _model
-                                                                  .selectedVariantDataJson,
-                                                              r'''$.varient_id''',
-                                                            ).toString(),
-                                                            getJsonField(
-                                                              productDetailsScreenProductDetailResponse
-                                                                  .jsonBody,
-                                                              r'''$.product_name''',
-                                                            ).toString(),
-                                                            'subscription product',
-                                                            getJsonField(
-                                                              _model
-                                                                  .selectedVariantDataJson,
-                                                              r'''$.price''',
-                                                            ),
-                                                            getJsonField(
-                                                                  _model
-                                                                      .selectedVariantDataJson,
-                                                                  r'''$.subcartQty''',
-                                                                ) +
-                                                                1,
-                                                            getJsonField(
-                                                              _model
-                                                                  .selectedVariantDataJson,
-                                                              r'''$.mrp''',
-                                                            ),
-                                                            'add',
+                                                            logFirebaseEvent(
+                                                                'Button_update_app_state');
                                                             FFAppState()
-                                                                .emptyJson,
-                                                            'emptyjson',
-                                                            ' ',
-                                                            ' ',
-                                                            ' ',
-                                                            ' ',
-                                                          );
-                                                          logFirebaseEvent(
-                                                              'Button_google_analytics_event');
-                                                          logFirebaseEvent(
-                                                            'Navigation',
-                                                            parameters: {
-                                                              'Screen Name':
-                                                                  'Product Detail Screen',
-                                                              'Confirm':
-                                                                  'Confirm Subscription',
-                                                              'Navigate To':
-                                                                  'Subscription Cart Screen',
-                                                              'API Name':
-                                                                  'Add To SubCart',
-                                                            },
-                                                          );
+                                                                    .isWedSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isSunSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isMonSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isTueSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isThuSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isFriSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isSatSelected =
+                                                                false;
+                                                            FFAppState()
+                                                                    .categoryName =
+                                                                'sub';
+                                                            FFAppState()
+                                                                .isWeekSelected = 0;
+                                                            FFAppState()
+                                                                    .isSubcribeCartVisible =
+                                                                false;
+                                                            FFAppState()
+                                                                    .isDeliveryTimeSlotSelected =
+                                                                'no';
+                                                            FFAppState()
+                                                                    .subCartTotalItem =
+                                                                QuickartGroup
+                                                                    .addtosubcartCall
+                                                                    .totalItems(
+                                                              (_model.apiResultco2
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                            )!;
+                                                            FFAppState()
+                                                                    .subCartTotalPrice =
+                                                                QuickartGroup
+                                                                    .addtosubcartCall
+                                                                    .totalPrice(
+                                                              (_model.apiResultco2
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                            )!;
+                                                            FFAppState()
+                                                                    .subCartSavingAmount =
+                                                                QuickartGroup
+                                                                    .addtosubcartCall
+                                                                    .savingPrice(
+                                                              (_model.apiResultco2
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                            )!;
+                                                            FFAppState()
+                                                                    .refreshTrigger =
+                                                                true;
+                                                            safeSetState(() {});
+                                                            logFirebaseEvent(
+                                                                'Button_custom_action');
+                                                            await actions
+                                                                .facebookEventClass(
+                                                              getJsonField(
+                                                                _model
+                                                                    .selectedVariantDataJson,
+                                                                r'''$.varient_id''',
+                                                              ).toString(),
+                                                              getJsonField(
+                                                                productDetailsScreenProductDetailResponse
+                                                                    .jsonBody,
+                                                                r'''$.product_name''',
+                                                              ).toString(),
+                                                              'subscription product',
+                                                              getJsonField(
+                                                                _model
+                                                                    .selectedVariantDataJson,
+                                                                r'''$.price''',
+                                                              ),
+                                                              getJsonField(
+                                                                    _model
+                                                                        .selectedVariantDataJson,
+                                                                    r'''$.subcartQty''',
+                                                                  ) +
+                                                                  1,
+                                                              getJsonField(
+                                                                _model
+                                                                    .selectedVariantDataJson,
+                                                                r'''$.mrp''',
+                                                              ),
+                                                              'add',
+                                                              FFAppState()
+                                                                  .emptyJson,
+                                                              'subscription',
+                                                              ' ',
+                                                              ' ',
+                                                              ' ',
+                                                              ' ',
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'Button_google_analytics_event');
+                                                            logFirebaseEvent(
+                                                              'Navigation',
+                                                              parameters: {
+                                                                'Screen Name':
+                                                                    'Product Detail Screen',
+                                                                'Confirm':
+                                                                    'Confirm Subscription',
+                                                                'Navigate To':
+                                                                    'Subscription Cart Screen',
+                                                                'API Name':
+                                                                    'Add To SubCart',
+                                                              },
+                                                            );
+                                                          } else {
+                                                            logFirebaseEvent(
+                                                                'Button_navigate_to');
+
+                                                            context.pushNamed(
+                                                                DailyCartScreenWidget
+                                                                    .routeName);
+
+                                                            logFirebaseEvent(
+                                                                'Button_google_analytics_event');
+                                                            logFirebaseEvent(
+                                                              'Navigation',
+                                                              parameters: {
+                                                                'Screen Name':
+                                                                    'Product Detail Screen',
+                                                                'Navigate To':
+                                                                    'Daily Cart Screen',
+                                                              },
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'Button_custom_action');
+                                                            await actions
+                                                                .facebookEventClass(
+                                                              FFAppState()
+                                                                  .userID,
+                                                              ' ',
+                                                              ' ',
+                                                              FFAppState()
+                                                                  .cartTotalPrice,
+                                                              FFAppState()
+                                                                  .cartTotalCount,
+                                                              0.0,
+                                                              'cart',
+                                                              FFAppState()
+                                                                  .emptyJson,
+                                                              'daily cart',
+                                                              ' ',
+                                                              ' ',
+                                                              ' ',
+                                                              ' ',
+                                                            );
+                                                          }
                                                         } else {
                                                           logFirebaseEvent(
                                                               'Button_show_snack_bar');

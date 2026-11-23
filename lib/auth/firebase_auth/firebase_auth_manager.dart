@@ -8,7 +8,7 @@ import '../base_auth_user_provider.dart';
 import '../../flutter_flow/flutter_flow_util.dart';
 
 import '/backend/backend.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:stream_transform/stream_transform.dart';
 import 'anonymous_auth.dart';
 import 'apple_auth.dart';
@@ -96,7 +96,6 @@ class FirebaseAuthManager extends AuthManager
         return;
       }
       await currentUser?.updateEmail(email);
-      await updateUserDocument(email: email);
     } on FirebaseAuthException catch (e) {
       if (e.code == 'requires-recent-login') {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -277,19 +276,28 @@ class FirebaseAuthManager extends AuthManager
   }
 
   @override
-  Future verifySmsCode({
+  Future<BaseAuthUser?> verifySmsCode({
     required BuildContext context,
     required String smsCode,
   }) {
     if (kIsWeb) {
+      final confirmationResult =
+          phoneAuthManager.webPhoneAuthConfirmationResult;
+      if (confirmationResult == null) {
+        return _handleMissingPhoneVerification(context);
+      }
       return _signInOrCreateAccount(
         context,
-        () => phoneAuthManager.webPhoneAuthConfirmationResult!.confirm(smsCode),
+        () => confirmationResult.confirm(smsCode),
         'PHONE',
       );
     } else {
+      final verificationId = phoneAuthManager.phoneAuthVerificationCode;
+      if (verificationId == null) {
+        return _handleMissingPhoneVerification(context);
+      }
       final authCredential = PhoneAuthProvider.credential(
-        verificationId: phoneAuthManager.phoneAuthVerificationCode!,
+        verificationId: verificationId,
         smsCode: smsCode,
       );
       return _signInOrCreateAccount(
@@ -298,6 +306,19 @@ class FirebaseAuthManager extends AuthManager
         'PHONE',
       );
     }
+  }
+
+  // Called when verifySmsCode runs without a verification code having been sent
+  // (e.g. the code request failed). Surfaces a preset message instead of
+  // crashing on a null verification id / confirmation result.
+  Future<BaseAuthUser?> _handleMissingPhoneVerification(BuildContext context) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+          content:
+              Text('Please request a verification code before verifying.')),
+    );
+    return Future.value(null);
   }
 
   /// Tries to sign in or create an account using Firebase Auth.
@@ -320,7 +341,9 @@ class FirebaseAuthManager extends AuthManager
       final errorMsg = switch (e.code) {
         'email-already-in-use' =>
           'Error: The email is already in use by a different account',
-        'INVALID_LOGIN_CREDENTIALS' =>
+        'INVALID_LOGIN_CREDENTIALS' ||
+        'invalid-login-credentials' ||
+        'invalid-credential' =>
           'Error: The supplied auth credential is incorrect, malformed or has expired',
         _ => 'Error: ${e.message!}',
       };

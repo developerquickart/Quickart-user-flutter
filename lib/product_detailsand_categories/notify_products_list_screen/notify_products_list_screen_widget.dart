@@ -122,7 +122,10 @@ class _NotifyProductsListScreenWidgetState
                                 ApiCallResponse>()
                               ..complete(QuickartGroup.shownotifymeCall.call(
                                 userid: FFAppState().userID,
-                                storeid: FFAppState().storeID,
+                                storeid: getJsonField(
+                                  FFAppState().zoneInfo,
+                                  r'''$.store_id''',
+                                ).toString(),
                                 platform: isiOS ? 'ios' : 'android',
                               )))
                             .future,
@@ -262,14 +265,14 @@ class _NotifyProductsListScreenWidgetState
                                         decoration: BoxDecoration(
                                           color: Colors.white,
                                           borderRadius: BorderRadius.only(
-                                            bottomLeft: Radius.circular(8.0),
-                                            bottomRight: Radius.circular(8.0),
                                             topLeft: Radius.circular(8.0),
                                             topRight: Radius.circular(8.0),
+                                            bottomLeft: Radius.circular(8.0),
+                                            bottomRight: Radius.circular(8.0),
                                           ),
                                           border: Border.all(
-                                            color: FFAppConstants.whiteColor,
-                                            width: 1.0,
+                                            color: FFAppConstants.borderColor,
+                                            width: 0.5,
                                           ),
                                         ),
                                         child: Stack(
@@ -311,13 +314,6 @@ class _NotifyProductsListScreenWidgetState
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .only(
-                                                              bottomLeft: Radius
-                                                                  .circular(
-                                                                      0.0),
-                                                              bottomRight:
-                                                                  Radius
-                                                                      .circular(
-                                                                          0.0),
                                                               topLeft: Radius
                                                                   .circular(
                                                                       8.0),
@@ -353,12 +349,6 @@ class _NotifyProductsListScreenWidgetState
                                                               borderRadius:
                                                                   BorderRadius
                                                                       .only(
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        0.0),
-                                                                bottomRight: Radius
-                                                                    .circular(
-                                                                        0.0),
                                                                 topLeft: Radius
                                                                     .circular(
                                                                         8.0),
@@ -502,7 +492,10 @@ class _NotifyProductsListScreenWidgetState
                                                                               _model.addtoCart = await QuickartGroup.addToCartCall.call(
                                                                                 userid: FFAppState().userID,
                                                                                 qty: '1',
-                                                                                storeid: FFAppState().storeID,
+                                                                                storeid: getJsonField(
+                                                                                  FFAppState().zoneInfo,
+                                                                                  r'''$.store_id''',
+                                                                                ).toString(),
                                                                                 varientid: getJsonField(
                                                                                   productModelItem,
                                                                                   r'''$.varient_id''',
@@ -517,6 +510,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                   r'''$.product_name''',
                                                                                 ).toString(),
                                                                                 platform: isiOS ? 'ios' : 'android',
+                                                                                zoneID: getJsonField(
+                                                                                  FFAppState().zoneInfo,
+                                                                                  r'''$.zone_id''',
+                                                                                ).toString(),
                                                                               );
 
                                                                               if ((_model.addtoCart?.succeeded ?? true)) {
@@ -544,6 +541,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                       )!
                                                                                       .toString());
                                                                                   FFAppState().refreshTrigger = true;
+                                                                                  FFAppState().cartMessage = getJsonField(
+                                                                                    (_model.addtoCart?.jsonBody ?? ''),
+                                                                                    r'''$.data.small_order_message''',
+                                                                                  ).toString();
                                                                                   FFAppState().update(() {});
                                                                                   logFirebaseEvent('Button_custom_action');
                                                                                   await actions.facebookEventClass(
@@ -711,13 +712,13 @@ class _NotifyProductsListScreenWidgetState
                                                                           BoxDecoration(
                                                                         borderRadius:
                                                                             BorderRadius.only(
-                                                                          bottomLeft:
-                                                                              Radius.circular(5.0),
-                                                                          bottomRight:
-                                                                              Radius.circular(5.0),
                                                                           topLeft:
                                                                               Radius.circular(5.0),
                                                                           topRight:
+                                                                              Radius.circular(5.0),
+                                                                          bottomLeft:
+                                                                              Radius.circular(5.0),
+                                                                          bottomRight:
                                                                               Radius.circular(5.0),
                                                                         ),
                                                                         border:
@@ -776,7 +777,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                     logFirebaseEvent('Button_backend_call');
                                                                                     _model.addtocart = await QuickartGroup.addToCartCall.call(
                                                                                       userid: FFAppState().userID,
-                                                                                      storeid: FFAppState().storeID,
+                                                                                      storeid: getJsonField(
+                                                                                        FFAppState().zoneInfo,
+                                                                                        r'''$.store_id''',
+                                                                                      ).toString(),
                                                                                       deviceid: FFAppState().deviceID,
                                                                                       qty: functions.addRemoveQTY(
                                                                                           getJsonField(
@@ -797,6 +801,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                         r'''$.product_name''',
                                                                                       ).toString(),
                                                                                       platform: isiOS ? 'ios' : 'android',
+                                                                                      zoneID: getJsonField(
+                                                                                        FFAppState().zoneInfo,
+                                                                                        r'''$.zone_id''',
+                                                                                      ).toString(),
                                                                                     );
 
                                                                                     if ((_model.addtocart?.succeeded ?? true)) {
@@ -819,6 +827,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                           )!
                                                                                           .toString());
                                                                                       FFAppState().refreshTrigger = true;
+                                                                                      FFAppState().cartMessage = getJsonField(
+                                                                                        (_model.addtocart?.jsonBody ?? ''),
+                                                                                        r'''$.data.small_order_message''',
+                                                                                      ).toString();
                                                                                       FFAppState().update(() {});
                                                                                       logFirebaseEvent('Button_google_analytics_event');
                                                                                       logFirebaseEvent(
@@ -926,10 +938,8 @@ class _NotifyProductsListScreenWidgetState
                                                                                     ),
                                                                                 elevation: 0.0,
                                                                                 borderRadius: BorderRadius.only(
-                                                                                  bottomLeft: Radius.circular(5.0),
-                                                                                  bottomRight: Radius.circular(0.0),
                                                                                   topLeft: Radius.circular(5.0),
-                                                                                  topRight: Radius.circular(0.0),
+                                                                                  bottomLeft: Radius.circular(5.0),
                                                                                 ),
                                                                               ),
                                                                             ),
@@ -1031,7 +1041,7 @@ class _NotifyProductsListScreenWidgetState
                                                                                                 child: CustomAlertDailogWidget(
                                                                                                   des: FFAppConstants.noStock,
                                                                                                   height: 150.0,
-                                                                                                  title: "",
+                                                                                                  title: ' ',
                                                                                                 ),
                                                                                               ),
                                                                                             );
@@ -1049,7 +1059,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                                 r'''$.cart_qty''',
                                                                                               ),
                                                                                               'add'),
-                                                                                          storeid: FFAppState().storeID,
+                                                                                          storeid: getJsonField(
+                                                                                            FFAppState().zoneInfo,
+                                                                                            r'''$.store_id''',
+                                                                                          ).toString(),
                                                                                           varientid: getJsonField(
                                                                                             productModelItem,
                                                                                             r'''$.varient_id''',
@@ -1064,6 +1077,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                             r'''$.product_name''',
                                                                                           ).toString(),
                                                                                           platform: isiOS ? 'ios' : 'android',
+                                                                                          zoneID: getJsonField(
+                                                                                            FFAppState().zoneInfo,
+                                                                                            r'''$.zone_id''',
+                                                                                          ).toString(),
                                                                                         );
 
                                                                                         if ((_model.cartadd?.succeeded ?? true)) {
@@ -1091,6 +1108,10 @@ class _NotifyProductsListScreenWidgetState
                                                                                                 )!
                                                                                                 .toString());
                                                                                             FFAppState().refreshTrigger = true;
+                                                                                            FFAppState().cartMessage = getJsonField(
+                                                                                              (_model.cartadd?.jsonBody ?? ''),
+                                                                                              r'''$.data.small_order_message''',
+                                                                                            ).toString();
                                                                                             FFAppState().update(() {});
                                                                                             logFirebaseEvent('Button_google_analytics_event');
                                                                                             logFirebaseEvent(
@@ -1223,10 +1244,8 @@ class _NotifyProductsListScreenWidgetState
                                                                                     width: 0.0,
                                                                                   ),
                                                                                   borderRadius: BorderRadius.only(
-                                                                                    bottomLeft: Radius.circular(0.0),
-                                                                                    bottomRight: Radius.circular(5.0),
-                                                                                    topLeft: Radius.circular(0.0),
                                                                                     topRight: Radius.circular(5.0),
+                                                                                    bottomRight: Radius.circular(5.0),
                                                                                   ),
                                                                                 ),
                                                                               ),
@@ -2077,12 +2096,6 @@ class _NotifyProductsListScreenWidgetState
                                                           bottomRight:
                                                               Radius.circular(
                                                                   8.0),
-                                                          topLeft:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          topRight:
-                                                              Radius.circular(
-                                                                  0.0),
                                                         ),
                                                       ),
                                                       child: Column(
@@ -2548,13 +2561,9 @@ class _NotifyProductsListScreenWidgetState
                                               height: 20.0,
                                               decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(0.0),
+                                                  topLeft: Radius.circular(8.0),
                                                   bottomRight:
                                                       Radius.circular(8.0),
-                                                  topLeft: Radius.circular(8.0),
-                                                  topRight:
-                                                      Radius.circular(0.0),
                                                 ),
                                               ),
                                               child: Row(
@@ -2577,19 +2586,9 @@ class _NotifyProductsListScreenWidgetState
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .only(
-                                                              bottomLeft: Radius
-                                                                  .circular(
-                                                                      0.0),
-                                                              bottomRight:
-                                                                  Radius
-                                                                      .circular(
-                                                                          0.0),
                                                               topLeft: Radius
                                                                   .circular(
                                                                       8.0),
-                                                              topRight: Radius
-                                                                  .circular(
-                                                                      0.0),
                                                             ),
                                                           ),
                                                           child: Align(
@@ -2739,12 +2738,6 @@ class _NotifyProductsListScreenWidgetState
                                                             Color(0xFFF4F6F4),
                                                         borderRadius:
                                                             BorderRadius.only(
-                                                          bottomLeft:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          bottomRight:
-                                                              Radius.circular(
-                                                                  8.0),
                                                           topLeft:
                                                               Radius.circular(
                                                                   valueOrDefault<
@@ -2759,9 +2752,9 @@ class _NotifyProductsListScreenWidgetState
                                                                 : 8.0,
                                                             0.0,
                                                           )),
-                                                          topRight:
+                                                          bottomRight:
                                                               Radius.circular(
-                                                                  0.0),
+                                                                  8.0),
                                                         ),
                                                         border: Border.all(
                                                           color:
@@ -2822,16 +2815,10 @@ class _NotifyProductsListScreenWidgetState
                                                             Color(0xFFF4F6F4),
                                                         borderRadius:
                                                             BorderRadius.only(
-                                                          bottomLeft:
+                                                          topRight:
                                                               Radius.circular(
                                                                   8.0),
-                                                          bottomRight:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          topLeft:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          topRight:
+                                                          bottomLeft:
                                                               Radius.circular(
                                                                   8.0),
                                                         ),
@@ -2875,8 +2862,11 @@ class _NotifyProductsListScreenWidgetState
                                                                   FFAppState()
                                                                       .userID,
                                                               storeID:
-                                                                  FFAppState()
-                                                                      .storeID,
+                                                                  getJsonField(
+                                                                FFAppState()
+                                                                    .zoneInfo,
+                                                                r'''$.store_id''',
+                                                              ).toString(),
                                                               varientID:
                                                                   getJsonField(
                                                                 productModelItem,
@@ -3028,16 +3018,10 @@ class _NotifyProductsListScreenWidgetState
                                                             Color(0xFFF4F6F4),
                                                         borderRadius:
                                                             BorderRadius.only(
-                                                          bottomLeft:
+                                                          topRight:
                                                               Radius.circular(
                                                                   8.0),
-                                                          bottomRight:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          topLeft:
-                                                              Radius.circular(
-                                                                  0.0),
-                                                          topRight:
+                                                          bottomLeft:
                                                               Radius.circular(
                                                                   8.0),
                                                         ),
@@ -3081,8 +3065,11 @@ class _NotifyProductsListScreenWidgetState
                                                                   FFAppState()
                                                                       .userID,
                                                               storeID:
-                                                                  FFAppState()
-                                                                      .storeID,
+                                                                  getJsonField(
+                                                                FFAppState()
+                                                                    .zoneInfo,
+                                                                r'''$.store_id''',
+                                                              ).toString(),
                                                               varientID:
                                                                   getJsonField(
                                                                 productModelItem,
@@ -3356,17 +3343,17 @@ class _NotifyProductsListScreenWidgetState
                         alignment: AlignmentDirectional(0.0, 1.0),
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              30.0, 0.0, 30.0, 20.0),
+                              20.0, 0.0, 20.0, 20.0),
                           child: SafeArea(
                             child: Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
                                 color: FFAppConstants.indigoColor,
                                 borderRadius: BorderRadius.only(
-                                  bottomLeft: Radius.circular(10.0),
-                                  bottomRight: Radius.circular(10.0),
                                   topLeft: Radius.circular(10.0),
                                   topRight: Radius.circular(10.0),
+                                  bottomLeft: Radius.circular(10.0),
+                                  bottomRight: Radius.circular(10.0),
                                 ),
                               ),
                               child: Padding(
@@ -3380,7 +3367,12 @@ class _NotifyProductsListScreenWidgetState
                                   onTap: () async {
                                     logFirebaseEvent(
                                         'NOTIFY_PRODUCTS_LIST_SCREEN_Row_08uv5stk');
-                                    if (FFAppState().cartTotalCount < 1) {
+                                    if ((FFAppState().cartTotalCount < 1) &&
+                                        (getJsonField(
+                                              FFAppState().appInfo,
+                                              r'''$.user_type''',
+                                            ) ==
+                                            null)) {
                                       logFirebaseEvent('Row_navigate_to');
 
                                       context.pushNamed(
@@ -3452,108 +3444,57 @@ class _NotifyProductsListScreenWidgetState
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              RichText(
-                                                textScaler:
-                                                    MediaQuery.of(context)
-                                                        .textScaler,
-                                                text: TextSpan(
-                                                  children: [
-                                                    TextSpan(
-                                                      text:
-                                                          'Congratulations !  You\'ve got ',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .montserrat(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: FFAppConstants
-                                                                .neutralWhiteF5F5F5,
-                                                            fontSize: 12.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
+                                          Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width -
+                                                60,
+                                            decoration: BoxDecoration(),
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Text(
+                                              () {
+                                                if (FFAppState().nullValue ==
+                                                    FFAppState().cartMessage) {
+                                                  return '';
+                                                } else if (FFAppState()
+                                                            .cartMessage !=
+                                                        null &&
+                                                    FFAppState().cartMessage !=
+                                                        '') {
+                                                  return FFAppState()
+                                                      .cartMessage;
+                                                } else {
+                                                  return '';
+                                                }
+                                              }(),
+                                              textAlign: TextAlign.center,
+                                              maxLines: 2,
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .bodyMedium
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.montserrat(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
                                                     ),
-                                                    TextSpan(
-                                                      text: 'FREE DELIVERY.',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .montserrat(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: FFAppConstants
-                                                                .neutralWhiteF5F5F5,
-                                                            fontSize: 12.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                    )
-                                                  ],
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FFAppConstants
-                                                            .neutralWhiteF5F5F5,
-                                                        fontSize: 8.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                              ),
-                                            ],
+                                                    color: FFAppConstants
+                                                        .whiteColor,
+                                                    fontSize: 12.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                            ),
                                           ),
                                           Padding(
                                             padding:

@@ -58,18 +58,19 @@ class _TrendingProductsScreenWidgetState
   @override
   void initState() {
     super.initState();
+    _model = createModel(context, () => TrendingProductsScreenModel());
     WidgetsBinding.instance.addObserver(this);
     _reloadPage();
   }
 
   @override
   void dispose() {
-    _model.dispose();
     WidgetsBinding.instance.removeObserver(this);
+
     super.dispose();
   }
 
-  //Page Load bacome in foreground...G1
+//Page Load bacome in foreground...G1
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
@@ -82,8 +83,6 @@ class _TrendingProductsScreenWidgetState
   void _reloadPage() {
     setState(() {
       //Add initstate code
-      _model = createModel(context, () => TrendingProductsScreenModel());
-
       logFirebaseEvent('screen_view',
           parameters: {'screen_name': 'TrendingProductsScreen'});
       // On page load action.
@@ -140,6 +139,22 @@ class _TrendingProductsScreenWidgetState
             );
           }
         }
+        logFirebaseEvent('TrendingProductsScreen_custom_action');
+        await actions.facebookEventClass(
+          '0',
+          'recent selling',
+          'Trending category',
+          0.0,
+          0,
+          0.0,
+          'productList',
+          FFAppState().emptyJson,
+          'Trending category',
+          FFAppState().userID,
+          '0',
+          '0',
+          '0',
+        );
       });
 
       WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -177,19 +192,8 @@ class _TrendingProductsScreenWidgetState
                 context.pop();
               } else {
                 logFirebaseEvent('IconButton_navigate_to');
-                if (FFAppState().isUserLogin == true) {
-                  logFirebaseEvent('IconButton_navigate_to');
 
-                  context.pushNamed(DashboardScreenWidget.routeName);
-
-                  logFirebaseEvent('IconButton_update_app_state');
-                  FFAppState().isCartShow = false;
-                  safeSetState(() {});
-                } else {
-                  logFirebaseEvent('IconButton_navigate_to');
-
-                  context.pushNamed(LoginOnBoardScreenWidget.routeName);
-                }
+                context.pushNamed(LoginOnBoardScreenWidget.routeName);
               }
             },
           ),
@@ -304,7 +308,10 @@ class _TrendingProductsScreenWidgetState
                                   ..complete(
                                       QuickartGroup.recentsellingCall.call(
                                     userid: FFAppState().userID,
-                                    storeid: FFAppState().storeID,
+                                    storeid: getJsonField(
+                                      FFAppState().zoneInfo,
+                                      r'''$.store_id''',
+                                    ).toString(),
                                     byname: FFAppState().byName,
                                     minPrice: FFAppState().minPrice,
                                     maxPrice: FFAppState().maxPrice,
@@ -331,6 +338,10 @@ class _TrendingProductsScreenWidgetState
                                     page: 1,
                                     pageper: 100,
                                     platform: isiOS ? 'ios' : 'android',
+                                    zoneid: getJsonField(
+                                      FFAppState().zoneInfo,
+                                      r'''$.zone_id''',
+                                    ).toString(),
                                   )))
                                 .future,
                             builder: (context, snapshot) {
@@ -693,7 +704,10 @@ class _TrendingProductsScreenWidgetState
                                                                                       _model.cartAdd = await QuickartGroup.addToCartCall.call(
                                                                                         userid: FFAppState().userID,
                                                                                         qty: '1',
-                                                                                        storeid: FFAppState().storeID,
+                                                                                        storeid: getJsonField(
+                                                                                          FFAppState().zoneInfo,
+                                                                                          r'''$.store_id''',
+                                                                                        ).toString(),
                                                                                         varientid: getJsonField(
                                                                                           productModelItem,
                                                                                           r'''$.varient_id''',
@@ -708,6 +722,10 @@ class _TrendingProductsScreenWidgetState
                                                                                           r'''$.product_name''',
                                                                                         ).toString(),
                                                                                         platform: isiOS ? 'ios' : 'android',
+                                                                                        zoneID: getJsonField(
+                                                                                          FFAppState().zoneInfo,
+                                                                                          r'''$.zone_id''',
+                                                                                        ).toString(),
                                                                                       );
 
                                                                                       if ((_model.cartAdd?.succeeded ?? true)) {
@@ -735,6 +753,10 @@ class _TrendingProductsScreenWidgetState
                                                                                               )!
                                                                                               .toString());
                                                                                           FFAppState().refreshTrigger = true;
+                                                                                          FFAppState().cartMessage = getJsonField(
+                                                                                            (_model.cartAdd?.jsonBody ?? ''),
+                                                                                            r'''$.data.small_order_message''',
+                                                                                          ).toString();
                                                                                           safeSetState(() {});
                                                                                           logFirebaseEvent('Button_google_analytics_event');
                                                                                           logFirebaseEvent(
@@ -960,7 +982,10 @@ class _TrendingProductsScreenWidgetState
                                                                                           logFirebaseEvent('Button_backend_call');
                                                                                           _model.addtoCartAPI1 = await QuickartGroup.addToCartCall.call(
                                                                                             userid: FFAppState().userID,
-                                                                                            storeid: FFAppState().storeID,
+                                                                                            storeid: getJsonField(
+                                                                                              FFAppState().zoneInfo,
+                                                                                              r'''$.store_id''',
+                                                                                            ).toString(),
                                                                                             deviceid: FFAppState().deviceID,
                                                                                             qty: functions.addRemoveQTY(
                                                                                                 getJsonField(
@@ -981,6 +1006,10 @@ class _TrendingProductsScreenWidgetState
                                                                                               r'''$.product_name''',
                                                                                             ).toString(),
                                                                                             platform: isiOS ? 'ios' : 'android',
+                                                                                            zoneID: getJsonField(
+                                                                                              FFAppState().zoneInfo,
+                                                                                              r'''$.zone_id''',
+                                                                                            ).toString(),
                                                                                           );
 
                                                                                           if ((_model.addtoCartAPI1?.succeeded ?? true)) {
@@ -1003,6 +1032,10 @@ class _TrendingProductsScreenWidgetState
                                                                                                 )!
                                                                                                 .toString());
                                                                                             FFAppState().refreshTrigger = true;
+                                                                                            FFAppState().cartMessage = getJsonField(
+                                                                                              (_model.addtoCartAPI1?.jsonBody ?? ''),
+                                                                                              r'''$.datat.small_order_message''',
+                                                                                            ).toString();
                                                                                             FFAppState().update(() {});
                                                                                             logFirebaseEvent('Button_google_analytics_event');
                                                                                             logFirebaseEvent(
@@ -1229,7 +1262,10 @@ class _TrendingProductsScreenWidgetState
                                                                                                     r'''$.cart_qty''',
                                                                                                   ),
                                                                                                   'add'),
-                                                                                              storeid: FFAppState().storeID,
+                                                                                              storeid: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.store_id''',
+                                                                                              ).toString(),
                                                                                               varientid: getJsonField(
                                                                                                 productModelItem,
                                                                                                 r'''$.varient_id''',
@@ -1244,6 +1280,10 @@ class _TrendingProductsScreenWidgetState
                                                                                                 r'''$.product_name''',
                                                                                               ).toString(),
                                                                                               platform: isiOS ? 'ios' : 'android',
+                                                                                              zoneID: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.zone_id''',
+                                                                                              ).toString(),
                                                                                             );
 
                                                                                             if ((_model.apiResultAddCart123?.succeeded ?? true)) {
@@ -1271,6 +1311,10 @@ class _TrendingProductsScreenWidgetState
                                                                                                     )!
                                                                                                     .toString());
                                                                                                 FFAppState().refreshTrigger = true;
+                                                                                                FFAppState().cartMessage = getJsonField(
+                                                                                                  (_model.apiResultAddCart123?.jsonBody ?? ''),
+                                                                                                  r'''$.data.small_order_message''',
+                                                                                                ).toString();
                                                                                                 FFAppState().update(() {});
                                                                                                 logFirebaseEvent('Button_google_analytics_event');
                                                                                                 logFirebaseEvent(
@@ -2760,8 +2804,11 @@ class _TrendingProductsScreenWidgetState
                                                                       FFAppState()
                                                                           .userID,
                                                                   storeID:
-                                                                      FFAppState()
-                                                                          .storeID,
+                                                                      getJsonField(
+                                                                    FFAppState()
+                                                                        .zoneInfo,
+                                                                    r'''$.store_id''',
+                                                                  ).toString(),
                                                                   varientID:
                                                                       getJsonField(
                                                                     productModelItem,
@@ -2963,8 +3010,11 @@ class _TrendingProductsScreenWidgetState
                                                                       userid: FFAppState()
                                                                           .userID,
                                                                       storeID:
-                                                                          FFAppState()
-                                                                              .storeID,
+                                                                          getJsonField(
+                                                                        FFAppState()
+                                                                            .zoneInfo,
+                                                                        r'''$.store_id''',
+                                                                      ).toString(),
                                                                       varientID:
                                                                           getJsonField(
                                                                         productModelItem,
@@ -3230,7 +3280,7 @@ class _TrendingProductsScreenWidgetState
                           alignment: AlignmentDirectional(0.0, 1.0),
                           child: Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                30.0, 0.0, 30.0, 20.0),
+                                20.0, 0.0, 20.0, 20.0),
                             child: Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
@@ -3253,7 +3303,12 @@ class _TrendingProductsScreenWidgetState
                                   onTap: () async {
                                     logFirebaseEvent(
                                         'TRENDING_PRODUCTS_SCREEN_Row_3xmzeanb_ON');
-                                    if (FFAppState().cartTotalCount < 1) {
+                                    if ((FFAppState().cartTotalCount < 1) &&
+                                        (getJsonField(
+                                              FFAppState().appInfo,
+                                              r'''$.user_type''',
+                                            ) ==
+                                            null)) {
                                       logFirebaseEvent('Row_navigate_to');
 
                                       context.pushNamed(
@@ -3341,108 +3396,57 @@ class _TrendingProductsScreenWidgetState
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              RichText(
-                                                textScaler:
-                                                    MediaQuery.of(context)
-                                                        .textScaler,
-                                                text: TextSpan(
-                                                  children: [
-                                                    TextSpan(
-                                                      text:
-                                                          'Congratulations !  You\'ve got ',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .montserrat(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: FFAppConstants
-                                                                .neutralWhiteF5F5F5,
-                                                            fontSize: 12.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
+                                          Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width -
+                                                60,
+                                            decoration: BoxDecoration(),
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Text(
+                                              () {
+                                                if (FFAppState().nullValue ==
+                                                    FFAppState().cartMessage) {
+                                                  return '';
+                                                } else if (FFAppState()
+                                                            .cartMessage !=
+                                                        null &&
+                                                    FFAppState().cartMessage !=
+                                                        '') {
+                                                  return FFAppState()
+                                                      .cartMessage;
+                                                } else {
+                                                  return '';
+                                                }
+                                              }(),
+                                              textAlign: TextAlign.center,
+                                              maxLines: 2,
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .bodyMedium
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.montserrat(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
                                                     ),
-                                                    TextSpan(
-                                                      text: 'FREE DELIVERY.',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .montserrat(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: FFAppConstants
-                                                                .neutralWhiteF5F5F5,
-                                                            fontSize: 12.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                    )
-                                                  ],
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FFAppConstants
-                                                            .neutralWhiteF5F5F5,
-                                                        fontSize: 8.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                              ),
-                                            ],
+                                                    color: FFAppConstants
+                                                        .whiteColor,
+                                                    fontSize: 12.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                            ),
                                           ),
                                           Padding(
                                             padding:

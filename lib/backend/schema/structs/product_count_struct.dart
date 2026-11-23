@@ -1,6 +1,6 @@
 // ignore_for_file: unnecessary_getters_setters
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
@@ -133,7 +133,7 @@ Map<String, dynamic> getProductCountFirestoreData(
   final firestoreData = mapToFirestore(productCount.toMap());
 
   // Add any Firestore field values
-  productCount.firestoreUtilData.fieldValues
+  mapToFirestore(productCount.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

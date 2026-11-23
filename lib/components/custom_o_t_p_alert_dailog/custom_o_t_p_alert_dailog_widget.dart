@@ -177,9 +177,7 @@ class _CustomOTPAlertDailogWidgetState
                             logFirebaseEvent(
                                 'CUSTOM_O_T_P_ALERT_DAILOG_NO_BTN_ON_TAP');
                             logFirebaseEvent('Button_update_app_state');
-                            FFAppState().deleteUserGUUID();
-                            FFAppState().userGUUID = '';
-
+                            FFAppState().deleteUserGUUID(resetState: true);
                             safeSetState(() {});
                             logFirebaseEvent('Button_backend_call');
                             _model.apiResultzwxIOS1button1 =
@@ -298,7 +296,10 @@ class _CustomOTPAlertDailogWidgetState
                               _model.apiResultzwxIOS1button2 =
                                   await QuickartGroup.appinfoCall.call(
                                 userid: FFAppState().userID,
-                                stroreid: FFAppState().storeID,
+                                stroreid: getJsonField(
+                                  FFAppState().zoneInfo,
+                                  r'''$.store_id''',
+                                ).toString(),
                                 platform: 'ios',
                                 fcmToken: FFAppState().fcmToken,
                                 deviceid: FFAppState().deviceID,
@@ -322,9 +323,7 @@ class _CustomOTPAlertDailogWidgetState
                                       ''),
                                   r'''$.oneapi_bg_first_image''',
                                 ).toString();
-                                FFAppState().deleteUserGUUID();
-                                FFAppState().userGUUID = '';
-
+                                FFAppState().deleteUserGUUID(resetState: true);
                                 FFAppState().update(() {});
                                 logFirebaseEvent('Button_navigate_to');
 
@@ -368,8 +367,8 @@ class _CustomOTPAlertDailogWidgetState
                                         (_model.apiResultrr8?.jsonBody ?? ''),
                                         r'''$.message''',
                                       ).toString(),
-                                      height: 150.0,
-                                      title: "",
+                                      height: 250.0,
+                                      title: FFAppState().AppName,
                                     ),
                                   );
                                 },

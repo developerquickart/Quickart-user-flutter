@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'
+    show ChangeNotifier, Color, Colors, VoidCallback;
 import '/backend/backend.dart';
 import '/backend/schema/structs/index.dart';
 import '/backend/api_requests/api_manager.dart';
@@ -141,7 +142,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_phoneNo', value);
   }
 
-  void deletePhoneNo() {
+  void deletePhoneNo({bool resetState = false}) {
+    if (resetState) {
+      _phoneNo = '';
+    }
     secureStorage.delete(key: 'ff_phoneNo');
   }
 
@@ -152,7 +156,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_deviceID', value);
   }
 
-  void deleteDeviceID() {
+  void deleteDeviceID({bool resetState = false}) {
+    if (resetState) {
+      _deviceID = '';
+    }
     secureStorage.delete(key: 'ff_deviceID');
   }
 
@@ -169,7 +176,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userName', value);
   }
 
-  void deleteUserName() {
+  void deleteUserName({bool resetState = false}) {
+    if (resetState) {
+      _userName = '';
+    }
     secureStorage.delete(key: 'ff_userName');
   }
 
@@ -180,7 +190,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userEmail', value);
   }
 
-  void deleteUserEmail() {
+  void deleteUserEmail({bool resetState = false}) {
+    if (resetState) {
+      _userEmail = '';
+    }
     secureStorage.delete(key: 'ff_userEmail');
   }
 
@@ -203,7 +216,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_storeID', value);
   }
 
-  void deleteStoreID() {
+  void deleteStoreID({bool resetState = false}) {
+    if (resetState) {
+      _storeID = '7';
+    }
     secureStorage.delete(key: 'ff_storeID');
   }
 
@@ -214,7 +230,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userID', value);
   }
 
-  void deleteUserID() {
+  void deleteUserID({bool resetState = false}) {
+    if (resetState) {
+      _userID = '';
+    }
     secureStorage.delete(key: 'ff_userID');
   }
 
@@ -321,7 +340,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setBool('ff_isUserLogin', value);
   }
 
-  void deleteIsUserLogin() {
+  void deleteIsUserLogin({bool resetState = false}) {
+    if (resetState) {
+      _isUserLogin = false;
+    }
     secureStorage.delete(key: 'ff_isUserLogin');
   }
 
@@ -332,7 +354,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setInt('ff_isverified', value);
   }
 
-  void deleteIsverified() {
+  void deleteIsverified({bool resetState = false}) {
+    if (resetState) {
+      _isverified = 1;
+    }
     secureStorage.delete(key: 'ff_isverified');
   }
 
@@ -355,7 +380,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_checkArray', jsonEncode(value));
   }
 
-  void deleteCheckArray() {
+  void deleteCheckArray({bool resetState = false}) {
+    if (resetState) {
+      _checkArray = jsonDecode('[]');
+    }
     secureStorage.delete(key: 'ff_checkArray');
   }
 
@@ -516,7 +544,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_dialCode', value);
   }
 
-  void deleteDialCode() {
+  void deleteDialCode({bool resetState = false}) {
+    if (resetState) {
+      _dialCode = 'AE';
+    }
     secureStorage.delete(key: 'ff_dialCode');
   }
 
@@ -676,7 +707,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_selectedAddresID', value);
   }
 
-  void deleteSelectedAddresID() {
+  void deleteSelectedAddresID({bool resetState = false}) {
+    if (resetState) {
+      _selectedAddresID = '';
+    }
     secureStorage.delete(key: 'ff_selectedAddresID');
   }
 
@@ -777,7 +811,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userPhoneNo', value);
   }
 
-  void deleteUserPhoneNo() {
+  void deleteUserPhoneNo({bool resetState = false}) {
+    if (resetState) {
+      _userPhoneNo = '';
+    }
     secureStorage.delete(key: 'ff_userPhoneNo');
   }
 
@@ -788,7 +825,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userCountryCode', value);
   }
 
-  void deleteUserCountryCode() {
+  void deleteUserCountryCode({bool resetState = false}) {
+    if (resetState) {
+      _userCountryCode = '';
+    }
     secureStorage.delete(key: 'ff_userCountryCode');
   }
 
@@ -1144,7 +1184,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_profileImage', value);
   }
 
-  void deleteProfileImage() {
+  void deleteProfileImage({bool resetState = false}) {
+    if (resetState) {
+      _profileImage = '';
+    }
     secureStorage.delete(key: 'ff_profileImage');
   }
 
@@ -1156,7 +1199,11 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_profileImageBytes', value);
   }
 
-  void deleteProfileImageBytes() {
+  void deleteProfileImageBytes({bool resetState = false}) {
+    if (resetState) {
+      _profileImageBytes =
+          'https://media.istockphoto.com/id/1916685823/photo/businesswoman-using-laptop-with-banking-applications-via-internet-network.jpg?s=612x612&w=0&k=20&c=L9wQekG3TJ-6fSFlUCUelo5xOCYkm9SVE5ER5J8QiK0=';
+    }
     secureStorage.delete(key: 'ff_profileImageBytes');
   }
 
@@ -1269,7 +1316,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userPhoneEP', value);
   }
 
-  void deleteUserPhoneEP() {
+  void deleteUserPhoneEP({bool resetState = false}) {
+    if (resetState) {
+      _userPhoneEP = '';
+    }
     secureStorage.delete(key: 'ff_userPhoneEP');
   }
 
@@ -1280,7 +1330,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userCountryCodeEP', value);
   }
 
-  void deleteUserCountryCodeEP() {
+  void deleteUserCountryCodeEP({bool resetState = false}) {
+    if (resetState) {
+      _userCountryCodeEP = '';
+    }
     secureStorage.delete(key: 'ff_userCountryCodeEP');
   }
 
@@ -1291,7 +1344,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userPhoneProfile', value);
   }
 
-  void deleteUserPhoneProfile() {
+  void deleteUserPhoneProfile({bool resetState = false}) {
+    if (resetState) {
+      _userPhoneProfile = '';
+    }
     secureStorage.delete(key: 'ff_userPhoneProfile');
   }
 
@@ -1368,7 +1424,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_usserType', value);
   }
 
-  void deleteUsserType() {
+  void deleteUsserType({bool resetState = false}) {
+    if (resetState) {
+      _usserType = '';
+    }
     secureStorage.delete(key: 'ff_usserType');
   }
 
@@ -1433,7 +1492,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userDialCode', value);
   }
 
-  void deleteUserDialCode() {
+  void deleteUserDialCode({bool resetState = false}) {
+    if (resetState) {
+      _userDialCode = '';
+    }
     secureStorage.delete(key: 'ff_userDialCode');
   }
 
@@ -1540,7 +1602,10 @@ class FFAppState extends ChangeNotifier {
     secureStorage.setString('ff_userGUUID', value);
   }
 
-  void deleteUserGUUID() {
+  void deleteUserGUUID({bool resetState = false}) {
+    if (resetState) {
+      _userGUUID = '';
+    }
     secureStorage.delete(key: 'ff_userGUUID');
   }
 
@@ -1711,6 +1776,64 @@ class FFAppState extends ChangeNotifier {
   set afProductName(String value) {
     _afProductName = value;
   }
+
+  List<dynamic> _spentAnlysis = [
+    jsonDecode(
+        '{\"year\":2026,\"items\":[{\"id\":1,\"type\":\"added\",\"amount\":200,\"date\":\"2026-01-05\",\"expiry_date\":\"2026-12-31\"},{\"id\":2,\"type\":\"used\",\"amount\":50,\"date\":\"2026-01-10\",\"expiry_date\":\"2026-12-31\"},{\"id\":3,\"type\":\"deducted\",\"amount\":30,\"date\":\"2026-02-01\",\"expiry_date\":\"2026-12-31\"},{\"id\":4,\"type\":\"expired\",\"amount\":100,\"date\":\"2026-03-15\",\"expiry_date\":\"2026-03-15\"},{\"id\":5,\"type\":\"added\",\"amount\":500,\"date\":\"2026-04-10\",\"expiry_date\":\"2026-12-31\"},{\"id\":6,\"type\":\"used\",\"amount\":120,\"date\":\"2026-05-02\",\"expiry_date\":\"2026-12-31\"},{\"id\":7,\"type\":\"deducted\",\"amount\":80,\"date\":\"2026-06-18\",\"expiry_date\":\"2026-12-31\"},{\"id\":8,\"type\":\"added\",\"amount\":300,\"date\":\"2026-07-01\",\"expiry_date\":\"2026-12-31\"}]}'),
+    jsonDecode(
+        '{\"year\":2025,\"items\":[{\"id\":9,\"type\":\"added\",\"amount\":150,\"date\":\"2025-01-12\",\"expiry_date\":\"2025-12-31\"},{\"id\":10,\"type\":\"used\",\"amount\":40,\"date\":\"2025-02-05\",\"expiry_date\":\"2025-12-31\"},{\"id\":11,\"type\":\"deducted\",\"amount\":20,\"date\":\"2025-03-09\",\"expiry_date\":\"2025-12-31\"},{\"id\":12,\"type\":\"expired\",\"amount\":60,\"date\":\"2025-04-01\",\"expiry_date\":\"2025-04-01\"},{\"id\":13,\"type\":\"added\",\"amount\":400,\"date\":\"2025-06-10\",\"expiry_date\":\"2025-12-31\"},{\"id\":14,\"type\":\"used\",\"amount\":90,\"date\":\"2025-08-21\",\"expiry_date\":\"2025-12-31\"},{\"id\":15,\"type\":\"deducted\",\"amount\":70,\"date\":\"2025-10-03\",\"expiry_date\":\"2025-12-31\"}]}')
+  ];
+  List<dynamic> get spentAnlysis => _spentAnlysis;
+  set spentAnlysis(List<dynamic> value) {
+    _spentAnlysis = value;
+  }
+
+  void addToSpentAnlysis(dynamic value) {
+    spentAnlysis.add(value);
+  }
+
+  void removeFromSpentAnlysis(dynamic value) {
+    spentAnlysis.remove(value);
+  }
+
+  void removeAtIndexFromSpentAnlysis(int index) {
+    spentAnlysis.removeAt(index);
+  }
+
+  void updateSpentAnlysisAtIndex(
+    int index,
+    dynamic Function(dynamic) updateFn,
+  ) {
+    spentAnlysis[index] = updateFn(_spentAnlysis[index]);
+  }
+
+  void insertAtIndexInSpentAnlysis(int index, dynamic value) {
+    spentAnlysis.insert(index, value);
+  }
+
+  dynamic _zoneInfo;
+  dynamic get zoneInfo => _zoneInfo;
+  set zoneInfo(dynamic value) {
+    _zoneInfo = value;
+  }
+
+  String _mapAddress = '';
+  String get mapAddress => _mapAddress;
+  set mapAddress(String value) {
+    _mapAddress = value;
+  }
+
+  String _cartMessage = '';
+  String get cartMessage => _cartMessage;
+  set cartMessage(String value) {
+    _cartMessage = value;
+  }
+
+  String _selectedAddressNew = '';
+  String get selectedAddressNew => _selectedAddressNew;
+  set selectedAddressNew(String value) {
+    _selectedAddressNew = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {
@@ -1746,7 +1869,11 @@ extension FlutterSecureStorageExtensions on FlutterSecureStorage {
   Future<void> setString(String key, String value) async =>
       await writeSync(key: key, value: value);
 
-  Future<bool?> getBool(String key) async => (await read(key: key)) == 'true';
+  Future<bool?> getBool(String key) async {
+    final value = await read(key: key);
+    return value == null ? null : value == 'true';
+  }
+
   Future<void> setBool(String key, bool value) async =>
       await writeSync(key: key, value: value.toString());
 
@@ -1765,12 +1892,17 @@ extension FlutterSecureStorageExtensions on FlutterSecureStorage {
         if (result == null || result.isEmpty) {
           return null;
         }
-        return CsvToListConverter()
+        // Lists are stored as JSON. Older versions stored CSV, which never
+        // starts with `["` because CSV quotes any field containing a quote.
+        if (result == '[]' || result.startsWith('["')) {
+          return (jsonDecode(result) as List).map((e) => e.toString()).toList();
+        }
+        return const CsvToListConverter(shouldParseNumbers: false)
             .convert(result)
             .first
             .map((e) => e.toString())
             .toList();
       });
   Future<void> setStringList(String key, List<String> value) async =>
-      await writeSync(key: key, value: ListToCsvConverter().convert([value]));
+      await writeSync(key: key, value: jsonEncode(value));
 }

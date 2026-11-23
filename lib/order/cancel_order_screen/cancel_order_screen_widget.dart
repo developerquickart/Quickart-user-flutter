@@ -516,10 +516,10 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                     height: 40.0,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.only(
-                                        bottomLeft: Radius.circular(16.0),
-                                        bottomRight: Radius.circular(16.0),
                                         topLeft: Radius.circular(16.0),
                                         topRight: Radius.circular(16.0),
+                                        bottomLeft: Radius.circular(16.0),
+                                        bottomRight: Radius.circular(16.0),
                                       ),
                                     ),
                                     child: FFButtonWidget(
@@ -602,8 +602,19 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                           .orderStatusID,
                                                       cartID:
                                                           FFAppState().cartID,
-                                                      cancelReason: FFAppState()
-                                                          .cancelReason,
+                                                      cancelReason:
+                                                          (String var1) {
+                                                        return (var1 ?? '')
+                                                            .replaceAll(
+                                                                '\\', '\\\\')
+                                                            .replaceAll(
+                                                                '"', '\\"')
+                                                            .replaceAll(
+                                                                '\r', '\\r')
+                                                            .replaceAll(
+                                                                '\n', '\\n');
+                                                      }(_model.textController
+                                                              .text),
                                                       platform: isiOS
                                                           ? 'ios'
                                                           : 'android',
@@ -778,8 +789,15 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                   storeOrderid: FFAppState()
                                                       .orderStatusID,
                                                   cartID: FFAppState().cartID,
-                                                  cancelReason:
-                                                      FFAppState().cancelReason,
+                                                  cancelReason: (String var1) {
+                                                    return (var1 ?? '')
+                                                        .replaceAll(
+                                                            '\\', '\\\\')
+                                                        .replaceAll('"', '\\"')
+                                                        .replaceAll('\r', '\\r')
+                                                        .replaceAll(
+                                                            '\n', '\\n');
+                                                  }(FFAppState().cancelReason),
                                                   platform:
                                                       isiOS ? 'ios' : 'android',
                                                 );
@@ -964,10 +982,10 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                     height: 40.0,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.only(
-                                        bottomLeft: Radius.circular(16.0),
-                                        bottomRight: Radius.circular(16.0),
                                         topLeft: Radius.circular(16.0),
                                         topRight: Radius.circular(16.0),
+                                        bottomLeft: Radius.circular(16.0),
+                                        bottomRight: Radius.circular(16.0),
                                       ),
                                     ),
                                     child: FFButtonWidget(
@@ -1032,8 +1050,19 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                           .call(
                                                     cartid: FFAppState().cartID,
                                                     userid: FFAppState().userID,
-                                                    cancelReason: _model
-                                                        .textController.text,
+                                                    cancelReason:
+                                                        (String var1) {
+                                                      return (var1 ?? '')
+                                                          .replaceAll(
+                                                              '\\', '\\\\')
+                                                          .replaceAll(
+                                                              '"', '\\"')
+                                                          .replaceAll(
+                                                              '\r', '\\r')
+                                                          .replaceAll(
+                                                              '\n', '\\n');
+                                                    }(_model.textController
+                                                            .text),
                                                     platform: isiOS
                                                         ? 'ios'
                                                         : 'android',
@@ -1201,8 +1230,15 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                         .call(
                                                   cartid: FFAppState().cartID,
                                                   userid: FFAppState().userID,
-                                                  cancelReason:
-                                                      FFAppState().cancelReason,
+                                                  cancelReason: (String var1) {
+                                                    return (var1 ?? '')
+                                                        .replaceAll(
+                                                            '\\', '\\\\')
+                                                        .replaceAll('"', '\\"')
+                                                        .replaceAll('\r', '\\r')
+                                                        .replaceAll(
+                                                            '\n', '\\n');
+                                                  }(FFAppState().cancelReason),
                                                   platform:
                                                       isiOS ? 'ios' : 'android',
                                                 );
@@ -1404,10 +1440,10 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                     height: 40.0,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.only(
-                                        bottomLeft: Radius.circular(16.0),
-                                        bottomRight: Radius.circular(16.0),
                                         topLeft: Radius.circular(16.0),
                                         topRight: Radius.circular(16.0),
+                                        bottomLeft: Radius.circular(16.0),
+                                        bottomRight: Radius.circular(16.0),
                                       ),
                                     ),
                                     child: FFButtonWidget(
@@ -1470,8 +1506,19 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                     cartID:
                                                         FFAppState().groupID,
                                                     userID: FFAppState().userID,
-                                                    cancelResoan: _model
-                                                        .textController.text,
+                                                    cancelResoan:
+                                                        (String var1) {
+                                                      return (var1 ?? '')
+                                                          .replaceAll(
+                                                              '\\', '\\\\')
+                                                          .replaceAll(
+                                                              '"', '\\"')
+                                                          .replaceAll(
+                                                              '\r', '\\r')
+                                                          .replaceAll(
+                                                              '\n', '\\n');
+                                                    }(_model.textController
+                                                            .text),
                                                     platform: isiOS
                                                         ? 'ios'
                                                         : 'android',
@@ -1643,8 +1690,15 @@ class _CancelOrderScreenWidgetState extends State<CancelOrderScreenWidget> {
                                                         .call(
                                                   cartID: FFAppState().groupID,
                                                   userID: FFAppState().userID,
-                                                  cancelResoan:
-                                                      FFAppState().cancelReason,
+                                                  cancelResoan: (String var1) {
+                                                    return (var1 ?? '')
+                                                        .replaceAll(
+                                                            '\\', '\\\\')
+                                                        .replaceAll('"', '\\"')
+                                                        .replaceAll('\r', '\\r')
+                                                        .replaceAll(
+                                                            '\n', '\\n');
+                                                  }(FFAppState().cancelReason),
                                                   platform:
                                                       isiOS ? 'ios' : 'android',
                                                 );

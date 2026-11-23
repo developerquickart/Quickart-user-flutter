@@ -41,12 +41,12 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
       logFirebaseEvent('LOGIN_SCREEN_loginScreen_ON_INIT_STATE');
       logFirebaseEvent('loginScreen_custom_action');
       _model.deviceID = await actions.getDeviceID();
-      logFirebaseEvent('loginScreen_update_app_state');
-      FFAppState().deviceID = FFAppState().deviceID;
-      FFAppState().deletePhoneNo();
-      FFAppState().phoneNo = '';
-
-      safeSetState(() {});
+      if (FFAppState().screenName != 'dailyCart') {
+        logFirebaseEvent('loginScreen_update_app_state');
+        FFAppState().deviceID = FFAppState().deviceID;
+        FFAppState().deletePhoneNo(resetState: true);
+        safeSetState(() {});
+      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -99,8 +99,25 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                           onPressed: () async {
                             logFirebaseEvent(
                                 'LOGIN_SCREEN_PAGE_btnbackIcon_ON_TAP');
-                            logFirebaseEvent('btnbackIcon_navigate_back');
-                            context.safePop();
+                            if ((FFAppState().screenName == 'dailyCart') &&
+                                (_model.isloginBtnClicked == true)) {
+                              logFirebaseEvent('btnbackIcon_navigate_to');
+
+                              context
+                                  .goNamed(LoginOnBoardScreenWidget.routeName);
+                            } else {
+                              logFirebaseEvent(
+                                  'btnbackIcon_google_analytics_event');
+                              logFirebaseEvent(
+                                'Navigation',
+                                parameters: {
+                                  'Screen Name': 'Profile',
+                                  'Navigate To': 'Login Onboard Screen',
+                                },
+                              );
+                              logFirebaseEvent('btnbackIcon_navigate_back');
+                              context.safePop();
+                            }
                           },
                         ),
                       ),
@@ -204,10 +221,10 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                   width: MediaQuery.sizeOf(context).width * 1.0,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(8.0),
-                      bottomRight: Radius.circular(8.0),
                       topLeft: Radius.circular(8.0),
                       topRight: Radius.circular(8.0),
+                      bottomLeft: Radius.circular(8.0),
+                      bottomRight: Radius.circular(8.0),
                     ),
                   ),
                   child: Align(
@@ -242,6 +259,22 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                         if (_model.connectivityResult == true) {
                           if (FFAppState().phoneNo != null &&
                               FFAppState().phoneNo != '') {
+                            logFirebaseEvent('Button_custom_action');
+                            await actions.facebookEventClass(
+                              FFAppState().countryCode,
+                              '0',
+                              '0',
+                              0.0,
+                              0,
+                              0.0,
+                              'phoneNumberEnter',
+                              FFAppState().emptyJson,
+                              '0',
+                              '0',
+                              '0',
+                              '0',
+                              '0',
+                            );
                             logFirebaseEvent('Button_backend_call');
                             _model.apiResultqrg =
                                 await QuickartGroup.loginCall.call(
@@ -250,6 +283,9 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                               dialCode: FFAppState().dialCode,
                             );
 
+                            logFirebaseEvent('Button_update_page_state');
+                            _model.isloginBtnClicked = true;
+                            safeSetState(() {});
                             if ((_model.apiResultqrg?.succeeded ?? true)) {
                               if (FFAppConstants.statusAPI1 ==
                                   getJsonField(
@@ -329,9 +365,8 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                     (_model.apiResultqrg?.jsonBody ?? ''),
                                     r'''$.data.country_code''',
                                   ).toString();
-                                  FFAppState().deleteUsserType();
-                                  FFAppState().usserType = '';
-
+                                  FFAppState()
+                                      .deleteUsserType(resetState: true);
                                   safeSetState(() {});
                                   logFirebaseEvent('Button_custom_action');
                                   await actions.facebookEventClass(
@@ -416,9 +451,8 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                     (_model.apiResultqrg?.jsonBody ?? ''),
                                     r'''$.data.country_code''',
                                   ).toString();
-                                  FFAppState().deleteUsserType();
-                                  FFAppState().usserType = '';
-
+                                  FFAppState()
+                                      .deleteUsserType(resetState: true);
                                   safeSetState(() {});
                                 }
                               } else {
@@ -444,9 +478,8 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                   FFAppState().countryCode =
                                       FFAppState().countryCode;
                                   FFAppState().phoneNo = FFAppState().phoneNo;
-                                  FFAppState().deleteUsserType();
-                                  FFAppState().usserType = '';
-
+                                  FFAppState()
+                                      .deleteUsserType(resetState: true);
                                   safeSetState(() {});
                                 } else {
                                   logFirebaseEvent('Button_show_snack_bar');
@@ -463,10 +496,29 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                           fontSize: 10.0,
                                         ),
                                       ),
-                                      duration: Duration(milliseconds: 1000),
+                                      duration: Duration(milliseconds: 4500),
                                       backgroundColor:
                                           FFAppConstants.primaryPurpleE4D8F5,
                                     ),
+                                  );
+                                  logFirebaseEvent('Button_custom_action');
+                                  await actions.facebookEventClass(
+                                    'Mobile',
+                                    FFAppState().phoneNo,
+                                    getJsonField(
+                                      (_model.apiResultqrg?.jsonBody ?? ''),
+                                      r'''$.message''',
+                                    ).toString(),
+                                    0.0,
+                                    0,
+                                    0.0,
+                                    'login',
+                                    FFAppState().emptyJson,
+                                    ' ',
+                                    ' ',
+                                    ' ',
+                                    ' ',
+                                    ' ',
                                   );
                                 }
                               }
@@ -492,9 +544,7 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                 FFAppState().countryCode =
                                     FFAppState().countryCode;
                                 FFAppState().phoneNo = FFAppState().phoneNo;
-                                FFAppState().deleteUsserType();
-                                FFAppState().usserType = '';
-
+                                FFAppState().deleteUsserType(resetState: true);
                                 safeSetState(() {});
                               } else {
                                 logFirebaseEvent('Button_show_snack_bar');
@@ -511,10 +561,29 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                                         fontSize: 10.0,
                                       ),
                                     ),
-                                    duration: Duration(milliseconds: 1000),
+                                    duration: Duration(milliseconds: 3950),
                                     backgroundColor:
                                         FFAppConstants.primaryPurpleE4D8F5,
                                   ),
+                                );
+                                logFirebaseEvent('Button_custom_action');
+                                await actions.facebookEventClass(
+                                  'Mobile',
+                                  FFAppState().phoneNo,
+                                  getJsonField(
+                                    (_model.apiResultqrg?.jsonBody ?? ''),
+                                    r'''$.message''',
+                                  ).toString(),
+                                  0.0,
+                                  0,
+                                  0.0,
+                                  'login',
+                                  FFAppState().emptyJson,
+                                  ' ',
+                                  ' ',
+                                  ' ',
+                                  ' ',
+                                  ' ',
                                 );
                               }
                             }
@@ -588,10 +657,10 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                           width: 1.0,
                         ),
                         borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(6.0),
-                          bottomRight: Radius.circular(6.0),
                           topLeft: Radius.circular(6.0),
                           topRight: Radius.circular(6.0),
+                          bottomLeft: Radius.circular(6.0),
+                          bottomRight: Radius.circular(6.0),
                         ),
                         hoverColor: FFAppConstants.indigoColor,
                         hoverTextColor: FFAppConstants.yellowColor,

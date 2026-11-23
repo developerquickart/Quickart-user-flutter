@@ -1,6 +1,6 @@
 // ignore_for_file: unnecessary_getters_setters
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
@@ -135,7 +135,7 @@ Map<String, dynamic> getItemSelectedQTYFirestoreData(
   final firestoreData = mapToFirestore(itemSelectedQTY.toMap());
 
   // Add any Firestore field values
-  itemSelectedQTY.firestoreUtilData.fieldValues
+  mapToFirestore(itemSelectedQTY.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

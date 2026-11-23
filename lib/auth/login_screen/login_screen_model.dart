@@ -15,6 +15,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreenModel extends FlutterFlowModel<LoginScreenWidget> {
+  ///  Local state fields for this page.
+
+  bool isloginBtnClicked = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Custom Action - getDeviceID] action in loginScreen widget.

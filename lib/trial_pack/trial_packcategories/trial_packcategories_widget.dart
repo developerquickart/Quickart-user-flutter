@@ -38,7 +38,8 @@ class TrialPackcategoriesWidget extends StatefulWidget {
       _TrialPackcategoriesWidgetState();
 }
 
-class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
+class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget>
+    with WidgetsBindingObserver {
   late TrialPackcategoriesModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -47,53 +48,71 @@ class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => TrialPackcategoriesModel());
-
-    logFirebaseEvent('screen_view',
-        parameters: {'screen_name': 'TrialPackcategories'});
-    // On page load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      logFirebaseEvent('TRIAL_PACKCATEGORIES_TrialPackcategories');
-      if (widget!.utmSource != null && widget!.utmSource != '') {
-        logFirebaseEvent('TrialPackcategories_backend_call');
-        _model.apiResultSeoSource = await QuickartGroup.seosourceCall.call(
-          utmSource: widget!.utmSource,
-          utmcampaign: widget!.utmCampaign,
-          utmnetwork: widget!.utmNetwork,
-          utmmedium: widget!.utmMedium,
-          utmkeyword: widget!.utmNetwork,
-          placement: widget!.utmPlacement,
-          userid: FFAppState().userID,
-          deviceid: FFAppState().deviceID,
-          fcmtoken: FFAppState().fcmToken,
-          platform: FFAppState().platform,
-        );
-
-        if (!(_model.apiResultSeoSource?.succeeded ?? true)) {
-          logFirebaseEvent('TrialPackcategories_show_snack_bar');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'seo api failed',
-                style: TextStyle(
-                  color: FlutterFlowTheme.of(context).primaryText,
-                ),
-              ),
-              duration: Duration(milliseconds: 4000),
-              backgroundColor: FFAppConstants.NeutralBlack50Color,
-            ),
-          );
-        }
-      }
-    });
-
-    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
+    WidgetsBinding.instance.addObserver(this);
+    _reloadPage();
   }
 
   @override
   void dispose() {
-    _model.dispose();
+    WidgetsBinding.instance.removeObserver(this);
 
     super.dispose();
+  }
+
+//Page Load bacome in foreground...G1
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // App has come back to foreground
+      _reloadPage();
+    }
+  }
+
+//Page Load setup...G1
+  void _reloadPage() {
+    setState(() {
+      //Add initstate code
+
+      logFirebaseEvent('screen_view',
+          parameters: {'screen_name': 'TrialPackcategories'});
+      // On page load action.
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        logFirebaseEvent('TRIAL_PACKCATEGORIES_TrialPackcategories');
+        if (widget!.utmSource != null && widget!.utmSource != '') {
+          logFirebaseEvent('TrialPackcategories_backend_call');
+          _model.apiResultSeoSource = await QuickartGroup.seosourceCall.call(
+            utmSource: widget!.utmSource,
+            utmcampaign: widget!.utmCampaign,
+            utmnetwork: widget!.utmNetwork,
+            utmmedium: widget!.utmMedium,
+            utmkeyword: widget!.utmNetwork,
+            placement: widget!.utmPlacement,
+            userid: FFAppState().userID,
+            deviceid: FFAppState().deviceID,
+            fcmtoken: FFAppState().fcmToken,
+            platform: FFAppState().platform,
+          );
+
+          if (!(_model.apiResultSeoSource?.succeeded ?? true)) {
+            logFirebaseEvent('TrialPackcategories_show_snack_bar');
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'seo api failed',
+                  style: TextStyle(
+                    color: FlutterFlowTheme.of(context).primaryText,
+                  ),
+                ),
+                duration: Duration(milliseconds: 4000),
+                backgroundColor: FFAppConstants.NeutralBlack50Color,
+              ),
+            );
+          }
+        }
+      });
+
+      WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
+    });
   }
 
   @override
@@ -124,9 +143,8 @@ class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
             ),
             onPressed: () async {
               logFirebaseEvent('TRIAL_PACKCATEGORIES_chevron_left_ICN_ON');
-              logFirebaseEvent('IconButton_navigate_to');
-
-              context.goNamed(DashboardScreenWidget.routeName);
+              logFirebaseEvent('IconButton_navigate_back');
+              context.safePop();
             },
           ),
           title: InkWell(
@@ -188,6 +206,14 @@ class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
                             ..complete(QuickartGroup.trialproductlistCall.call(
                               userId: FFAppState().userID,
                               platform: isiOS ? 'ios' : 'android',
+                              zoneID: getJsonField(
+                                FFAppState().zoneInfo,
+                                r'''$.zone_id''',
+                              ).toString(),
+                              storeID: getJsonField(
+                                FFAppState().zoneInfo,
+                                r'''$.store_id''',
+                              ).toString(),
                             )))
                           .future,
                       builder: (context, snapshot) {
@@ -270,6 +296,7 @@ class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
                                         catteeDataItem,
                                         r'''$.title''',
                                       ).toString();
+                                      FFAppState().screenName = 'trailList';
                                       safeSetState(() {});
                                       logFirebaseEvent(
                                           'Container_google_analytics_event');
@@ -343,9 +370,6 @@ class _TrialPackcategoriesWidgetState extends State<TrialPackcategoriesWidget> {
                                                       Radius.circular(20.0),
                                                   bottomRight:
                                                       Radius.circular(20.0),
-                                                  topLeft: Radius.circular(0.0),
-                                                  topRight:
-                                                      Radius.circular(0.0),
                                                 ),
                                               ),
                                               child: Align(

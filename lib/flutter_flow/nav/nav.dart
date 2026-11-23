@@ -35,7 +35,7 @@ class AppStateNotifier extends ChangeNotifier {
 
   BaseAuthUser? initialUser;
   BaseAuthUser? user;
-  bool showSplashImage = false;
+  bool showSplashImage = true;
   String? _redirectLocation;
 
   /// Determines whether the app will refresh and build again when a sign
@@ -569,7 +569,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: OrderSuccessFailScreenWidget.routeName,
           path: OrderSuccessFailScreenWidget.routePath,
-          builder: (context, params) => OrderSuccessFailScreenWidget(),
+          builder: (context, params) => OrderSuccessFailScreenWidget(
+            groupID: params.getParam(
+              'groupID',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
           name: OrderCancelScreenWidget.routeName,
@@ -599,6 +604,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
             orderType: params.getParam(
               'orderType',
+              ParamType.String,
+            ),
+            groupID: params.getParam(
+              'groupID',
               ParamType.String,
             ),
           ),
@@ -727,7 +736,36 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: TrialProductListingWidget.routeName,
           path: TrialProductListingWidget.routePath,
-          builder: (context, params) => TrialProductListingWidget(),
+          builder: (context, params) => TrialProductListingWidget(
+            id: params.getParam(
+              'id',
+              ParamType.String,
+            ),
+            utmSource: params.getParam(
+              'utmSource',
+              ParamType.String,
+            ),
+            utmCampaign: params.getParam(
+              'utmCampaign',
+              ParamType.String,
+            ),
+            utmNetwork: params.getParam(
+              'utmNetwork',
+              ParamType.String,
+            ),
+            utmMedium: params.getParam(
+              'utmMedium',
+              ParamType.String,
+            ),
+            utmKeyword: params.getParam(
+              'utmKeyword',
+              ParamType.String,
+            ),
+            utmPlacement: params.getParam(
+              'utmPlacement',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
           name: ProductRatingReveiwScreenWidget.routeName,
@@ -996,11 +1034,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: GoogleMapsRedirectCopyWidget.routeName,
-          path: GoogleMapsRedirectCopyWidget.routePath,
-          builder: (context, params) => GoogleMapsRedirectCopyWidget(),
-        ),
-        FFRoute(
           name: DailyCartScreenCopyWidget.routeName,
           path: DailyCartScreenCopyWidget.routePath,
           builder: (context, params) => DailyCartScreenCopyWidget(),
@@ -1190,16 +1223,16 @@ class FFRoute {
                 )
               : builder(context, ffParams);
           final child = appStateNotifier.loading
-              ? Container(
-                  color: Colors.white,
-                  // child: Center(
-                  //   child: Image.asset(
-                  //     'assets/images/Quickart_Icon.png',
-                  //     width: 300.0,
-                  //     height: 300.0,
-                  //     fit: BoxFit.cover,
-                  //   ),
-                  // ),
+              ? Center(
+                  child: SizedBox(
+                    width: 60.0,
+                    height: 60.0,
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Color(0xFF2E317E),
+                      ),
+                    ),
+                  ),
                 )
               : PushNotificationsHandler(child: page);
 
@@ -1207,6 +1240,7 @@ class FFRoute {
           return transitionInfo.hasTransition
               ? CustomTransitionPage(
                   key: state.pageKey,
+                  name: state.name,
                   child: child,
                   transitionDuration: transitionInfo.duration,
                   transitionsBuilder:
@@ -1216,6 +1250,10 @@ class FFRoute {
                     duration: transitionInfo.duration,
                     reverseDuration: transitionInfo.duration,
                     alignment: transitionInfo.alignment,
+                    curve: transitionInfo.transitionType ==
+                            PageTransitionType.scale
+                        ? const Interval(0.0, 0.5)
+                        : Curves.linear,
                     child: child,
                   ).buildTransitions(
                     context,
@@ -1224,7 +1262,8 @@ class FFRoute {
                     child,
                   ),
                 )
-              : MaterialPage(key: state.pageKey, child: child);
+              : MaterialPage(
+                  key: state.pageKey, name: state.name, child: child);
         },
         routes: routes,
       );

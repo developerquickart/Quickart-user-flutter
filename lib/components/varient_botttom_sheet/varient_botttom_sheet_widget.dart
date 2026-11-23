@@ -686,7 +686,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                             _model.addtoCart = await QuickartGroup.addToCartCall.call(
                                                                                               userid: FFAppState().userID,
                                                                                               qty: '1',
-                                                                                              storeid: FFAppState().storeID,
+                                                                                              storeid: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.store_id''',
+                                                                                              ).toString(),
                                                                                               varientid: getJsonField(
                                                                                                 productDetailItem,
                                                                                                 r'''$.varient_id''',
@@ -701,6 +704,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                 r'''$.product_name''',
                                                                                               ).toString(),
                                                                                               platform: isiOS ? 'ios' : 'android',
+                                                                                              zoneID: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.zone_id''',
+                                                                                              ).toString(),
                                                                                             );
 
                                                                                             if ((_model.addtoCart?.succeeded ?? true)) {
@@ -742,7 +749,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                 logFirebaseEvent('Button_backend_call');
                                                                                                 _model.apiResult21i = await QuickartGroup.updatecartCall.call(
                                                                                                   userID: FFAppState().userID,
-                                                                                                  storeID: FFAppState().storeID,
+                                                                                                  storeID: getJsonField(
+                                                                                                    FFAppState().zoneInfo,
+                                                                                                    r'''$.store_id''',
+                                                                                                  ).toString(),
                                                                                                   varientIDJson: _model.varientIDs,
                                                                                                   productFeatureID: _model.isFeaturesSelected.toString(),
                                                                                                 );
@@ -859,7 +869,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                             _model.apiResultco3 = await QuickartGroup.addtosubcartCall.call(
                                                                                               userid: FFAppState().userID,
                                                                                               qty: '1',
-                                                                                              storeid: FFAppState().storeID,
+                                                                                              storeid: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.store_id''',
+                                                                                              ).toString(),
                                                                                               varientid: getJsonField(
                                                                                                 productDetailItem,
                                                                                                 r'''$.varient_id''',
@@ -918,7 +931,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                               logFirebaseEvent('Button_backend_call');
                                                                                               _model.apiResultupdateSubCart2 = await QuickartGroup.updatessubcartCall.call(
                                                                                                 userID: FFAppState().userID,
-                                                                                                storeID: FFAppState().storeID,
+                                                                                                storeID: getJsonField(
+                                                                                                  FFAppState().zoneInfo,
+                                                                                                  r'''$.store_id''',
+                                                                                                ).toString(),
                                                                                                 varientIDJson: _model.varientIDs,
                                                                                                 productFeatureID: _model.isFeaturesSelected.toString(),
                                                                                               );
@@ -1108,7 +1124,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                     logFirebaseEvent('Button_backend_call');
                                                                                                     _model.addtocart = await QuickartGroup.addToCartCall.call(
                                                                                                       userid: FFAppState().userID,
-                                                                                                      storeid: FFAppState().storeID,
+                                                                                                      storeid: getJsonField(
+                                                                                                        FFAppState().zoneInfo,
+                                                                                                        r'''$.store_id''',
+                                                                                                      ).toString(),
                                                                                                       deviceid: FFAppState().deviceID,
                                                                                                       qty: functions.addRemoveQTY(
                                                                                                           getJsonField(
@@ -1129,6 +1148,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                         r'''$.product_name''',
                                                                                                       ).toString(),
                                                                                                       platform: isiOS ? 'ios' : 'android',
+                                                                                                      zoneID: getJsonField(
+                                                                                                        FFAppState().zoneInfo,
+                                                                                                        r'''$.zone_id''',
+                                                                                                      ).toString(),
                                                                                                     );
 
                                                                                                     if ((_model.addtocart?.succeeded ?? true)) {
@@ -1243,7 +1266,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                             r'''$.subcartQty''',
                                                                                                           ),
                                                                                                           'remove'),
-                                                                                                      storeid: FFAppState().storeID,
+                                                                                                      storeid: getJsonField(
+                                                                                                        FFAppState().zoneInfo,
+                                                                                                        r'''$.store_id''',
+                                                                                                      ).toString(),
                                                                                                       varientid: getJsonField(
                                                                                                         productDetailItem,
                                                                                                         r'''$.varient_id''',
@@ -1317,7 +1343,7 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                         ),
                                                                                                         'remove',
                                                                                                         FFAppState().emptyJson,
-                                                                                                        'emptyjson',
+                                                                                                        'subscription',
                                                                                                         ' ',
                                                                                                         ' ',
                                                                                                         ' ',
@@ -1483,7 +1509,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                                 r'''$.cart_qty''',
                                                                                                               ),
                                                                                                               'add'),
-                                                                                                          storeid: FFAppState().storeID,
+                                                                                                          storeid: getJsonField(
+                                                                                                            FFAppState().zoneInfo,
+                                                                                                            r'''$.store_id''',
+                                                                                                          ).toString(),
                                                                                                           varientid: getJsonField(
                                                                                                             productDetailItem,
                                                                                                             r'''$.varient_id''',
@@ -1498,6 +1527,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                             r'''$.product_name''',
                                                                                                           ).toString(),
                                                                                                           platform: isiOS ? 'ios' : 'android',
+                                                                                                          zoneID: getJsonField(
+                                                                                                            FFAppState().zoneInfo,
+                                                                                                            r'''$.zone_id''',
+                                                                                                          ).toString(),
                                                                                                         );
 
                                                                                                         if ((_model.cartadd?.succeeded ?? true)) {
@@ -1666,7 +1699,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                               r'''$.subcartQty''',
                                                                                                             ),
                                                                                                             'add'),
-                                                                                                        storeid: FFAppState().storeID,
+                                                                                                        storeid: getJsonField(
+                                                                                                          FFAppState().zoneInfo,
+                                                                                                          r'''$.store_id''',
+                                                                                                        ).toString(),
                                                                                                         varientid: getJsonField(
                                                                                                           productDetailItem,
                                                                                                           r'''$.varient_id''',
@@ -1725,7 +1761,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                         logFirebaseEvent('Button_backend_call');
                                                                                                         _model.apiResultupdateSubCart4 = await QuickartGroup.updatessubcartCall.call(
                                                                                                           userID: FFAppState().userID,
-                                                                                                          storeID: FFAppState().storeID,
+                                                                                                          storeID: getJsonField(
+                                                                                                            FFAppState().zoneInfo,
+                                                                                                            r'''$.store_id''',
+                                                                                                          ).toString(),
                                                                                                           varientIDJson: _model.varientIDs,
                                                                                                           productFeatureID: _model.isFeaturesSelected.toString(),
                                                                                                         );
@@ -1757,7 +1796,7 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                               ),
                                                                                                               'add',
                                                                                                               FFAppState().emptyJson,
-                                                                                                              'emptyjson',
+                                                                                                              'subscription',
                                                                                                               ' ',
                                                                                                               ' ',
                                                                                                               ' ',
@@ -2000,10 +2039,6 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                           logFirebaseEvent('Container_update_component_state');
 
                                                                                           _model.updatePage(() {});
-                                                                                          logFirebaseEvent('Container_navigate_to');
-
-                                                                                          context.pushNamed(CartSubscriptionScreenWidget.routeName);
-
                                                                                           logFirebaseEvent('Container_update_app_state');
                                                                                           FFAppState().categoryName = 'sub';
                                                                                           safeSetState(() {});
@@ -2031,6 +2066,19 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                               'Navigate To': 'Subscription Cart Screen',
                                                                                             },
                                                                                           );
+                                                                                          if (getJsonField(
+                                                                                                FFAppState().appInfo,
+                                                                                                r'''$.user_type''',
+                                                                                              ) !=
+                                                                                              null) {
+                                                                                            logFirebaseEvent('Container_navigate_to');
+
+                                                                                            context.pushNamed(DailyCartScreenWidget.routeName);
+                                                                                          } else {
+                                                                                            logFirebaseEvent('Container_navigate_to');
+
+                                                                                            context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                          }
                                                                                         },
                                                                                         child: Container(
                                                                                           width: 110.0,
@@ -2103,7 +2151,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                             _model.apiResultco33 = await QuickartGroup.addtosubcartCall.call(
                                                                                               userid: FFAppState().userID,
                                                                                               qty: '1',
-                                                                                              storeid: FFAppState().storeID,
+                                                                                              storeid: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.store_id''',
+                                                                                              ).toString(),
                                                                                               varientid: getJsonField(
                                                                                                 productDetailItem,
                                                                                                 r'''$.varient_id''',
@@ -2162,7 +2213,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                               logFirebaseEvent('Container_backend_call');
                                                                                               _model.apiResultupdateSubCart22 = await QuickartGroup.updatessubcartCall.call(
                                                                                                 userID: FFAppState().userID,
-                                                                                                storeID: FFAppState().storeID,
+                                                                                                storeID: getJsonField(
+                                                                                                  FFAppState().zoneInfo,
+                                                                                                  r'''$.store_id''',
+                                                                                                ).toString(),
                                                                                                 varientIDJson: _model.varientIDs,
                                                                                                 productFeatureID: _model.isFeaturesSelected.toString(),
                                                                                               );
@@ -2194,7 +2248,7 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                     ),
                                                                                                     'add',
                                                                                                     FFAppState().emptyJson,
-                                                                                                    'emptyjson',
+                                                                                                    'subscription',
                                                                                                     ' ',
                                                                                                     ' ',
                                                                                                     ' ',
@@ -2212,9 +2266,19 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                   );
                                                                                                   logFirebaseEvent('Container_bottom_sheet');
                                                                                                   Navigator.pop(context);
-                                                                                                  logFirebaseEvent('Container_navigate_to');
+                                                                                                  if (getJsonField(
+                                                                                                        FFAppState().appInfo,
+                                                                                                        r'''$.user_type''',
+                                                                                                      ) !=
+                                                                                                      null) {
+                                                                                                    logFirebaseEvent('Container_navigate_to');
 
-                                                                                                  context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                                    context.pushNamed(DailyCartScreenWidget.routeName);
+                                                                                                  } else {
+                                                                                                    logFirebaseEvent('Container_navigate_to');
+
+                                                                                                    context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                                  }
                                                                                                 } else {
                                                                                                   logFirebaseEvent('Container_show_snack_bar');
                                                                                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -3111,8 +3175,11 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                 .call(
                                                           userID: FFAppState()
                                                               .userID,
-                                                          storeID: FFAppState()
-                                                              .storeID,
+                                                          storeID: getJsonField(
+                                                            FFAppState()
+                                                                .zoneInfo,
+                                                            r'''$.store_id''',
+                                                          ).toString(),
                                                           productFeatureID:
                                                               getJsonField(
                                                             featureModelItem,
@@ -3294,8 +3361,11 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                 .call(
                                                           userID: FFAppState()
                                                               .userID,
-                                                          storeID: FFAppState()
-                                                              .storeID,
+                                                          storeID: getJsonField(
+                                                            FFAppState()
+                                                                .zoneInfo,
+                                                            r'''$.store_id''',
+                                                          ).toString(),
                                                           varientIDJson:
                                                               _model.varientIDs,
                                                           productFeatureID:

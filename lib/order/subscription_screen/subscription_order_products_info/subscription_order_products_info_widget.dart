@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'dart:async';
@@ -61,7 +62,7 @@ class _SubscriptionOrderProductsInfoWidgetState
     context.watch<FFAppState>();
 
     return FutureBuilder<ApiCallResponse>(
-      future: (_model.apiRequestCompleter2 ??= Completer<ApiCallResponse>()
+      future: (_model.apiRequestCompleter ??= Completer<ApiCallResponse>()
             ..complete(QuickartGroup.subscriptionMergedCall.call(
               groupId: FFAppState().cartID,
               platform: isiOS ? 'ios' : 'android',
@@ -107,22 +108,17 @@ class _SubscriptionOrderProductsInfoWidgetState
                 ),
                 onPressed: () async {
                   logFirebaseEvent('SUBSCRIPTION_ORDER_PRODUCTS_INFO_arrow_b');
-                  logFirebaseEvent('IconButton_navigate_to');
-
-                  // context.goNamed(
-                  //   SubscriptionOrderProductsWidget.routeName,
-                  //   queryParameters: {
-                  //     'orderDate': serializeParam(
-                  //       widget!.orderDate,
-                  //       ParamType.String,
-                  //     ),
-                  //     'orderPrice': serializeParam(
-                  //       widget!.orderPrice,
-                  //       ParamType.String,
-                  //     ),
-                  //   }.withoutNulls,
-                  // );
-                                     context.pop(true);
+                  logFirebaseEvent('IconButton_custom_action');
+                  await actions.navigrateToSubscriptionOrder(
+                    context,
+                    () async {
+                      logFirebaseEvent('_refresh_database_request');
+                      safeSetState(() => _model.apiRequestCompleter = null);
+                      await _model.waitForApiRequestCompleted();
+                    },
+                    widget!.orderDate!,
+                    widget!.orderPrice!,
+                  );
                 },
               ),
               title: Column(
@@ -277,7 +273,7 @@ class _SubscriptionOrderProductsInfoWidgetState
               centerTitle: false,
               elevation: 2.0,
             ),
-             body: SafeArea(
+            body: SafeArea(
               top: true,
               child: Stack(
                 children: [
@@ -324,23 +320,21 @@ class _SubscriptionOrderProductsInfoWidgetState
                                     onTap: () async {
                                       logFirebaseEvent(
                                           'SUBSCRIPTION_ORDER_PRODUCTS_INFO_Icon_yp');
-                                      logFirebaseEvent('Icon_navigate_to');
-
-                                      // context.goNamed(
-                                      //   SubscriptionOrderProductsWidget
-                                      //       .routeName,
-                                      //   queryParameters: {
-                                      //     'orderDate': serializeParam(
-                                      //       widget!.orderDate,
-                                      //       ParamType.String,
-                                      //     ),
-                                      //     'orderPrice': serializeParam(
-                                      //       widget!.orderPrice,
-                                      //       ParamType.String,
-                                      //     ),
-                                      //   }.withoutNulls,
-                                      // );
-                                                         context.pop(true);
+                                      logFirebaseEvent('Icon_custom_action');
+                                      await actions
+                                          .navigrateToSubscriptionOrder(
+                                        context,
+                                        () async {
+                                          logFirebaseEvent(
+                                              '_refresh_database_request');
+                                          safeSetState(() => _model
+                                              .apiRequestCompleter = null);
+                                          await _model
+                                              .waitForApiRequestCompleted();
+                                        },
+                                        widget!.orderDate!,
+                                        widget!.orderPrice!,
+                                      );
                                     },
                                     child: Icon(
                                       Icons.cancel_outlined,
@@ -525,12 +519,46 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                         ?.succeeded ??
                                                                     true)) {
                                                                   logFirebaseEvent(
+                                                                      'Container_custom_action');
+                                                                  await actions
+                                                                      .facebookEventClass(
+                                                                    getJsonField(
+                                                                      subscriptionDetailsItem,
+                                                                      r'''$.subscription_id''',
+                                                                    ).toString(),
+                                                                    getJsonField(
+                                                                      subscriptionDetailsItem,
+                                                                      r'''$.cart_id''',
+                                                                    ).toString(),
+                                                                    getJsonField(
+                                                                      subscriptionDetailsItem,
+                                                                      r'''$.store_order_id''',
+                                                                    ).toString(),
+                                                                    0.0,
+                                                                    0,
+                                                                    0.0,
+                                                                    'subscriptionPause',
+                                                                    FFAppState()
+                                                                        .emptyJson,
+                                                                    dateTimeFormat(
+                                                                        "yMMMd",
+                                                                        getCurrentTimestamp),
+                                                                    FFAppState()
+                                                                        .userID,
+                                                                    getJsonField(
+                                                                      subscriptionDetailsItem,
+                                                                      r'''$.delivery_date''',
+                                                                    ).toString(),
+                                                                    '0',
+                                                                    '0',
+                                                                  );
+                                                                  logFirebaseEvent(
                                                                       'Container_refresh_database_request');
                                                                   safeSetState(() =>
-                                                                      _model.apiRequestCompleter2 =
+                                                                      _model.apiRequestCompleter =
                                                                           null);
                                                                   await _model
-                                                                      .waitForApiRequestCompleted2();
+                                                                      .waitForApiRequestCompleted();
                                                                   logFirebaseEvent(
                                                                       'Container_wait__delay');
                                                                   await Future
@@ -1606,9 +1634,26 @@ class _SubscriptionOrderProductsInfoWidgetState
                                             logFirebaseEvent(
                                                 'Button_refresh_database_request');
                                             safeSetState(() => _model
-                                                .apiRequestCompleter2 = null);
+                                                .apiRequestCompleter = null);
                                             await _model
-                                                .waitForApiRequestCompleted2();
+                                                .waitForApiRequestCompleted();
+                                            logFirebaseEvent(
+                                                'Button_custom_action');
+                                            await actions.facebookEventClass(
+                                              _model.subscriptionId!,
+                                              _model.subscriptionCartId!,
+                                              _model.orderTimeSlot!,
+                                              0.0,
+                                              0,
+                                              0.0,
+                                              'subscriptionResume',
+                                              FFAppState().emptyJson,
+                                              _model.orderTimeSlot,
+                                              FFAppState().userID,
+                                              '0',
+                                              '0',
+                                              '0',
+                                            );
                                             logFirebaseEvent(
                                                 'Button_wait__delay');
                                             await Future.delayed(

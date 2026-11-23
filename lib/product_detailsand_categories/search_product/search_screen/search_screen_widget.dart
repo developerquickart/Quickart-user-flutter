@@ -75,8 +75,15 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
       future: (_model.apiRequestCompleter ??= Completer<ApiCallResponse>()
             ..complete(QuickartGroup.trendingrecentsearchCall.call(
               userid: FFAppState().userID,
-              storeid: FFAppState().storeID,
+              storeid: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.store_id''',
+              ).toString(),
               platform: isiOS ? 'ios' : 'android',
+              zoneID: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.zone_id''',
+              ).toString(),
             )))
           .future,
       builder: (context, snapshot) {
@@ -198,12 +205,24 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                                                     logFirebaseEvent(
                                                         'SEARCH_SCREEN_TextField_u34f8mc4_ON_TEXT');
                                                     logFirebaseEvent(
-                                                        'TextField_navigate_to');
-
-                                                    context.pushNamed(
-                                                        SearchResultScreenWidget
-                                                            .routeName);
-
+                                                        'TextField_custom_action');
+                                                    await actions
+                                                        .facebookEventClass(
+                                                      FFAppState().userID,
+                                                      _model
+                                                          .textController.text,
+                                                      '0',
+                                                      0.0,
+                                                      0,
+                                                      0.0,
+                                                      'searchStart',
+                                                      FFAppState().emptyJson,
+                                                      '0',
+                                                      '0',
+                                                      '0',
+                                                      '0',
+                                                      '0',
+                                                    );
                                                     logFirebaseEvent(
                                                         'TextField_update_app_state');
                                                     FFAppState().userID =
@@ -216,6 +235,13 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                                                             .searchScreenNaviagtion =
                                                         'subscription';
                                                     safeSetState(() {});
+                                                    logFirebaseEvent(
+                                                        'TextField_navigate_to');
+
+                                                    context.pushNamed(
+                                                        SearchResultScreenWidget
+                                                            .routeName);
+
                                                     logFirebaseEvent(
                                                         'TextField_google_analytics_event');
                                                     logFirebaseEvent(
@@ -522,6 +548,28 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                                                               SearchResultScreenWidget
                                                                   .routeName);
 
+                                                          logFirebaseEvent(
+                                                              'Button_custom_action');
+                                                          await actions
+                                                              .facebookEventClass(
+                                                            FFAppState().userID,
+                                                            getJsonField(
+                                                              keywordItem,
+                                                              r'''$.keyword''',
+                                                            ).toString(),
+                                                            '0',
+                                                            0.0,
+                                                            0,
+                                                            0.0,
+                                                            'searchStart',
+                                                            FFAppState()
+                                                                .emptyJson,
+                                                            '0',
+                                                            '0',
+                                                            '0',
+                                                            '0',
+                                                            '0',
+                                                          );
                                                           logFirebaseEvent(
                                                               'Button_update_app_state');
                                                           FFAppState().userID =
@@ -1108,7 +1156,7 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                         alignment: AlignmentDirectional(0.0, 1.0),
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              30.0, 0.0, 30.0, 20.0),
+                              20.0, 0.0, 20.0, 20.0),
                           child: Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
@@ -1131,7 +1179,12 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                                 onTap: () async {
                                   logFirebaseEvent(
                                       'SEARCH_SCREEN_PAGE_Row_65w2muy3_ON_TAP');
-                                  if (FFAppState().cartTotalCount < 1) {
+                                  if ((FFAppState().cartTotalCount < 1) &&
+                                      (getJsonField(
+                                            FFAppState().appInfo,
+                                            r'''$.user_type''',
+                                          ) ==
+                                          null)) {
                                     logFirebaseEvent('Row_navigate_to');
 
                                     context.pushNamed(
@@ -1215,105 +1268,53 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            RichText(
-                                              textScaler: MediaQuery.of(context)
-                                                  .textScaler,
-                                              text: TextSpan(
-                                                children: [
-                                                  TextSpan(
-                                                    text:
-                                                        'Congratulations !  You\'ve got ',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
+                                        Container(
+                                          width:
+                                              MediaQuery.sizeOf(context).width -
+                                                  60,
+                                          decoration: BoxDecoration(),
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Text(
+                                            () {
+                                              if (FFAppState().nullValue ==
+                                                  FFAppState().cartMessage) {
+                                                return '';
+                                              } else if (FFAppState()
+                                                          .cartMessage !=
+                                                      null &&
+                                                  FFAppState().cartMessage !=
+                                                      '') {
+                                                return FFAppState().cartMessage;
+                                              } else {
+                                                return '';
+                                              }
+                                            }(),
+                                            textAlign: TextAlign.center,
+                                            maxLines: 2,
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.montserrat(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
                                                   ),
-                                                  TextSpan(
-                                                    text: 'FREE DELIVERY.',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  )
-                                                ],
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 8.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                              ),
-                                            ),
-                                          ],
+                                                  color:
+                                                      FFAppConstants.whiteColor,
+                                                  fontSize: 12.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
                                         ),
                                         Padding(
                                           padding:
