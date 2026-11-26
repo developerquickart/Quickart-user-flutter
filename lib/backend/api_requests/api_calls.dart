@@ -356,6 +356,7 @@ class OneAPICall {
   "platform": ${platform == null ? 'null' : '"${platform}"'},
   "zone_id": ${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
+print('OneAPI Request Body: $ffApiRequestBody'); // Debug print for request body
     return ApiManager.instance.makeApiCall(
       callName: 'oneAPI',
       apiUrl: '${baseUrl}api/oneapi',
@@ -1466,6 +1467,7 @@ class AddToCartCall {
   "product_feature_id": ${featuresID == null ? 'null' : '"${featuresID}"'},
   "zone_id": ${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
+print('Add to Cart Request Body: $ffApiRequestBody'); // Debug print
     return ApiManager.instance.makeApiCall(
       callName: 'Add to Cart',
       apiUrl: '${baseUrl}api/add_to_cart_new',
@@ -3654,6 +3656,7 @@ class UpdateproductdetailsCall {
   "store_id": ${storeId == null ? 'null' : '"${storeId}"'},
   "zone_id" :${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
+print('UpdateproductdetailsCall---ffApiRequestBody: $ffApiRequestBody');
     return ApiManager.instance.makeApiCall(
       callName: 'updateproductdetails',
       apiUrl: '${baseUrl}api/updateproductdetails',
@@ -5775,7 +5778,7 @@ class GetZoneIDCall {
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'getZoneID',
-      apiUrl: '${baseUrl}functions/v1/resolve-zone-live',
+      apiUrl: '${baseUrl}functions/v1/resolve-zone-live-new',
       callType: ApiCallType.POST,
       headers: {},
       params: {},

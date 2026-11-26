@@ -388,7 +388,7 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                 } else {
                   logFirebaseEvent('IconButton_navigate_to');
 
-                  context.pushNamed(LoginOnBoardScreenWidget.routeName);
+                  context.pushNamed(QuickartsplashScreenWidget.routeName);
                 }
               }
             },

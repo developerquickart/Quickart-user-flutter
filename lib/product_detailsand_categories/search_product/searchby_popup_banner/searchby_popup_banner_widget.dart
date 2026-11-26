@@ -206,7 +206,7 @@ class _SearchbyPopupBannerWidgetState extends State<SearchbyPopupBannerWidget>
                 } else {
                   logFirebaseEvent('IconButton_navigate_to');
 
-                  context.pushNamed(LoginOnBoardScreenWidget.routeName);
+                  context.pushNamed(QuickartsplashScreenWidget.routeName);
                 }
               }
             },

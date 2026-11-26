@@ -298,6 +298,7 @@ class AppsflyerService {
     String deepLink,
     Map<String, dynamic> params,
   ) async {
+        await _ensureZoneInfo();
     await actions.facebookEventClass(
       deepLink,
       params['user_id']?.toString() ?? '',

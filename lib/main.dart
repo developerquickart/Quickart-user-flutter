@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import '/custom_code/actions/index.dart' as actions;
 import 'package:provider/provider.dart';
@@ -49,12 +50,23 @@ void main() async {
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   }
   await actions.initializePushNotification();
+    FirebaseMessaging.onBackgroundMessage(
+    firebaseMessagingBackgroundHandler,
+  );
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
     child: MyApp(),
   ));
 }
-
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(
+    RemoteMessage message) async {
+        await Firebase.initializeApp();
+  print("🔔 Background notification received");
+  print("Message ID: ${message.messageId}");
+  print("Notification: ${message.notification?.title}");
+  print("Data: ${message.data}");
+}
 Future<void> _initializeBackgroundServices() async {
   try {
     print("Background Init Start : ${DateTime.now()}");

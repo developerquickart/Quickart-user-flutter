@@ -21,7 +21,7 @@ import 'package:quic_kart/custom_code/appsflyer_service.dart';
 
 final FlutterLocalNotificationsPlugin _localNotifications =
     FlutterLocalNotificationsPlugin();
-
+bool _notificationInitialized = false;
 // ANDROID CHANNEL (Global)
 const AndroidNotificationChannel _channel = AndroidNotificationChannel(
   'high_importance_channel',
@@ -51,6 +51,7 @@ Future _showLocalNotification(
     channelDescription: 'Used for important notifications.',
     importance: Importance.max,
     priority: Priority.high,
+    playSound: true,
     icon: 'ic_notification',
   );
 
@@ -67,7 +68,7 @@ Future _showLocalNotification(
   );
 
   await _localNotifications.show(
-    0,
+    DateTime.now().millisecondsSinceEpoch ~/ 1000,
     title,
     body,
     details,
@@ -75,8 +76,25 @@ Future _showLocalNotification(
   );
 }
 
+void _handleNotificationTap(Map<String, dynamic> data) {
+  print('📬 Notification tapped: $data');
+
+  final deepLink = data['deep_link_value']?.toString();
+
+  if (deepLink != null && deepLink.isNotEmpty) {
+    AppsflyerService().navigateFromNotification(
+      deepLink,
+      Map<String, dynamic>.from(data),
+    );
+  }
+}
+
 /// ▶ MAIN CUSTOM ACTION — FlutterFlow calls this
 Future initializePushNotification() async {
+  if (_notificationInitialized) {
+    print('🔔 Notification already initialized');
+    return;
+  }
   print("🔔 Initializing Push Notifications...");
 
   // 1️⃣ Request permission
@@ -128,10 +146,19 @@ Future initializePushNotification() async {
 
       final data = jsonDecode(response.payload!);
 
-      AppsflyerService().navigateFromNotification(
-        data["deep_link_value"],
-        Map<String, dynamic>.from(data),
-      );
+      // AppsflyerService().navigateFromNotification(
+      //   data["deep_link_value"],
+      //   Map<String, dynamic>.from(data),
+      // );
+       try {
+        final data = jsonDecode(response.payload!);
+
+        _handleNotificationTap(
+          Map<String, dynamic>.from(data),
+        );
+      } catch (e) {
+        print('❌ Local notification payload error: $e');
+      }
     },
   );
 
@@ -158,23 +185,48 @@ Future initializePushNotification() async {
 
     final deepLink = message.data["deep_link_value"];
 
-    AppsflyerService().navigateFromNotification(
-      deepLink,
-      Map<String, dynamic>.from(message.data),
-    );
+    // AppsflyerService().navigateFromNotification(
+    //   deepLink,
+    //   Map<String, dynamic>.from(message.data),
+    // );
+      _handleNotificationTap(
+        Map<String, dynamic>.from(message.data),
+      );
   });
 
-  final message = await FirebaseMessaging.instance.getInitialMessage();
+  final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
 
-  print("🚀 Initial Message = ${message?.data}");
+  print("🚀 Initial Message = ${initialMessage?.data}");
 
-  NotificationService.instance.setInitialNotification(
-    message == null ? null : Map<String, dynamic>.from(message.data),
-  );
+  // NotificationService.instance.setInitialNotification(
+  //   initialMessage == null ? null : Map<String, dynamic>.from(initialMessage.data),
+  // );
+ if (initialMessage != null) {
+    print('🚀 Opened from terminated state');
+    print('Initial data: ${initialMessage.data}');
 
+    NotificationService.instance.setInitialNotification(
+      Map<String, dynamic>.from(initialMessage.data),
+    );
+  }
   print("✅ Push notification setup completed.");
 }
 
+// class NotificationService {
+//   NotificationService._();
+
+//   static final NotificationService instance = NotificationService._();
+
+//   Map<String, dynamic>? initialNotification;
+
+//   void setInitialNotification(Map<String, dynamic>? data) {
+//     initialNotification = data;
+//   }
+
+//   void clear() {
+//     initialNotification = null;
+//   }
+// }
 class NotificationService {
   NotificationService._();
 
@@ -182,11 +234,27 @@ class NotificationService {
 
   Map<String, dynamic>? initialNotification;
 
+  bool _isProcessing = false;
+
   void setInitialNotification(Map<String, dynamic>? data) {
     initialNotification = data;
+    print('📥 Initial notification saved: $data');
   }
 
-  void clear() {
+  void handleInitialNotification() {
+    if (_isProcessing || initialNotification == null) {
+      return;
+    }
+
+    _isProcessing = true;
+
+    final data = initialNotification!;
     initialNotification = null;
+
+    print('🚀 Processing terminated notification: $data');
+
+    _handleNotificationTap(data);
+
+    _isProcessing = false;
   }
 }

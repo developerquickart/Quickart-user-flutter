@@ -33,6 +33,7 @@ class _SearchAnimationState extends State<SearchAnimationScreen>
   late AnimationController _controller;
   late Animation<Offset> _animation;
   int _currentIndex = 0;
+  Timer? _textTimer;
 
   final List<String> _texts = [
     'Farm Fresh Dairy',
@@ -62,7 +63,12 @@ class _SearchAnimationState extends State<SearchAnimationScreen>
 
     // Set up a periodic timer to change the text every 2.75 seconds
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      Timer.periodic(Duration(milliseconds: 2750), (Timer timer) {
+      if (!mounted) return;
+      _textTimer = Timer.periodic(Duration(milliseconds: 2750), (Timer timer) {
+        if (!mounted) {
+          timer.cancel();
+          return;
+        }
         setState(() {
           _currentIndex = (_currentIndex + 1) % _texts.length;
         });
@@ -74,6 +80,7 @@ class _SearchAnimationState extends State<SearchAnimationScreen>
 
   @override
   void dispose() {
+    _textTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

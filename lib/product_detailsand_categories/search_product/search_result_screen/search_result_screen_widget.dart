@@ -276,7 +276,7 @@ class _SearchResultScreenWidgetState extends State<SearchResultScreenWidget>
                                   logFirebaseEvent('Icon_navigate_to');
 
                                   context.pushNamed(
-                                      LoginOnBoardScreenWidget.routeName);
+                                      QuickartsplashScreenWidget.routeName);
                                 }
                               }
                             }

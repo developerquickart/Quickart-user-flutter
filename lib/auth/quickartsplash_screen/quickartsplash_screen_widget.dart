@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:quic_kart/custom_code/actions/initialize_push_notification.dart';
 
 import '/backend/api_requests/api_calls.dart';
 import '/components/custom_alert_dailog/custom_alert_dailog_widget.dart';
@@ -55,7 +56,9 @@ class _QuickartsplashScreenWidgetState
       _initializeBackgroundServices();
       await _initializeApp();
     });
-
+WidgetsBinding.instance.addPostFrameCallback((_) {
+  NotificationService.instance.handleInitialNotification();
+});
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 

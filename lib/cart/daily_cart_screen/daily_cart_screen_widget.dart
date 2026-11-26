@@ -1137,7 +1137,13 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             FocusManager.instance.primaryFocus?.unfocus();
                                                                                                           },
                                                                                                           child: CustomAlertDailogWidget(
-                                                                                                            des: 'This product is not available for selected date and timeslot',
+                                                                                                            des: FFAppState()
+                                                                    .zeroString !=
+                                                                getJsonField(
+                                                                  FFAppState()
+                                                                      .zoneInfo,
+                                                                  r'''$.zone_id''',
+                                                                ).toString()?'This product is not available for selected date and timeslot' : 'Please select a serviceable location',
                                                                                                             height: 160.0,
                                                                                                             title: ' ',
                                                                                                           ),

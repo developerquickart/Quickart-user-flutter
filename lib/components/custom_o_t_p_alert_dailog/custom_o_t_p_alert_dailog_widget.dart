@@ -207,9 +207,14 @@ class _CustomOTPAlertDailogWidgetState
                                     ''),
                                 r'''$.oneapi_bg_first_image''',
                               ).toString();
+                              FFAppState().dashboardRefreshKey =
+                                  FFAppState().dashboardRefreshKey + 1;
                               FFAppState().update(() {});
                               logFirebaseEvent('Button_navigate_to');
-
+                              print(
+                                'OTP Dashboard refresh key: '
+                                '${FFAppState().dashboardRefreshKey}',
+                              );
                               context.goNamed(DashboardScreenWidget.routeName);
                             } else {
                               logFirebaseEvent('Button_show_snack_bar');
@@ -323,10 +328,15 @@ class _CustomOTPAlertDailogWidgetState
                                       ''),
                                   r'''$.oneapi_bg_first_image''',
                                 ).toString();
+                                FFAppState().dashboardRefreshKey =
+                                    FFAppState().dashboardRefreshKey + 1;
                                 FFAppState().deleteUserGUUID(resetState: true);
                                 FFAppState().update(() {});
                                 logFirebaseEvent('Button_navigate_to');
-
+                                print(
+                                  'OTP Dashboard refresh key: '
+                                  '${FFAppState().dashboardRefreshKey}',
+                                );
                                 context
                                     .goNamed(DashboardScreenWidget.routeName);
                               } else {

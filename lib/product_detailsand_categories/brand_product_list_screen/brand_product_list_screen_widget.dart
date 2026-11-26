@@ -227,7 +227,7 @@ class _BrandProductListScreenWidgetState
                               logFirebaseEvent('Icon_navigate_to');
 
                               context.pushNamed(
-                                  LoginOnBoardScreenWidget.routeName);
+                                  QuickartsplashScreenWidget.routeName);
                             }
                           }
                         },

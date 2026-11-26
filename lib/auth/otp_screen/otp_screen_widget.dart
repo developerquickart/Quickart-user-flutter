@@ -360,6 +360,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                       _model.connectivityResultResendOTPWA =
                                           await actions
                                               .checkInternetConnection();
+                                      if (!mounted) return;
                                       if (_model
                                               .connectivityResultResendOTPWA ==
                                           true) {
@@ -374,6 +375,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                           countryCode: FFAppState().countryCode,
                                           phonoNo: FFAppState().phoneNo,
                                         );
+                                        if (!mounted) return;
 
                                         logFirebaseEvent('Text_wait__delay');
                                         await Future.delayed(
@@ -381,6 +383,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             milliseconds: 500,
                                           ),
                                         );
+                                        if (!mounted) return;
                                         if ((_model.resendOTPResponse1
                                                 ?.succeeded ??
                                             true)) {
@@ -594,9 +597,11 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                               currentUserLocationValue =
                                   await getCurrentUserLocation(
                                       defaultLocation: LatLng(0.0, 0.0));
+                              if (!mounted) return;
                               logFirebaseEvent('Button_custom_action');
                               _model.connectivityOtpResultbutton =
                                   await actions.checkInternetConnection();
+                              if (!mounted) return;
                               if (_model.pinCodeController!.text != null &&
                                   _model.pinCodeController!.text != '') {
                                 if (_model.connectivityOtpResultbutton ==
@@ -613,6 +618,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                     referralCode: widget!.refCode,
                                     uuid: FFAppState().userGUUID,
                                   );
+                                  if (!mounted) return;
 
                                   if ((_model.apiResultVerifyOTPbutton
                                           ?.succeeded ??
@@ -647,6 +653,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                       ' ',
                                       ' ',
                                     );
+                                    if (!mounted) return;
                                     logFirebaseEvent('Button_backend_call');
                                     _model.getZoneIDResult =
                                         await QuickartZoneGroup.getZoneIDCall
@@ -666,6 +673,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                         r'''$.data.id''',
                                       ).toString(),
                                     );
+                                    if (!mounted) return;
 
                                     if (!(_model.getZoneIDResult?.succeeded ??
                                         true)) {
@@ -699,6 +707,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                           );
                                         },
                                       );
+                                      if (!mounted) return;
                                     }
                                     logFirebaseEvent('Button_update_app_state');
                                     FFAppState()
@@ -828,6 +837,8 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             ''),
                                         r'''$.data.user_phone''',
                                       ).toString();
+                                       FFAppState().dashboardRefreshKey =
+                                          FFAppState().dashboardRefreshKey + 1;
                                       safeSetState(() {});
                                       if (isiOS) {
                                         logFirebaseEvent(
@@ -848,6 +859,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             fcmToken: FFAppState().fcmToken,
                                             deviceid: FFAppState().deviceID,
                                           );
+                                          if (!mounted) return;
 
                                           if ((_model.apiResultzwxIOS1button
                                                   ?.succeeded ??
@@ -908,13 +920,17 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                               '0',
                                               ' ',
                                             );
+                                            if (!mounted) return;
                                             logFirebaseEvent(
                                                 'Button_navigate_to');
-
+print(
+  'OTP Dashboard refresh key: '
+  '${FFAppState().dashboardRefreshKey}',
+);
                                             context.goNamed(
                                                 DashboardScreenWidget
                                                     .routeName);
-
+                                            
                                             logFirebaseEvent('Button_timer');
                                             _model.timerController
                                                 .onStopTimer();
@@ -964,6 +980,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             deviceid: FFAppState().deviceID,
                                             fcmToken: FFAppState().fcmToken,
                                           );
+                                          if (!mounted) return;
 
                                           if ((_model.apiResultandroidbutton
                                                   ?.succeeded ??
@@ -1024,12 +1041,17 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                               '0',
                                               ' ',
                                             );
+                                            if (!mounted) return;
                                             logFirebaseEvent(
                                                 'Button_navigate_to');
-
+print(
+  'OTP Dashboard refresh key: '
+  '${FFAppState().dashboardRefreshKey}',
+);
                                             context.goNamed(
                                                 DashboardScreenWidget
                                                     .routeName);
+                                           
 
                                             logFirebaseEvent('Button_timer');
                                             _model.timerController
@@ -1223,6 +1245,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             );
                                           },
                                         );
+                                        if (!mounted) return;
                                       } else {
                                         logFirebaseEvent('Button_backend_call');
                                         _model.apiResultzwx1 =
@@ -1234,6 +1257,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                           fcmToken: FFAppState().fcmToken,
                                           deviceid: FFAppState().deviceID,
                                         );
+                                        if (!mounted) return;
 
                                         if ((_model.apiResultzwx1?.succeeded ??
                                             true)) {
@@ -1287,12 +1311,16 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             '0',
                                             ' ',
                                           );
+                                          if (!mounted) return;
                                           logFirebaseEvent(
                                               'Button_navigate_to');
-
+print(
+  'OTP Dashboard refresh key: '
+  '${FFAppState().dashboardRefreshKey}',
+);
                                           context.goNamed(
                                               DashboardScreenWidget.routeName);
-
+                                          
                                           logFirebaseEvent('Button_timer');
                                           _model.timerController.onStopTimer();
                                         } else {

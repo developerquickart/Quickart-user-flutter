@@ -48,7 +48,10 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   bool isIntoPageShow = false;
 
   String bannerTypeTrial = 'trial';
+  
+  int lastDashboardRefreshKey = 0;
 
+  bool isDashboardRefreshing = false;
   ///  State fields for stateful widgets in this page.
 
   Completer<ApiCallResponse>? apiRequestCompleter;

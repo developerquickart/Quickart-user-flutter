@@ -229,7 +229,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                   } else {
                     logFirebaseEvent('IconButton_navigate_to');
 
-                    context.goNamed(LoginOnBoardScreenWidget.routeName);
+                    context.goNamed(QuickartsplashScreenWidget.routeName);
                   }
                 },
               ),
@@ -5101,7 +5101,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                   ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        20.0, 30.0, 20.0, 0.0),
+                                        20.0, 28.0, 20.0, 0.0),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.max,
                                       crossAxisAlignment:
@@ -6432,6 +6432,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                             }
                                           },
                                         ),
+                                        
                                         Padding(
                                           padding:
                                               EdgeInsetsDirectional.fromSTEB(
@@ -6465,6 +6466,45 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                       ],
                                     ),
                                   ),
+                                           FFAppState()
+                                                                    .zeroString ==
+                                                                getJsonField(
+                                                                  FFAppState()
+                                                                      .zoneInfo,
+                                                                  r'''$.zone_id''',
+                                                                ).toString() ?                                                              
+                                        Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  5.0, 0.0, 0.0, 0.0),
+                                          child: Text(
+                                            'Please select a serviceable location',
+                                  
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.montserrat(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color:
+                                                      FFAppConstants.redDF3F56,
+                                                  fontSize: 14.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                        )
+                                        :Container(),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),

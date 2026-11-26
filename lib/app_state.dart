@@ -1834,6 +1834,11 @@ class FFAppState extends ChangeNotifier {
   set selectedAddressNew(String value) {
     _selectedAddressNew = value;
   }
+  int _dashboardRefreshKey = 0;
+  int get dashboardRefreshKey => _dashboardRefreshKey;
+  set dashboardRefreshKey(int value) {
+    _dashboardRefreshKey = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {
@@ -1879,6 +1884,7 @@ extension FlutterSecureStorageExtensions on FlutterSecureStorage {
 
   Future<int?> getInt(String key) async =>
       int.tryParse(await read(key: key) ?? '');
+  
   Future<void> setInt(String key, int value) async =>
       await writeSync(key: key, value: value.toString());
 

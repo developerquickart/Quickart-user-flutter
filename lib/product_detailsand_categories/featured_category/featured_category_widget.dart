@@ -276,7 +276,7 @@ class _FeaturedCategoryWidgetState extends State<FeaturedCategoryWidget>
                     } else {
                       logFirebaseEvent('IconButton_navigate_to');
 
-                      context.pushNamed(LoginOnBoardScreenWidget.routeName);
+                      context.pushNamed(QuickartsplashScreenWidget.routeName);
                     }
                   }
                 },

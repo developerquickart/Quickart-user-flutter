@@ -68,11 +68,43 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
     _model = createModel(context, () => DashboardScreenModel());
 
     WidgetsBinding.instance.addObserver(this);
-    _reloadPage();
+    _model.lastDashboardRefreshKey = FFAppState().dashboardRefreshKey;
+
+    FFAppState().addListener(_onAppStateChanged);
+    // _reloadPage();
+    print('DashboardScreenWidget initState called');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        print('Dashboard initState reload');
+        _reloadPage();
+      }
+    });
+  }
+
+  void _onAppStateChanged() {
+    final currentKey = FFAppState().dashboardRefreshKey;
+
+    if (currentKey == _model.lastDashboardRefreshKey) {
+      return;
+    }
+
+    _model.lastDashboardRefreshKey = currentKey;
+
+    print('Dashboard refresh detected: $currentKey');
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _model.isDashboardRefreshing) return;
+
+      print('Refreshing Dashboard after OTP verification');
+
+      _reloadPage();
+    });
   }
 
   @override
   void dispose() {
+    FFAppState().removeListener(_onAppStateChanged);
+
     WidgetsBinding.instance.removeObserver(this);
 
     super.dispose();
@@ -81,7 +113,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
 //Page Load bacome in foreground...G1
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.resumed && mounted) {
       // App has come back to foreground
       _reloadPage();
     }
@@ -89,294 +121,319 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
 
 //Page Load setup...G1
   void _reloadPage() {
+    if (!mounted || _model.isDashboardRefreshing) return;
+
+    _model.isDashboardRefreshing = true;
     setState(() {
       //Add initstate code
+
       logFirebaseEvent('screen_view',
           parameters: {'screen_name': 'DashboardScreen'});
       // On page load action.
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        logFirebaseEvent('DASHBOARD_SCREEN_DashboardScreen_ON_INIT');
-        logFirebaseEvent('DashboardScreen_refresh_database_request');
-        safeSetState(() => _model.apiRequestCompleter = null);
-        await _model.waitForApiRequestCompleted(maxWait: 5000);
-        logFirebaseEvent('DashboardScreen_update_page_state');
-        _model.isIntoPageShow = true;
-        safeSetState(() {});
-        logFirebaseEvent('DashboardScreen_custom_action');
-        await actions.facebookEventClass(
-          FFAppState().userID,
-          ' ',
-          ' ',
-          0.0,
-          0,
-          0.0,
-          'home',
-          FFAppState().emptyJson,
-          ' ',
-          ' ',
-          ' ',
-          ' ',
-          ' ',
-        );
-        logFirebaseEvent('DashboardScreen_custom_action');
-        await actions.setAppsFlyerCUID(
-          FFAppState().userID,
-        );
-        logFirebaseEvent('DashboardScreen_custom_action');
-        await actions.facebookEventClass(
-          FFAppState().userID,
-          ' ',
-          ' ',
-          0.0,
-          0,
-          0.0,
-          'location',
-          FFAppState().emptyJson,
-          ' ',
-          ' ',
-          ' ',
-          ' ',
-          ' ',
-        );
-        logFirebaseEvent('DashboardScreen_backend_call');
-        _model.apiResultCartCount =
-            await QuickartGroup.updateproductdetailsCall.call(
-          userid: FFAppState().userID,
-          platform: FFAppState().platform,
-          storeId: getJsonField(
-            FFAppState().zoneInfo,
-            r'''$.store_id''',
-          ).toString(),
-          zoneID: getJsonField(
-            FFAppState().zoneInfo,
-            r'''$.zone_id''',
-          ).toString(),
-        );
-
-        if ((_model.apiResultCartCount?.succeeded ?? true)) {
-          logFirebaseEvent('DashboardScreen_update_app_state');
-          FFAppState().cartTotalCount = getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.dailycartCount''',
-          );
-          FFAppState().cartTotalPrice = functions.checkDoubleValue(getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.dailytotalPrice''',
-          ).toString())!;
-          FFAppState().cartSavingPrice =
-              functions.checkDoubleValue(getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.dailydiscountOnMrp''',
-          ).toString())!;
-          FFAppState().subCartTotalItem = getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.subscriptioncartCount''',
-          );
-          FFAppState().subCartTotalPrice =
-              functions.checkDoubleValue(getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.subscriptiontotalPrice''',
-          ).toString())!;
-          FFAppState().subCartSavingAmount =
-              functions.checkDoubleValue(getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.subscriptiondiscountOnMrp''',
-          ).toString())!;
-          FFAppState().userWalletstr = getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.userwallet''',
-          ).toString();
-          FFAppState().isCartShow = false;
-          FFAppState().nullValue = 'null';
-          FFAppState().cartMessage = getJsonField(
-            (_model.apiResultCartCount?.jsonBody ?? ''),
-            r'''$.data.small_order_message''',
-          ).toString();
+        try {
+          if (!mounted) return;
+          logFirebaseEvent('DASHBOARD_SCREEN_DashboardScreen_ON_INIT');
+          logFirebaseEvent('DashboardScreen_refresh_database_request');
+          safeSetState(() => _model.apiRequestCompleter = null);
+          await _model.waitForApiRequestCompleted(maxWait: 5000);
+          if (!mounted) return;
+          logFirebaseEvent('DashboardScreen_update_page_state');
+          _model.isIntoPageShow = true;
           safeSetState(() {});
-          if (widget!.utmSource != null && widget!.utmSource != '') {
-            logFirebaseEvent('DashboardScreen_backend_call');
-            _model.apiResultSeoSouDashboard =
-                await QuickartGroup.seosourceCall.call(
-              utmSource: widget!.utmSource,
-              utmcampaign: widget!.utmCampaign,
-              utmnetwork: widget!.utmNetwork,
-              utmmedium: widget!.utmNetwork,
-              utmkeyword: FFAppState().utmKeyword,
-              placement: widget!.utmPlacement,
-              userid: FFAppState().userID,
-              deviceid: FFAppState().deviceID,
-              fcmtoken: FFAppState().fcmToken,
-              platform: FFAppState().platform,
-            );
-
-            if ((_model.apiResultSeoSouDashboard?.succeeded ?? true)) {
-              logFirebaseEvent('DashboardScreen_google_analytics_event');
-              logFirebaseEvent(
-                'DashboardAnalytics',
-                parameters: {
-                  'API Name': 'Dashboard',
-                  'Keyword': FFAppState().keyword,
-                },
-              );
-              logFirebaseEvent('DashboardScreen_custom_action');
-              await actions.facebookEventClass(
-                widget!.utmKeyword!,
-                widget!.utmPlacement!,
-                FFAppState().userID,
-                0.0,
-                0,
-                0.0,
-                'utmSource',
-                FFAppState().emptyJson,
-                ' dashboard',
-                widget!.utmSource,
-                widget!.utmCampaign,
-                widget!.utmNetwork,
-                widget!.utmMedium,
-              );
-            } else {
-              logFirebaseEvent('DashboardScreen_show_snack_bar');
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    getJsonField(
-                      (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
-                      r'''$.message''',
-                    ).toString(),
-                    style: GoogleFonts.montserrat(
-                      color: FlutterFlowTheme.of(context).primaryText,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 12.0,
-                    ),
-                  ),
-                  duration: Duration(milliseconds: 1200),
-                  backgroundColor: FFAppConstants.NeutralBlack50Color,
-                ),
-              );
-            }
-
-            logFirebaseEvent('DashboardScreen_backend_call');
-            _model.apiResultso1IOS = await QuickartGroup.appinfoCall.call(
-              userid: FFAppState().userID,
-              stroreid: getJsonField(
-                FFAppState().zoneInfo,
-                r'''$.store_id''',
-              ).toString(),
-              platform: 'ios',
-              fcmToken: FFAppState().fcmToken,
-              deviceid: FFAppState().deviceID,
-            );
-
-            if ((_model.apiResultso1IOS?.succeeded ?? true)) {
-              logFirebaseEvent('DashboardScreen_update_app_state');
-              FFAppState().appInfo = getJsonField(
-                (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
-                r'''$.data''',
-              );
-              FFAppState().userWalletstr = getJsonField(
-                (_model.apiResultso1IOS?.jsonBody ?? ''),
-                r'''$.data.userwallet''',
-              ).toString();
-              FFAppState().dashboardBanner = getJsonField(
-                (_model.apiResultso1IOS?.jsonBody ?? ''),
-                r'''$.oneapi_bg_first_image''',
-              ).toString();
-              FFAppState().trialPackBannerImage = getJsonField(
-                (_model.apiResultso1IOS?.jsonBody ?? ''),
-                r'''$.trailpackimage''',
-              ).toString();
-              FFAppState().update(() {});
-            } else {
-              logFirebaseEvent('DashboardScreen_show_snack_bar');
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    QuickartGroup.appinfoCall.message(
-                      (_model.apiResultso1IOS?.jsonBody ?? ''),
-                    )!,
-                    style: GoogleFonts.montserrat(
-                      color: FlutterFlowTheme.of(context).primaryText,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FFAppConstants.NeutralBlack50Color,
-                ),
-              );
-            }
-          } else {
-            logFirebaseEvent('DashboardScreen_backend_call');
-            _model.apiResultso = await QuickartGroup.appinfoCall.call(
-              userid: FFAppState().userID,
-              stroreid: getJsonField(
-                FFAppState().zoneInfo,
-                r'''$.store_id''',
-              ).toString(),
-              platform: 'ios',
-              fcmToken: FFAppState().fcmToken,
-              deviceid: FFAppState().deviceID,
-            );
-
-            if ((_model.apiResultso?.succeeded ?? true)) {
-              logFirebaseEvent('DashboardScreen_update_app_state');
-              FFAppState().appInfo = QuickartGroup.appinfoCall.data(
-                (_model.apiResultso?.jsonBody ?? ''),
-              );
-              FFAppState().userWalletstr = getJsonField(
-                (_model.apiResultso?.jsonBody ?? ''),
-                r'''$.data.userwallet''',
-              ).toString();
-              FFAppState().dashboardBanner = getJsonField(
-                (_model.apiResultso?.jsonBody ?? ''),
-                r'''$.oneapi_bg_first_image''',
-              ).toString();
-              FFAppState().trialPackBannerImage = getJsonField(
-                (_model.apiResultso?.jsonBody ?? ''),
-                r'''$.trailpackimage''',
-              ).toString();
-              FFAppState().update(() {});
-            }
-          }
-
           logFirebaseEvent('DashboardScreen_custom_action');
-          _model.refCodew = await actions.generateReferralLink(
-            getJsonField(
-              FFAppState().appInfo,
-              r'''$.referral_code''',
+          await actions.facebookEventClass(
+            FFAppState().userID,
+            ' ',
+            ' ',
+            0.0,
+            0,
+            0.0,
+            'home',
+            FFAppState().emptyJson,
+            ' ',
+            ' ',
+            ' ',
+            ' ',
+            ' ',
+          );
+          if (!mounted) return;
+          logFirebaseEvent('DashboardScreen_custom_action');
+          await actions.setAppsFlyerCUID(
+            FFAppState().userID,
+          );
+          if (!mounted) return;
+          logFirebaseEvent('DashboardScreen_custom_action');
+          await actions.facebookEventClass(
+            FFAppState().userID,
+            ' ',
+            ' ',
+            0.0,
+            0,
+            0.0,
+            'location',
+            FFAppState().emptyJson,
+            ' ',
+            ' ',
+            ' ',
+            ' ',
+            ' ',
+          );
+          if (!mounted) return;
+          logFirebaseEvent('DashboardScreen_backend_call');
+          _model.apiResultCartCount =
+              await QuickartGroup.updateproductdetailsCall.call(
+            userid: FFAppState().userID,
+            platform: FFAppState().platform,
+            storeId: getJsonField(
+              FFAppState().zoneInfo,
+              r'''$.store_id''',
+            ).toString(),
+            zoneID: getJsonField(
+              FFAppState().zoneInfo,
+              r'''$.zone_id''',
             ).toString(),
           );
-        } else {
-          logFirebaseEvent('DashboardScreen_show_snack_bar');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                getJsonField(
-                  (_model.apiResultCartCount?.jsonBody ?? ''),
-                  r'''$.message''',
-                ).toString(),
-                style: GoogleFonts.montserrat(
-                  color: FFAppConstants.indigoColor,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 12.0,
-                ),
-              ),
-              duration: Duration(milliseconds: 3000),
-              backgroundColor: FFAppConstants.primaryPurpleE4D8F5,
-            ),
-          );
-        }
+          if (!mounted) return;
+          print(
+              'DashboardScreen updateproductdetailsCall response: ${_model.apiResultCartCount?.jsonBody}');
+          if ((_model.apiResultCartCount?.succeeded ?? true)) {
+            logFirebaseEvent('DashboardScreen_update_app_state');
+            FFAppState().cartTotalCount = getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.dailycartCount''',
+            );
+            FFAppState().cartTotalPrice =
+                functions.checkDoubleValue(getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.dailytotalPrice''',
+            ).toString())!;
+            FFAppState().cartSavingPrice =
+                functions.checkDoubleValue(getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.dailydiscountOnMrp''',
+            ).toString())!;
+            FFAppState().subCartTotalItem = getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.subscriptioncartCount''',
+            );
+            FFAppState().subCartTotalPrice =
+                functions.checkDoubleValue(getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.subscriptiontotalPrice''',
+            ).toString())!;
+            FFAppState().subCartSavingAmount =
+                functions.checkDoubleValue(getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.subscriptiondiscountOnMrp''',
+            ).toString())!;
+            FFAppState().userWalletstr = getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.userwallet''',
+            ).toString();
+            FFAppState().isCartShow = false;
+            FFAppState().nullValue = 'null';
+            FFAppState().cartMessage = getJsonField(
+              (_model.apiResultCartCount?.jsonBody ?? ''),
+              r'''$.data.small_order_message''',
+            ).toString();
+            safeSetState(() {});
+            if (widget!.utmSource != null && widget!.utmSource != '') {
+              logFirebaseEvent('DashboardScreen_backend_call');
+              _model.apiResultSeoSouDashboard =
+                  await QuickartGroup.seosourceCall.call(
+                utmSource: widget!.utmSource,
+                utmcampaign: widget!.utmCampaign,
+                utmnetwork: widget!.utmNetwork,
+                utmmedium: widget!.utmNetwork,
+                utmkeyword: FFAppState().utmKeyword,
+                placement: widget!.utmPlacement,
+                userid: FFAppState().userID,
+                deviceid: FFAppState().deviceID,
+                fcmtoken: FFAppState().fcmToken,
+                platform: FFAppState().platform,
+              );
+              if (!mounted) return;
 
-        if (getJsonField(
-              FFAppState().zoneInfo,
-              r'''$.address''',
-            ) ==
-            null) {
-          logFirebaseEvent('DashboardScreen_custom_action');
-          await actions.startAddressFetch();
+              if ((_model.apiResultSeoSouDashboard?.succeeded ?? true)) {
+                logFirebaseEvent('DashboardScreen_google_analytics_event');
+                logFirebaseEvent(
+                  'DashboardAnalytics',
+                  parameters: {
+                    'API Name': 'Dashboard',
+                    'Keyword': FFAppState().keyword,
+                  },
+                );
+                logFirebaseEvent('DashboardScreen_custom_action');
+                await actions.facebookEventClass(
+                  widget!.utmKeyword!,
+                  widget!.utmPlacement!,
+                  FFAppState().userID,
+                  0.0,
+                  0,
+                  0.0,
+                  'utmSource',
+                  FFAppState().emptyJson,
+                  ' dashboard',
+                  widget!.utmSource,
+                  widget!.utmCampaign,
+                  widget!.utmNetwork,
+                  widget!.utmMedium,
+                );
+                if (!mounted) return;
+              } else {
+                logFirebaseEvent('DashboardScreen_show_snack_bar');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      getJsonField(
+                        (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
+                        r'''$.message''',
+                      ).toString(),
+                      style: GoogleFonts.montserrat(
+                        color: FlutterFlowTheme.of(context).primaryText,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12.0,
+                      ),
+                    ),
+                    duration: Duration(milliseconds: 1200),
+                    backgroundColor: FFAppConstants.NeutralBlack50Color,
+                  ),
+                );
+              }
+
+              logFirebaseEvent('DashboardScreen_backend_call');
+              _model.apiResultso1IOS = await QuickartGroup.appinfoCall.call(
+                userid: FFAppState().userID,
+                stroreid: getJsonField(
+                  FFAppState().zoneInfo,
+                  r'''$.store_id''',
+                ).toString(),
+                platform: 'ios',
+                fcmToken: FFAppState().fcmToken,
+                deviceid: FFAppState().deviceID,
+              );
+              if (!mounted) return;
+
+              if ((_model.apiResultso1IOS?.succeeded ?? true)) {
+                logFirebaseEvent('DashboardScreen_update_app_state');
+                FFAppState().appInfo = getJsonField(
+                  (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
+                  r'''$.data''',
+                );
+                FFAppState().userWalletstr = getJsonField(
+                  (_model.apiResultso1IOS?.jsonBody ?? ''),
+                  r'''$.data.userwallet''',
+                ).toString();
+                FFAppState().dashboardBanner = getJsonField(
+                  (_model.apiResultso1IOS?.jsonBody ?? ''),
+                  r'''$.oneapi_bg_first_image''',
+                ).toString();
+                FFAppState().trialPackBannerImage = getJsonField(
+                  (_model.apiResultso1IOS?.jsonBody ?? ''),
+                  r'''$.trailpackimage''',
+                ).toString();
+                FFAppState().update(() {});
+              } else {
+                logFirebaseEvent('DashboardScreen_show_snack_bar');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      QuickartGroup.appinfoCall.message(
+                        (_model.apiResultso1IOS?.jsonBody ?? ''),
+                      )!,
+                      style: GoogleFonts.montserrat(
+                        color: FlutterFlowTheme.of(context).primaryText,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FFAppConstants.NeutralBlack50Color,
+                  ),
+                );
+              }
+            } else {
+              logFirebaseEvent('DashboardScreen_backend_call');
+              _model.apiResultso = await QuickartGroup.appinfoCall.call(
+                userid: FFAppState().userID,
+                stroreid: getJsonField(
+                  FFAppState().zoneInfo,
+                  r'''$.store_id''',
+                ).toString(),
+                platform: 'ios',
+                fcmToken: FFAppState().fcmToken,
+                deviceid: FFAppState().deviceID,
+              );
+              if (!mounted) return;
+
+              if ((_model.apiResultso?.succeeded ?? true)) {
+                logFirebaseEvent('DashboardScreen_update_app_state');
+                FFAppState().appInfo = QuickartGroup.appinfoCall.data(
+                  (_model.apiResultso?.jsonBody ?? ''),
+                );
+                FFAppState().userWalletstr = getJsonField(
+                  (_model.apiResultso?.jsonBody ?? ''),
+                  r'''$.data.userwallet''',
+                ).toString();
+                FFAppState().dashboardBanner = getJsonField(
+                  (_model.apiResultso?.jsonBody ?? ''),
+                  r'''$.oneapi_bg_first_image''',
+                ).toString();
+                FFAppState().trialPackBannerImage = getJsonField(
+                  (_model.apiResultso?.jsonBody ?? ''),
+                  r'''$.trailpackimage''',
+                ).toString();
+                FFAppState().update(() {});
+              }
+            }
+
+            logFirebaseEvent('DashboardScreen_custom_action');
+            _model.refCodew = await actions.generateReferralLink(
+              getJsonField(
+                FFAppState().appInfo,
+                r'''$.referral_code''',
+              ).toString(),
+            );
+            if (!mounted) return;
+          } else {
+            logFirebaseEvent('DashboardScreen_show_snack_bar');
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  getJsonField(
+                    (_model.apiResultCartCount?.jsonBody ?? ''),
+                    r'''$.message''',
+                  ).toString(),
+                  style: GoogleFonts.montserrat(
+                    color: FFAppConstants.indigoColor,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12.0,
+                  ),
+                ),
+                duration: Duration(milliseconds: 3000),
+                backgroundColor: FFAppConstants.primaryPurpleE4D8F5,
+              ),
+            );
+          }
+
+          if (getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.address''',
+              ) ==
+              null) {
+            logFirebaseEvent('DashboardScreen_custom_action');
+            await actions.startAddressFetch();
+            if (!mounted) return;
+          }
+          logFirebaseEvent('DashboardScreen_update_page_state');
+          _model.isIntoPageShow = false;
+          safeSetState(() {});
+        } catch (e, stackTrace) {
+          print('Dashboard refresh error: $e');
+          print(stackTrace);
+        } finally {
+          _model.isDashboardRefreshing = false;
         }
-        logFirebaseEvent('DashboardScreen_update_page_state');
-        _model.isIntoPageShow = false;
-        safeSetState(() {});
       });
 
       WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -406,6 +463,12 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
             )))
           .future,
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _dashboardLoadError(
+            context,
+            'Dashboard request failed. Please try again.',
+          );
+        }
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
@@ -420,6 +483,14 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
           );
         }
         final dashboardScreenOneAPIResponse = snapshot.data!;
+        if (!dashboardScreenOneAPIResponse.succeeded) {
+          return _dashboardLoadError(
+            context,
+            dashboardScreenOneAPIResponse.statusCode == -1
+                ? 'Unable to reach the server. Check your connection and try again.'
+                : 'Dashboard request failed (HTTP ${dashboardScreenOneAPIResponse.statusCode}). Please try again.',
+          );
+        }
 
         return GestureDetector(
           onTap: () {
@@ -612,7 +683,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                   text: functions
                                                                       .extractFirstName(
                                                                           FFAppState()
-                                                                              .userName)!,
+                                                                              .userName) ?? "",
                                                                   style: GoogleFonts
                                                                       .montserrat(
                                                                     color:
@@ -6433,6 +6504,34 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
           ),
         );
       },
+    );
+  }
+
+  Widget _dashboardLoadError(BuildContext context, String message) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: FlutterFlowTheme.of(context).bodyMedium,
+              ),
+              const SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: () {
+                  safeSetState(() => _model.apiRequestCompleter = null);
+                },
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
