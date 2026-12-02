@@ -4,39 +4,41 @@
     "slug": "QuicKart",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/expo.icon/Assets/app-icon.png",
     "scheme": "quickart",
     "userInterfaceStyle": "automatic",
-    "ios": {
-      "icon": "./assets/expo.icon"
-    },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#ECFFF2",
+        "foregroundImage": "./assets/expo.icon/Assets/app-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/expo.icon/Assets/app-icon.png"
     },
     "plugins": [
       "expo-router",
+      "./plugins/with-ios-dev-server",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#FFFFFF"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.jivanqk.QuicKart",
+      "appleTeamId": "7993YB4PTL",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "QuicKart uses the local network to load the app from the development server on your computer.",
+        "NSBonjourServices": ["_http._tcp"]
+      }
     }
   }
 }

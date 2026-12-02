@@ -7,21 +7,26 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+const palette = {
+  text: '#0A0A0A',
+  mainText: '#2E317E',
+  subText: '#666666',
+  button: '#2E317E',
+  background: '#FFFFFF',
+  header: '#FFFFFF',
+  bottomBar: '#FFFFFF',
+  onHeader: '#FFFFFF',
+  backgroundElement: '#FFFFFF',
+  backgroundSelected: '#F3F3F3',
+  naturalWhite: '#F5F5F5',
+  productBorder: '#DCE9D8',
+  productImageBackground: '#F1F4F8',
+  textSecondary: '#666666',
+} as const;
+
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  light: palette,
+  dark: palette,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
@@ -61,5 +66,7 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const BottomTabInset = Platform.select({ ios: 50, android: 80, default: 72 }) ?? 72;
 export const MaxContentWidth = 800;
+export const TabletBreakpoint = 768;
+export const LargeBreakpoint = 1024;

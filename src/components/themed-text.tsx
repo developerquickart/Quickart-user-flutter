@@ -1,6 +1,7 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { Fonts, ThemeColor } from '@/constants/theme';
+import { useResponsive } from '@/hooks/use-responsive';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
@@ -10,19 +11,21 @@ export type ThemedTextProps = TextProps & {
 
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
+  const { font } = useResponsive();
+  const colorKey = themeColor ?? (type === 'link' || type === 'linkPrimary' ? 'button' : 'text');
 
   return (
     <Text
       style={[
-        { color: theme[themeColor ?? 'text'] },
-        type === 'default' && styles.default,
-        type === 'title' && styles.title,
-        type === 'small' && styles.small,
-        type === 'smallBold' && styles.smallBold,
-        type === 'subtitle' && styles.subtitle,
-        type === 'link' && styles.link,
-        type === 'linkPrimary' && styles.linkPrimary,
-        type === 'code' && styles.code,
+        { color: theme[colorKey] },
+        type === 'default' && [styles.default, { fontSize: font(16), lineHeight: font(24) }],
+        type === 'title' && [styles.title, { fontSize: font(40), lineHeight: font(46) }],
+        type === 'small' && [styles.small, { fontSize: font(14), lineHeight: font(20) }],
+        type === 'smallBold' && [styles.smallBold, { fontSize: font(14), lineHeight: font(20) }],
+        type === 'subtitle' && [styles.subtitle, { fontSize: font(28), lineHeight: font(36) }],
+        type === 'link' && [styles.link, { fontSize: font(14), lineHeight: font(20) }],
+        type === 'linkPrimary' && [styles.linkPrimary, { fontSize: font(14), lineHeight: font(20) }],
+        type === 'code' && [styles.code, { fontSize: font(12), lineHeight: font(16) }],
         style,
       ]}
       {...rest}
@@ -47,23 +50,16 @@ const styles = StyleSheet.create({
     fontWeight: 500,
   },
   title: {
-    fontSize: 48,
     fontWeight: 600,
-    lineHeight: 52,
   },
   subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
     fontWeight: 600,
   },
   link: {
-    lineHeight: 30,
-    fontSize: 14,
+    fontWeight: 600,
   },
   linkPrimary: {
-    lineHeight: 30,
-    fontSize: 14,
-    color: '#3c87f7',
+    fontWeight: 600,
   },
   code: {
     fontFamily: Fonts.mono,
