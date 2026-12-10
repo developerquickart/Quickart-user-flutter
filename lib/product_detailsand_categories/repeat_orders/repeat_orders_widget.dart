@@ -75,15 +75,6 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
         '0',
         '0',
       );
-      logFirebaseEvent('repeatOrders_backend_call');
-      _model.apiResultsWeeksRepeatOrder =
-          await QuickartGroup.totaldeliveriesCall.call();
-
-      if ((_model.apiResultsWeeksRepeatOrder?.succeeded ?? true)) {
-        logFirebaseEvent('repeatOrders_update_app_state');
-        FFAppState().varientID = 0;
-        FFAppState().isSubCartVisible = false;
-      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -148,8 +139,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                     hoverColor: Colors.transparent,
                     highlightColor: Colors.transparent,
                     onTap: () async {
-                      logFirebaseEvent(
-                          'REPEAT_ORDERS_PAGE_Icon_jzcb0lmb_ON_TAP');
+                      logFirebaseEvent('REPEAT_ORDERS_PAGE_Icon_jzcb0lmb_ON_TAP');
                       logFirebaseEvent('Icon_bottom_sheet');
                       await showModalBottomSheet(
                         isScrollControlled: true,
@@ -172,14 +162,14 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                         },
                       ).then((value) =>
                           safeSetState(() => _model.selectedFilter = value));
-
+        
                       logFirebaseEvent('Icon_update_page_state');
                       _model.isFilterSelected = _model.selectedFilter!;
                       safeSetState(() {});
                       logFirebaseEvent('Icon_refresh_database_request');
                       safeSetState(() => _model.apiRequestCompleter = null);
                       await _model.waitForApiRequestCompleted();
-
+        
                       safeSetState(() {});
                     },
                     child: Icon(
@@ -216,8 +206,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                   height: MediaQuery.sizeOf(context).height * 0.835,
                   decoration: BoxDecoration(),
                   child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 10.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 10.0),
                     child: FutureBuilder<ApiCallResponse>(
                       future: (_model.apiRequestCompleter ??=
                               Completer<ApiCallResponse>()
@@ -262,7 +251,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                           );
                         }
                         final listViewRepeatordersResponse = snapshot.data!;
-
+        
                         return Builder(
                           builder: (context) {
                             final repeatList = getJsonField(
@@ -278,7 +267,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                 ),
                               );
                             }
-
+        
                             return RefreshIndicator(
                               onRefresh: () async {
                                 logFirebaseEvent(
@@ -315,13 +304,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       onTap: () async {
                                         logFirebaseEvent(
                                             'REPEAT_ORDERS_Container_w7h5xrgi_ON_TAP');
-                                        logFirebaseEvent(
-                                            'Container_navigate_to');
-
+                                        logFirebaseEvent('Container_navigate_to');
+        
                                         context.pushNamed(
-                                            ProductDetailsScreenWidget
-                                                .routeName);
-
+                                            ProductDetailsScreenWidget.routeName);
+        
                                         logFirebaseEvent(
                                             'Container_update_app_state');
                                         FFAppState().productID = getJsonField(
@@ -374,15 +361,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           borderRadius:
                                               BorderRadius.circular(8.0),
                                           border: Border.all(
-                                            color:
-                                                FFAppConstants.lightGreyColor,
+                                            color: FFAppConstants.lightGreyColor,
                                             width: 1.0,
                                           ),
                                         ),
                                         child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 5.0, 0.0),
+                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                              5.0, 0.0, 5.0, 0.0),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.max,
                                             mainAxisAlignment:
@@ -407,11 +392,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  2.0,
-                                                                  0.0,
-                                                                  0.0,
-                                                                  0.0),
+                                                              .fromSTEB(2.0, 0.0,
+                                                                  0.0, 0.0),
                                                       child: Container(
                                                         width: double.infinity,
                                                         decoration:
@@ -426,8 +408,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                       0.0),
                                                           child: Column(
                                                             mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
+                                                                MainAxisSize.max,
                                                             mainAxisAlignment:
                                                                 MainAxisAlignment
                                                                     .spaceEvenly,
@@ -436,19 +417,21 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                     .start,
                                                             children: [
                                                               Container(
-                                                                width: MediaQuery.sizeOf(
-                                                                            context)
+                                                                width: MediaQuery
+                                                                            .sizeOf(
+                                                                                context)
                                                                         .width -
                                                                     200,
                                                                 decoration:
                                                                     BoxDecoration(),
                                                                 child: Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          3.0,
-                                                                          0.0,
-                                                                          2.0,
-                                                                          0.0),
+                                                                  padding:
+                                                                      EdgeInsetsDirectional
+                                                                          .fromSTEB(
+                                                                              3.0,
+                                                                              0.0,
+                                                                              2.0,
+                                                                              0.0),
                                                                   child: Text(
                                                                     getJsonField(
                                                                       repeatListItem,
@@ -469,15 +452,16 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          font:
-                                                                              GoogleFonts.montserrat(
+                                                                          font: GoogleFonts
+                                                                              .montserrat(
                                                                             fontWeight:
                                                                                 FontWeight.w500,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            fontStyle: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .fontStyle,
                                                                           ),
-                                                                          color:
-                                                                              FFAppConstants.blackColor0A0A0A,
+                                                                          color: FFAppConstants
+                                                                              .blackColor0A0A0A,
                                                                           fontSize:
                                                                               12.0,
                                                                           letterSpacing:
@@ -517,7 +501,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               repeatListItem,
                                                                               r'''$.qty''',
                                                                             ).toString(),
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                            style: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .override(
                                                                                   font: GoogleFonts.montserrat(
                                                                                     fontWeight: FontWeight.normal,
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
@@ -534,9 +520,12 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                 ' ',
                                                                             style:
                                                                                 GoogleFonts.montserrat(
-                                                                              color: FFAppConstants.blackColor0A0A0A,
-                                                                              fontWeight: FontWeight.w600,
-                                                                              fontSize: 10.0,
+                                                                              color:
+                                                                                  FFAppConstants.blackColor0A0A0A,
+                                                                              fontWeight:
+                                                                                  FontWeight.w600,
+                                                                              fontSize:
+                                                                                  10.0,
                                                                             ),
                                                                           ),
                                                                           TextSpan(
@@ -560,44 +549,56 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                     repeatListItem,
                                                                                     r'''$.varients''',
                                                                                   ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList() as Iterable<ProductCountStruct?>).withoutNulls?.length?.toString()} options'
-                                                                                : ' v',
+                                                                                : ' ',
                                                                             style:
                                                                                 GoogleFonts.montserrat(
-                                                                              color: FFAppConstants.indigoColor,
-                                                                              fontWeight: FontWeight.w500,
-                                                                              fontSize: 12.0,
+                                                                              color:
+                                                                                  FFAppConstants.indigoColor,
+                                                                              fontWeight:
+                                                                                  FontWeight.w500,
+                                                                              fontSize:
+                                                                                  12.0,
                                                                             ),
                                                                           )
                                                                         ],
-                                                                        style: FlutterFlowTheme.of(context)
+                                                                        style: FlutterFlowTheme.of(
+                                                                                context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              font: GoogleFonts.montserrat(
+                                                                              font:
+                                                                                  GoogleFonts.montserrat(
                                                                                 fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                 fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                               ),
-                                                                              fontSize: 12.0,
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                              fontSize:
+                                                                                  12.0,
+                                                                              letterSpacing:
+                                                                                  0.0,
+                                                                              fontWeight:
+                                                                                  FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                              fontStyle:
+                                                                                  FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                             ),
                                                                       ),
                                                                     ),
                                                                     Padding(
-                                                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                                                          10.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0),
+                                                                      padding: EdgeInsetsDirectional
+                                                                          .fromSTEB(
+                                                                              10.0,
+                                                                              0.0,
+                                                                              0.0,
+                                                                              0.0),
                                                                       child:
                                                                           RichText(
                                                                         textScaler:
-                                                                            MediaQuery.of(context).textScaler,
+                                                                            MediaQuery.of(context)
+                                                                                .textScaler,
                                                                         text:
                                                                             TextSpan(
                                                                           children: [
                                                                             TextSpan(
-                                                                              text: 'AED ',
+                                                                              text:
+                                                                                  'AED ',
                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                     font: GoogleFonts.montserrat(
                                                                                       fontWeight: FontWeight.w600,
@@ -611,11 +612,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                   ),
                                                                             ),
                                                                             TextSpan(
-                                                                              text: functions.setDecimalValue(getJsonField(
+                                                                              text:
+                                                                                  functions.setDecimalValue(getJsonField(
                                                                                 repeatListItem,
                                                                                 r'''$.price''',
                                                                               ).toString())!,
-                                                                              style: GoogleFonts.montserrat(
+                                                                              style:
+                                                                                  GoogleFonts.montserrat(
                                                                                 color: FFAppConstants.blackColor0A0A0A,
                                                                                 fontWeight: FontWeight.w600,
                                                                                 fontSize: 12.0,
@@ -688,7 +691,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                 ),
                                                                               )
                                                                             ],
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                            style: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .override(
                                                                                   font: GoogleFonts.montserrat(
                                                                                     fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
@@ -716,24 +721,30 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                   textScaler: MediaQuery.of(
                                                                           context)
                                                                       .textScaler,
-                                                                  text:
-                                                                      TextSpan(
+                                                                  text: TextSpan(
                                                                     children: [
                                                                       TextSpan(
                                                                         text:
                                                                             'Ordered  ',
-                                                                        style: FlutterFlowTheme.of(context)
+                                                                        style: FlutterFlowTheme.of(
+                                                                                context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              font: GoogleFonts.montserrat(
+                                                                              font:
+                                                                                  GoogleFonts.montserrat(
                                                                                 fontWeight: FontWeight.w500,
                                                                                 fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                               ),
-                                                                              color: FFAppConstants.blackColor0A0A0A,
-                                                                              fontSize: 12.0,
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FontWeight.w500,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                              color:
+                                                                                  FFAppConstants.blackColor0A0A0A,
+                                                                              fontSize:
+                                                                                  12.0,
+                                                                              letterSpacing:
+                                                                                  0.0,
+                                                                              fontWeight:
+                                                                                  FontWeight.w500,
+                                                                              fontStyle:
+                                                                                  FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                             ),
                                                                       ),
                                                                       TextSpan(
@@ -744,8 +755,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                         ).toString(),
                                                                         style: GoogleFonts
                                                                             .montserrat(
-                                                                          color:
-                                                                              FFAppConstants.green68DF3F,
+                                                                          color: FFAppConstants
+                                                                              .green68DF3F,
                                                                           fontWeight:
                                                                               FontWeight.bold,
                                                                           fontSize:
@@ -757,8 +768,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                             ' times',
                                                                         style: GoogleFonts
                                                                             .montserrat(
-                                                                          color:
-                                                                              FFAppConstants.blackColor0A0A0A,
+                                                                          color: FFAppConstants
+                                                                              .blackColor0A0A0A,
                                                                           fontWeight:
                                                                               FontWeight.w500,
                                                                           fontSize:
@@ -770,15 +781,17 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          font:
-                                                                              GoogleFonts.montserrat(
-                                                                            fontWeight:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          font: GoogleFonts
+                                                                              .montserrat(
+                                                                            fontWeight: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .fontWeight,
+                                                                            fontStyle: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .fontStyle,
                                                                           ),
-                                                                          color:
-                                                                              FFAppConstants.green68DF3F,
+                                                                          color: FFAppConstants
+                                                                              .green68DF3F,
                                                                           letterSpacing:
                                                                               0.0,
                                                                           fontWeight: FlutterFlowTheme.of(context)
@@ -802,19 +815,22 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                       )) ==
                                                                       true) {
                                                                     return Padding(
-                                                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          10.0),
-                                                                      child:
-                                                                          Row(
+                                                                      padding: EdgeInsetsDirectional
+                                                                          .fromSTEB(
+                                                                              0.0,
+                                                                              0.0,
+                                                                              0.0,
+                                                                              10.0),
+                                                                      child: Row(
                                                                         mainAxisSize:
-                                                                            MainAxisSize.max,
+                                                                            MainAxisSize
+                                                                                .max,
                                                                         mainAxisAlignment:
-                                                                            MainAxisAlignment.start,
+                                                                            MainAxisAlignment
+                                                                                .start,
                                                                         crossAxisAlignment:
-                                                                            CrossAxisAlignment.center,
+                                                                            CrossAxisAlignment
+                                                                                .center,
                                                                         children:
                                                                             [
                                                                           if ((FFAppConstants.subscriptionAvailability ==
@@ -828,8 +844,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                     r'''$.availability''',
                                                                                   ).toString()))
                                                                             Align(
-                                                                              alignment: AlignmentDirectional(-1.0, 0.0),
-                                                                              child: Material(
+                                                                              alignment:
+                                                                                  AlignmentDirectional(-1.0, 0.0),
+                                                                              child:
+                                                                                  Material(
                                                                                 color: Colors.transparent,
                                                                                 elevation: 0.0,
                                                                                 shape: RoundedRectangleBorder(
@@ -880,11 +898,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                     ) ==
                                                                                                     null) {
                                                                                                   logFirebaseEvent('Container_navigate_to');
-
+        
                                                                                                   context.pushNamed(DailyCartScreenWidget.routeName);
                                                                                                 } else {
                                                                                                   logFirebaseEvent('Container_navigate_to');
-
+        
                                                                                                   context.pushNamed(CartSubscriptionScreenWidget.routeName);
                                                                                                 }
                                                                                               },
@@ -968,7 +986,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                       );
                                                                                                     },
                                                                                                   ).then((value) => safeSetState(() {}));
-
+        
                                                                                                   logFirebaseEvent('Container_refresh_database_request');
                                                                                                   safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                   await _model.waitForApiRequestCompleted(maxWait: 5000);
@@ -998,7 +1016,34 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                   safeSetState(() {});
                                                                                                   logFirebaseEvent('Container_haptic_feedback');
                                                                                                   HapticFeedback.mediumImpact();
+                                                                                                  logFirebaseEvent('Container_backend_call');
+                                                                                                  _model.apiResultsWeeksRepeatOrder = await QuickartGroup.totaldeliveriesCall.call(
+                                                                                                    varientId: getJsonField(
+                                                                                                      repeatListItem,
+                                                                                                      r'''$.varient_id''',
+                                                                                                    ),
+                                                                                                  );
+        
+                                                                                                  if (!(_model.apiResultsWeeksRepeatOrder?.succeeded ?? true)) {
+                                                                                                    logFirebaseEvent('Container_show_snack_bar');
+                                                                                                    ScaffoldMessenger.of(context).showSnackBar(
+                                                                                                      SnackBar(
+                                                                                                        content: Text(
+                                                                                                          QuickartGroup.totaldeliveriesCall.message(
+                                                                                                            (_model.apiResultsWeeksRepeatOrder?.jsonBody ?? ''),
+                                                                                                          )!,
+                                                                                                          style: TextStyle(
+                                                                                                            color: FlutterFlowTheme.of(context).primaryText,
+                                                                                                          ),
+                                                                                                        ),
+                                                                                                        duration: Duration(milliseconds: 4000),
+                                                                                                        backgroundColor: FlutterFlowTheme.of(context).secondary,
+                                                                                                      ),
+                                                                                                    );
+                                                                                                  }
                                                                                                 }
+        
+                                                                                                safeSetState(() {});
                                                                                               },
                                                                                               child: Material(
                                                                                                 color: Colors.transparent,
@@ -1108,8 +1153,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                           Expanded(
                                                                             child:
                                                                                 Align(
-                                                                              alignment: AlignmentDirectional(-1.0, 0.0),
-                                                                              child: Padding(
+                                                                              alignment:
+                                                                                  AlignmentDirectional(-1.0, 0.0),
+                                                                              child:
+                                                                                  Padding(
                                                                                 padding: EdgeInsetsDirectional.fromSTEB(2.0, 5.0, 0.0, 5.0),
                                                                                 child: Container(
                                                                                   decoration: BoxDecoration(),
@@ -1146,7 +1193,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                   );
                                                                                                 },
                                                                                               ).then((value) => safeSetState(() {}));
-
+        
                                                                                               logFirebaseEvent('Button_refresh_database_request');
                                                                                               safeSetState(() => _model.apiRequestCompleter = null);
                                                                                               await _model.waitForApiRequestCompleted(maxWait: 500);
@@ -1183,7 +1230,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                     r'''$.zone_id''',
                                                                                                   ).toString(),
                                                                                                 );
-
+        
                                                                                                 if ((_model.apiResultAddToCart?.succeeded ?? true)) {
                                                                                                   if (FFAppConstants.checkStatus ==
                                                                                                       getJsonField(
@@ -1310,7 +1357,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                 );
                                                                                               }
                                                                                             }
-
+        
                                                                                             safeSetState(() {});
                                                                                           },
                                                                                           text: 'ADD',
@@ -1385,7 +1432,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                               );
                                                                                                             },
                                                                                                           ).then((value) => safeSetState(() {}));
-
+        
                                                                                                           logFirebaseEvent('Button_refresh_database_request');
                                                                                                           safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                           await _model.waitForApiRequestCompleted(maxWait: 500);
@@ -1419,7 +1466,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                                 r'''$.zone_id''',
                                                                                                               ).toString(),
                                                                                                             );
-
+        
                                                                                                             if ((_model.addtoCartAPI1?.succeeded ?? true)) {
                                                                                                               logFirebaseEvent('Button_refresh_database_request');
                                                                                                               safeSetState(() => _model.apiRequestCompleter = null);
@@ -1528,7 +1575,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                             );
                                                                                                           }
                                                                                                         }
-
+        
                                                                                                         safeSetState(() {});
                                                                                                       },
                                                                                                       text: '-',
@@ -1615,7 +1662,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                               );
                                                                                                             },
                                                                                                           ).then((value) => safeSetState(() {}));
-
+        
                                                                                                           logFirebaseEvent('Button_refresh_database_request');
                                                                                                           safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                           await _model.waitForApiRequestCompleted(maxWait: 5000);
@@ -1681,7 +1728,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                                   r'''$.zone_id''',
                                                                                                                 ).toString(),
                                                                                                               );
-
+        
                                                                                                               if ((_model.apiResultAddCart123?.succeeded ?? true)) {
                                                                                                                 if (FFAppConstants.checkStatus ==
                                                                                                                     getJsonField(
@@ -1816,7 +1863,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                             );
                                                                                                           }
                                                                                                         }
-
+        
                                                                                                         safeSetState(() {});
                                                                                                       },
                                                                                                       text: '+',
@@ -1861,22 +1908,24 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                        ].divide(SizedBox(width: 5.0)).around(SizedBox(width: 5.0)),
+                                                                        ].divide(SizedBox(width: 5.0)).around(
+                                                                                SizedBox(width: 5.0)),
                                                                       ),
                                                                     );
                                                                   } else {
                                                                     return Padding(
-                                                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          5.0),
+                                                                      padding: EdgeInsetsDirectional
+                                                                          .fromSTEB(
+                                                                              0.0,
+                                                                              0.0,
+                                                                              0.0,
+                                                                              5.0),
                                                                       child:
                                                                           Container(
                                                                         decoration:
                                                                             BoxDecoration(
-                                                                          color:
-                                                                              FFAppConstants.greyBgd6d2d3,
+                                                                          color: FFAppConstants
+                                                                              .greyBgd6d2d3,
                                                                           borderRadius:
                                                                               BorderRadius.circular(8.0),
                                                                         ),
@@ -1888,8 +1937,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               MainAxisAlignment.spaceBetween,
                                                                           children: [
                                                                             Padding(
-                                                                              padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 0.0, 5.0),
-                                                                              child: Column(
+                                                                              padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                  5.0,
+                                                                                  5.0,
+                                                                                  0.0,
+                                                                                  5.0),
+                                                                              child:
+                                                                                  Column(
                                                                                 mainAxisSize: MainAxisSize.max,
                                                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1957,8 +2011,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               ),
                                                                             ),
                                                                             Align(
-                                                                              alignment: AlignmentDirectional(1.0, -1.0),
-                                                                              child: Padding(
+                                                                              alignment:
+                                                                                  AlignmentDirectional(1.0, -1.0),
+                                                                              child:
+                                                                                  Padding(
                                                                                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 10.0, 0.0),
                                                                                 child: Builder(
                                                                                   builder: (context) {
@@ -1998,7 +2054,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                               platform: FFAppState().platform,
                                                                                               fcmToken: FFAppState().fcmToken,
                                                                                             );
-
+        
                                                                                             if ((_model.favouritesrepeatOrder?.succeeded ?? true)) {
                                                                                               logFirebaseEvent('IconButton_refresh_database_request');
                                                                                               safeSetState(() => _model.apiRequestCompleter = null);
@@ -2040,7 +2096,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                               ),
                                                                                             );
                                                                                           }
-
+        
                                                                                           safeSetState(() {});
                                                                                         },
                                                                                       );
@@ -2055,7 +2111,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                           onTap: () async {
                                                                                             logFirebaseEvent('REPEAT_ORDERS_CircleImage_gll7wsbt_ON_TA');
                                                                                             logFirebaseEvent('CircleImage_navigate_to');
-
+        
                                                                                             context.pushNamed(NotifyProductsListScreenWidget.routeName);
                                                                                           },
                                                                                           child: Container(
@@ -2134,7 +2190,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                       repeatListItem,
                                                                       r'''$.feature_tags''',
                                                                     ).toList();
-
+        
                                                                     return ListView
                                                                         .builder(
                                                                       padding:
@@ -2151,7 +2207,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                           (context,
                                                                               featureTagIndex) {
                                                                         final featureTagItem =
-                                                                            featureTag[featureTagIndex];
+                                                                            featureTag[
+                                                                                featureTagIndex];
                                                                         return Align(
                                                                           alignment: AlignmentDirectional(
                                                                               0.0,
@@ -2165,13 +2222,18 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                 2.0),
                                                                             child:
                                                                                 Container(
-                                                                              width: 28.0,
-                                                                              height: 28.0,
-                                                                              clipBehavior: Clip.antiAlias,
-                                                                              decoration: BoxDecoration(
+                                                                              width:
+                                                                                  28.0,
+                                                                              height:
+                                                                                  28.0,
+                                                                              clipBehavior:
+                                                                                  Clip.antiAlias,
+                                                                              decoration:
+                                                                                  BoxDecoration(
                                                                                 shape: BoxShape.circle,
                                                                               ),
-                                                                              child: Image.network(
+                                                                              child:
+                                                                                  Image.network(
                                                                                 getJsonField(
                                                                                   featureTagItem,
                                                                                   r'''$.image''',
@@ -2189,16 +2251,18 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                             } else {
                                                               return Text(
                                                                 ' ',
-                                                                style: FlutterFlowTheme.of(
-                                                                        context)
+                                                                style: FlutterFlowTheme
+                                                                        .of(context)
                                                                     .bodyMedium
                                                                     .override(
                                                                       font: GoogleFonts
                                                                           .readexPro(
-                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                        fontWeight: FlutterFlowTheme.of(
+                                                                                context)
                                                                             .bodyMedium
                                                                             .fontWeight,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                        fontStyle: FlutterFlowTheme.of(
+                                                                                context)
                                                                             .bodyMedium
                                                                             .fontStyle,
                                                                       ),
@@ -2320,8 +2384,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: FFAppConstants
-                                                  .blackColor0A0A0A,
+                                              color:
+                                                  FFAppConstants.blackColor0A0A0A,
                                               fontSize: 10.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
@@ -2376,10 +2440,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       ) ==
                                       null)) {
                                 logFirebaseEvent('Row_navigate_to');
-
+        
                                 context.pushNamed(
                                     CartSubscriptionScreenWidget.routeName);
-
+        
                                 logFirebaseEvent('Row_update_app_state');
                                 FFAppState().isCartShow = false;
                                 FFAppState().screenName = 'subscriptionCart';
@@ -2410,10 +2474,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                 );
                               } else {
                                 logFirebaseEvent('Row_navigate_to');
-
+        
                                 context
                                     .pushNamed(DailyCartScreenWidget.routeName);
-
+        
                                 logFirebaseEvent('Row_update_app_state');
                                 FFAppState().isCartShow = false;
                                 FFAppState().screenName = 'dailyCart';
@@ -2505,8 +2569,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             CrossAxisAlignment.center,
                                         children: [
                                           RichText(
-                                            textScaler: MediaQuery.of(context)
-                                                .textScaler,
+                                            textScaler:
+                                                MediaQuery.of(context).textScaler,
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
@@ -2517,32 +2581,32 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                           FFAppState()
                                                               .subCartTotalItem)
                                                       .toString(),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FFAppConstants
-                                                            .yellowColor,
-                                                        fontSize: 16.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
+                                                  style:
+                                                      FlutterFlowTheme.of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .montserrat(
+                                                              fontWeight:
+                                                                  FontWeight.w600,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                            ),
+                                                            color: FFAppConstants
+                                                                .yellowColor,
+                                                            fontSize: 16.0,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                 ),
                                                 TextSpan(
                                                   text: ' item',
@@ -2554,12 +2618,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   ),
                                                 )
                                               ],
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
+                                                    font: GoogleFonts.montserrat(
                                                       fontWeight:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -2593,42 +2655,42 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             ),
                                           ),
                                           RichText(
-                                            textScaler: MediaQuery.of(context)
-                                                .textScaler,
+                                            textScaler:
+                                                MediaQuery.of(context).textScaler,
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
                                                   text: 'AED ',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FFAppConstants
-                                                            .yellowColor,
-                                                        fontSize: 16.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
+                                                  style:
+                                                      FlutterFlowTheme.of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .montserrat(
+                                                              fontWeight:
+                                                                  FontWeight.w600,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                            ),
+                                                            color: FFAppConstants
+                                                                .yellowColor,
+                                                            fontSize: 16.0,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                 ),
                                                 TextSpan(
-                                                  text: functions
-                                                      .setDecimalValue(functions
+                                                  text: functions.setDecimalValue(
+                                                      functions
                                                           .additionFunction(
                                                               FFAppState()
                                                                   .cartTotalPrice,
@@ -2643,8 +2705,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   ),
                                                 )
                                               ],
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
                                                     font: GoogleFonts.readexPro(
@@ -2683,51 +2744,51 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             (FFAppState().subCartSavingAmount >
                                                 0.00)) {
                                           return RichText(
-                                            textScaler: MediaQuery.of(context)
-                                                .textScaler,
+                                            textScaler:
+                                                MediaQuery.of(context).textScaler,
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
                                                   text: 'You have saved ',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FFAppConstants
-                                                            .neutralWhiteF5F5F5,
-                                                        fontSize: 10.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
+                                                  style:
+                                                      FlutterFlowTheme.of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .montserrat(
+                                                              fontWeight:
+                                                                  FontWeight.bold,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                            ),
+                                                            color: FFAppConstants
+                                                                .neutralWhiteF5F5F5,
+                                                            fontSize: 10.0,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                 ),
                                                 TextSpan(
                                                   text: 'AED ',
                                                   style: GoogleFonts.montserrat(
-                                                    color: FFAppConstants
-                                                        .whiteColor,
+                                                    color:
+                                                        FFAppConstants.whiteColor,
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 13.0,
                                                   ),
                                                 ),
                                                 TextSpan(
-                                                  text: functions
-                                                      .setDecimalValue(functions
+                                                  text: functions.setDecimalValue(
+                                                      functions
                                                           .additionFunction(
                                                               FFAppState()
                                                                   .cartSavingPrice,
@@ -2735,8 +2796,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                   .subCartSavingAmount)
                                                           ?.toString())!,
                                                   style: GoogleFonts.montserrat(
-                                                    color: FFAppConstants
-                                                        .whiteColor,
+                                                    color:
+                                                        FFAppConstants.whiteColor,
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 13.0,
                                                   ),
@@ -2751,8 +2812,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   ),
                                                 )
                                               ],
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
                                                     font: GoogleFonts.readexPro(
@@ -2801,8 +2861,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w600,
                                                   fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .bodyMedium
                                                           .fontStyle,
                                                 ),
@@ -2829,8 +2888,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                     child: Align(
                       alignment: AlignmentDirectional(0.0, 0.0),
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            15.0, 0.0, 15.0, 0.0),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 15.0, 0.0),
                         child: Material(
                           color: Colors.transparent,
                           elevation: 2.0,
@@ -2880,22 +2939,19 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     5.0, 0.0, 0.0, 0.0),
                                             child: Text(
                                               'Repeat Days',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w600,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
                                                               .bodyMedium
                                                               .fontStyle,
                                                     ),
-                                                    color: FFAppConstants
-                                                        .textBlack,
+                                                    color:
+                                                        FFAppConstants.textBlack,
                                                     fontSize: 13.0,
                                                     letterSpacing: 0.0,
                                                     fontWeight: FontWeight.w600,
@@ -2922,8 +2978,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                         .shrinkWrap,
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius:
-                                                      BorderRadius.circular(
-                                                          4.0),
+                                                      BorderRadius.circular(4.0),
                                                 ),
                                               ),
                                               unselectedWidgetColor:
@@ -3027,17 +3082,16 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   safeSetState(() {});
                                                 }
                                               },
-                                              side:
-                                                  (FlutterFlowTheme.of(context)
-                                                              .secondaryText !=
-                                                          null)
-                                                      ? BorderSide(
-                                                          width: 2,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .secondaryText!,
-                                                        )
-                                                      : null,
+                                              side: (FlutterFlowTheme.of(context)
+                                                          .secondaryText !=
+                                                      null)
+                                                  ? BorderSide(
+                                                      width: 2,
+                                                      color: FlutterFlowTheme.of(
+                                                              context)
+                                                          .secondaryText!,
+                                                    )
+                                                  : null,
                                               activeColor: FFAppConstants
                                                   .primaryPurple7E65AC,
                                               checkColor:
@@ -3058,14 +3112,12 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                             .bodyMedium
                                                             .fontStyle,
                                                   ),
-                                                  color:
-                                                      FFAppConstants.textBlack,
+                                                  color: FFAppConstants.textBlack,
                                                   fontSize: 10.0,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w500,
                                                   fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .bodyMedium
                                                           .fontStyle,
                                                 ),
@@ -3091,8 +3143,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_mn9ykr50_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'sun',
-                                                  _model.availableDays) ==
+                                                  'sun', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isSunSelected ==
                                                 true) {
@@ -3102,10 +3153,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isSunSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isSunSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3120,8 +3170,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isSunSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3132,8 +3182,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'sun',
-                                                    _model.availableDays)!,
+                                                    'sun', _model.availableDays)!,
                                                 FFAppState().isSunSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3142,14 +3191,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'S',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3185,8 +3231,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_4ohx2l3s_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'mon',
-                                                  _model.availableDays) ==
+                                                  'mon', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isMonSelected ==
                                                 true) {
@@ -3196,10 +3241,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isMonSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isMonSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3214,8 +3258,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isMonSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3226,8 +3270,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'mon',
-                                                    _model.availableDays)!,
+                                                    'mon', _model.availableDays)!,
                                                 FFAppState().isMonSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3236,14 +3279,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'M',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3279,8 +3319,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_r0k9yigq_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'tue',
-                                                  _model.availableDays) ==
+                                                  'tue', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isTueSelected ==
                                                 true) {
@@ -3290,10 +3329,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isTueSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isTueSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3308,8 +3346,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isTueSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3320,8 +3358,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'tue',
-                                                    _model.availableDays)!,
+                                                    'tue', _model.availableDays)!,
                                                 FFAppState().isTueSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3330,14 +3367,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'T',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3373,8 +3407,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_kcm9v9nk_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'wed',
-                                                  _model.availableDays) ==
+                                                  'wed', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isWedSelected ==
                                                 true) {
@@ -3384,10 +3417,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isWedSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isWedSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3402,8 +3434,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isWedSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3414,8 +3446,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'wed',
-                                                    _model.availableDays)!,
+                                                    'wed', _model.availableDays)!,
                                                 FFAppState().isWedSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3424,14 +3455,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'W',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3467,8 +3495,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_82fmec1w_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'thu',
-                                                  _model.availableDays) ==
+                                                  'thu', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isThuSelected ==
                                                 true) {
@@ -3478,10 +3505,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isThuSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isThuSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3496,8 +3522,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isThuSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3508,8 +3534,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'thu',
-                                                    _model.availableDays)!,
+                                                    'thu', _model.availableDays)!,
                                                 FFAppState().isThuSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3518,14 +3543,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'T',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3561,8 +3583,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_0vy86vd4_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'fri',
-                                                  _model.availableDays) ==
+                                                  'fri', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isFriSelected ==
                                                 true) {
@@ -3572,10 +3593,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isFriSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isFriSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3590,8 +3610,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isFriSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3602,8 +3622,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'fri',
-                                                    _model.availableDays)!,
+                                                    'fri', _model.availableDays)!,
                                                 FFAppState().isFriSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3612,14 +3631,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'F',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3655,8 +3671,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'REPEAT_ORDERS_Container_vzz7r1hu_ON_TAP');
                                           if (functions.checkAvailableDays(
-                                                  'sat',
-                                                  _model.availableDays) ==
+                                                  'sat', _model.availableDays) ==
                                               true) {
                                             if (FFAppState().isSatSelected ==
                                                 true) {
@@ -3666,10 +3681,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               _model.timeSlotjson = null;
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
-                                              FFAppState().isSatSelected =
-                                                  false;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().isSatSelected = false;
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               FFAppState().isWeekSelected = 0;
                                               safeSetState(() {});
                                               logFirebaseEvent(
@@ -3684,8 +3698,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               logFirebaseEvent(
                                                   'Container_update_app_state');
                                               FFAppState().isSatSelected = true;
-                                              FFAppState()
-                                                  .selectedDeliveryDate = '';
+                                              FFAppState().selectedDeliveryDate =
+                                                  '';
                                               safeSetState(() {});
                                             }
                                           }
@@ -3696,8 +3710,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           decoration: BoxDecoration(
                                             color: functions.setDaysbgColor(
                                                 functions.checkAvailableDays(
-                                                    'sat',
-                                                    _model.availableDays)!,
+                                                    'sat', _model.availableDays)!,
                                                 FFAppState().isSatSelected),
                                             shape: BoxShape.circle,
                                           ),
@@ -3706,14 +3719,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Text(
                                               'S',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
+                                              style: FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -3748,8 +3758,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       20.0, 15.0, 20.0, 0.0),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.max,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Column(
                                         mainAxisSize: MainAxisSize.max,
@@ -3770,9 +3779,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       ),
                                       Flexible(
                                         child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 0.0, 0.0),
+                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                              5.0, 0.0, 0.0, 0.0),
                                           child: Column(
                                             mainAxisSize: MainAxisSize.max,
                                             crossAxisAlignment:
@@ -3780,67 +3788,64 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             children: [
                                               Text(
                                                 'Subscription Duration',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .textBlack,
-                                                          fontSize: 13.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      font:
+                                                          GoogleFonts.montserrat(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: FFAppConstants
+                                                          .textBlack,
+                                                      fontSize: 13.0,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight: FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
                                               ),
                                               Text(
                                                 'Select week duration for subscription',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .textBlack,
-                                                          fontSize: 10.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      font:
+                                                          GoogleFonts.montserrat(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: FFAppConstants
+                                                          .textBlack,
+                                                      fontSize: 10.0,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight: FontWeight.w500,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
                                               ),
                                               Container(
-                                                width:
-                                                    MediaQuery.sizeOf(context)
-                                                            .width *
-                                                        1.0,
+                                                width: MediaQuery.sizeOf(context)
+                                                        .width *
+                                                    1.0,
                                                 height: 50.0,
                                                 decoration: BoxDecoration(),
                                                 child: Padding(
@@ -3856,10 +3861,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                             ''),
                                                         r'''$.data''',
                                                       ).toList();
-
+        
                                                       return ListView.builder(
-                                                        padding:
-                                                            EdgeInsets.zero,
+                                                        padding: EdgeInsets.zero,
                                                         shrinkWrap: true,
                                                         scrollDirection:
                                                             Axis.horizontal,
@@ -3886,9 +3890,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                             10.0,
                                                                             0.0),
                                                                 child: InkWell(
-                                                                  splashColor:
-                                                                      Colors
-                                                                          .transparent,
+                                                                  splashColor: Colors
+                                                                      .transparent,
                                                                   focusColor: Colors
                                                                       .transparent,
                                                                   hoverColor: Colors
@@ -3906,7 +3909,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               weekModelItem,
                                                                               r'''$.total_deliveries''',
                                                                             )) &&
-                                                                        (functions.checkSelectionDaysCount(functions.getRepeatdays(FFAppState().isSunSelected, FFAppState().isMonSelected, FFAppState().isTueSelected, FFAppState().isWedSelected, FFAppState().isThuSelected, FFAppState().isFriSelected, FFAppState().isSatSelected)!).toString() ==
+                                                                        (functions
+                                                                                .checkSelectionDaysCount(functions.getRepeatdays(FFAppState().isSunSelected, FFAppState().isMonSelected, FFAppState().isTueSelected, FFAppState().isWedSelected, FFAppState().isThuSelected, FFAppState().isFriSelected, FFAppState().isSatSelected)!)
+                                                                                .toString() ==
                                                                             '1')) {
                                                                       logFirebaseEvent(
                                                                           'Container_alert_dialog');
@@ -3926,11 +3931,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                 AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                             child:
                                                                                 GestureDetector(
-                                                                              onTap: () {
+                                                                              onTap:
+                                                                                  () {
                                                                                 FocusScope.of(dialogContext).unfocus();
                                                                                 FocusManager.instance.primaryFocus?.unfocus();
                                                                               },
-                                                                              child: CustomAlertDailogWidget(
+                                                                              child:
+                                                                                  CustomAlertDailogWidget(
                                                                                 des: FFAppConstants.weekRepeatMsg,
                                                                                 height: 130.0,
                                                                                 title: ' ',
@@ -3955,8 +3962,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                   child:
                                                                       Container(
                                                                     width: 70.0,
-                                                                    height:
-                                                                        30.0,
+                                                                    height: 30.0,
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       color: functions.setbackgroundColor(
@@ -4002,7 +4008,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               weekModelItem,
                                                                               r'''$.types''',
                                                                             ).toString()}',
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                            style: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .override(
                                                                                   font: GoogleFonts.readexPro(
                                                                                     fontWeight: FontWeight.normal,
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
@@ -4039,12 +4047,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       20.0, 5.0, 20.0, 7.0),
                                   child: Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 1.0,
+                                    width: MediaQuery.sizeOf(context).width * 1.0,
                                     height: 1.0,
                                     decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .alternate,
+                                      color:
+                                          FlutterFlowTheme.of(context).alternate,
                                     ),
                                   ),
                                 ),
@@ -4060,20 +4067,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       logFirebaseEvent(
                                           'REPEAT_ORDERS_PAGE_Row_0yq7zkm3_ON_TAP');
                                       if ((FFAppState().isSunSelected == true) ||
-                                          (FFAppState().isMonSelected ==
-                                              true) ||
-                                          (FFAppState().isTueSelected ==
-                                              true) ||
-                                          (FFAppState().isWedSelected ==
-                                              true) ||
-                                          (FFAppState().isThuSelected ==
-                                              true) ||
-                                          (FFAppState().isFriSelected ==
-                                              true) ||
-                                          (FFAppState().isSatSelected ==
-                                              true)) {
-                                        logFirebaseEvent(
-                                            'Row_date_time_picker');
+                                          (FFAppState().isMonSelected == true) ||
+                                          (FFAppState().isTueSelected == true) ||
+                                          (FFAppState().isWedSelected == true) ||
+                                          (FFAppState().isThuSelected == true) ||
+                                          (FFAppState().isFriSelected == true) ||
+                                          (FFAppState().isSatSelected == true)) {
+                                        logFirebaseEvent('Row_date_time_picker');
                                         final _datePickedDate =
                                             await showDatePicker(
                                           context: context,
@@ -4082,12 +4082,23 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             FFAppState().appInfo,
                                             r'''$.calendar_t_value''',
                                           )),
-                                          firstDate: functions
-                                              .tCalenderDate(getJsonField(
-                                            FFAppState().appInfo,
-                                            r'''$.calendar_t_value''',
-                                          )),
-                                          lastDate: DateTime(2050),
+                                          firstDate: DateTime(1900),
+                                          lastDate: (functions.tCalenderDate(
+                                                  int.parse((getJsonField(
+                                                            (_model.apiResultsWeeksRepeatOrder
+                                                                    ?.jsonBody ??
+                                                                ''),
+                                                            r'''$.date_threshold''',
+                                                          ) !=
+                                                          null
+                                                      ? getJsonField(
+                                                          (_model.apiResultsWeeksRepeatOrder
+                                                                  ?.jsonBody ??
+                                                              ''),
+                                                          r'''$.date_threshold''',
+                                                        ).toString()
+                                                      : '100'))) ??
+                                              DateTime(2050)),
                                           builder: (context, child) {
                                             return wrapInMaterialDatePickerTheme(
                                               context,
@@ -4101,10 +4112,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                       .of(context)
                                                   .headlineLarge
                                                   .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                    font: GoogleFonts.montserrat(
+                                                      fontWeight: FontWeight.w600,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -4138,7 +4147,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             );
                                           },
                                         );
-
+        
                                         if (_datePickedDate != null) {
                                           safeSetState(() {
                                             _model.datePicked = DateTime(
@@ -4158,8 +4167,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                         }
                                         logFirebaseEvent('Row_backend_call');
                                         _model.apiResultTimeSlotrepeatorder =
-                                            await QuickartGroup.timeslotCall
-                                                .call(
+                                            await QuickartGroup.timeslotCall.call(
                                           storeID: getJsonField(
                                             FFAppState().zoneInfo,
                                             r'''$.store_id''',
@@ -4182,7 +4190,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           variantID:
                                               FFAppState().varientID.toString(),
                                         );
-
+        
                                         if ((_model.apiResultTimeSlotrepeatorder
                                                 ?.succeeded ??
                                             true)) {
@@ -4194,9 +4202,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           safeSetState(() {});
                                           logFirebaseEvent(
                                               'Row_update_page_state');
-                                          _model.firstDeliveryDate =
-                                              QuickartGroup.timeslotCall
-                                                  .firstDeliveryDate(
+                                          _model.firstDeliveryDate = QuickartGroup
+                                              .timeslotCall
+                                              .firstDeliveryDate(
                                             (_model.apiResultTimeSlotrepeatorder
                                                     ?.jsonBody ??
                                                 ''),
@@ -4216,8 +4224,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'StartDateDeliveryAnalytics');
                                         } else {
-                                          logFirebaseEvent(
-                                              'Row_show_snack_bar');
+                                          logFirebaseEvent('Row_show_snack_bar');
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
@@ -4229,8 +4236,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   r'''$.message''',
                                                 ).toString(),
                                                 style: TextStyle(
-                                                  color: FFAppConstants
-                                                      .indigoColor,
+                                                  color:
+                                                      FFAppConstants.indigoColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 12.0,
                                                 ),
@@ -4252,9 +4259,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   'Please select repeat days first.'),
                                               actions: [
                                                 TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(
-                                                          alertDialogContext),
+                                                  onPressed: () => Navigator.pop(
+                                                      alertDialogContext),
                                                   child: Text('Ok'),
                                                 ),
                                               ],
@@ -4262,7 +4268,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           },
                                         );
                                       }
-
+        
                                       safeSetState(() {});
                                     },
                                     child: Row(
@@ -4284,8 +4290,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               children: [
                                                 ClipRRect(
                                                   borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
+                                                      BorderRadius.circular(8.0),
                                                   child: Image.asset(
                                                     'assets/images/calender.png',
                                                     width: 30.0,
@@ -4296,8 +4301,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               ],
                                             ),
                                             Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(5.0, 0.0, 0.0, 0.0),
+                                              padding:
+                                                  EdgeInsetsDirectional.fromSTEB(
+                                                      5.0, 0.0, 0.0, 0.0),
                                               child: Column(
                                                 mainAxisSize: MainAxisSize.max,
                                                 crossAxisAlignment:
@@ -4362,26 +4368,23 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                         ),
                                                   ),
                                                   Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 5.0,
-                                                                0.0, 0.0),
+                                                    padding: EdgeInsetsDirectional
+                                                        .fromSTEB(
+                                                            0.0, 5.0, 0.0, 0.0),
                                                     child: Text(
-                                                      functions
-                                                          .setCustomDateFormate(
-                                                              FFAppState()
-                                                                  .selectedDeliveryDate,
-                                                              'yyyy-MM-dd',
-                                                              'dd-MM-yyyy')!,
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
+                                                      functions.setCustomDateFormate(
+                                                          FFAppState()
+                                                              .selectedDeliveryDate,
+                                                          'yyyy-MM-dd',
+                                                          'dd-MM-yyyy')!,
+                                                      style: FlutterFlowTheme.of(
+                                                              context)
                                                           .bodyMedium
                                                           .override(
                                                             font: GoogleFonts
                                                                 .montserrat(
                                                               fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
+                                                                  FontWeight.w500,
                                                               fontStyle:
                                                                   FlutterFlowTheme.of(
                                                                           context)
@@ -4411,42 +4414,38 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  0.0,
-                                                                  5.0,
-                                                                  0.0,
-                                                                  0.0),
+                                                              .fromSTEB(0.0, 5.0,
+                                                                  0.0, 0.0),
                                                       child: Text(
                                                         'Please note your first delivery will start ',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .montserrat(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    fontStyle: FlutterFlowTheme.of(
+                                                        style: FlutterFlowTheme
+                                                                .of(context)
+                                                            .bodyMedium
+                                                            .override(
+                                                              font: GoogleFonts
+                                                                  .montserrat(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontStyle:
+                                                                    FlutterFlowTheme.of(
                                                                             context)
                                                                         .bodyMedium
                                                                         .fontStyle,
-                                                                  ),
-                                                                  color: FFAppConstants
+                                                              ),
+                                                              color:
+                                                                  FFAppConstants
                                                                       .redDF3F56,
-                                                                  fontSize:
-                                                                      12.0,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                  fontStyle: FlutterFlowTheme.of(
+                                                              fontSize: 12.0,
+                                                              letterSpacing: 0.0,
+                                                              fontWeight:
+                                                                  FontWeight.w500,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontStyle,
-                                                                ),
+                                                            ),
                                                       ),
                                                     ),
                                                   if ((_model.firstDeliveryDate !=
@@ -4457,24 +4456,22 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                           'null'))
                                                     Text(
                                                       'on - ${functions.setCustomDateFormate(_model.firstDeliveryDate, 'yyyy-MM-dd', 'dd-MM-yyyy')}',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
+                                                      style: FlutterFlowTheme.of(
+                                                              context)
                                                           .bodyMedium
                                                           .override(
                                                             font: GoogleFonts
                                                                 .montserrat(
                                                               fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
+                                                                  FontWeight.w500,
                                                               fontStyle:
                                                                   FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                             ),
-                                                            color:
-                                                                FFAppConstants
-                                                                    .redDF3F56,
+                                                            color: FFAppConstants
+                                                                .redDF3F56,
                                                             fontSize: 12.0,
                                                             letterSpacing: 0.0,
                                                             fontWeight:
@@ -4505,12 +4502,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       20.0, 7.0, 20.0, 7.0),
                                   child: Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 1.0,
+                                    width: MediaQuery.sizeOf(context).width * 1.0,
                                     height: 1.0,
                                     decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .alternate,
+                                      color:
+                                          FlutterFlowTheme.of(context).alternate,
                                     ),
                                   ),
                                 ),
@@ -4539,9 +4535,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                       ),
                                       Flexible(
                                         child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 0.0, 0.0),
+                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                              5.0, 0.0, 0.0, 0.0),
                                           child: Column(
                                             mainAxisSize: MainAxisSize.max,
                                             crossAxisAlignment:
@@ -4549,32 +4544,31 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                             children: [
                                               Text(
                                                 'Select Time of Delivery',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .textBlack,
-                                                          fontSize: 13.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      font:
+                                                          GoogleFonts.montserrat(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: FFAppConstants
+                                                          .textBlack,
+                                                      fontSize: 13.0,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight: FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
                                               ),
                                               if (_model.timeSlotjson != null)
                                                 Container(
@@ -4585,26 +4579,24 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   height: 50.0,
                                                   decoration: BoxDecoration(),
                                                   child: Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 5.0,
-                                                                0.0, 0.0),
+                                                    padding: EdgeInsetsDirectional
+                                                        .fromSTEB(
+                                                            0.0, 5.0, 0.0, 0.0),
                                                     child: Builder(
                                                       builder: (context) {
                                                         final timeSlotModel =
                                                             _model.timeSlotjson
                                                                     ?.toList() ??
                                                                 [];
-
+        
                                                         return ListView.builder(
                                                           padding:
                                                               EdgeInsets.zero,
                                                           shrinkWrap: true,
                                                           scrollDirection:
                                                               Axis.horizontal,
-                                                          itemCount:
-                                                              timeSlotModel
-                                                                  .length,
+                                                          itemCount: timeSlotModel
+                                                              .length,
                                                           itemBuilder: (context,
                                                               timeSlotModelIndex) {
                                                             final timeSlotModelItem =
@@ -4623,9 +4615,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                             10.0,
                                                                             0.0),
                                                                 child: InkWell(
-                                                                  splashColor:
-                                                                      Colors
-                                                                          .transparent,
+                                                                  splashColor: Colors
+                                                                      .transparent,
                                                                   focusColor: Colors
                                                                       .transparent,
                                                                   hoverColor: Colors
@@ -4654,10 +4645,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                   },
                                                                   child:
                                                                       Container(
-                                                                    width:
-                                                                        150.0,
-                                                                    height:
-                                                                        30.0,
+                                                                    width: 150.0,
+                                                                    height: 30.0,
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       color: functions.setbackgroundColor(
@@ -4700,7 +4689,9 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                               timeSlotModelItem,
                                                                               r'''$.timeslot''',
                                                                             ).toString(),
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                            style: FlutterFlowTheme.of(context)
+                                                                                .bodyMedium
+                                                                                .override(
                                                                                   font: GoogleFonts.readexPro(
                                                                                     fontWeight: FontWeight.normal,
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
@@ -4745,8 +4736,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               splashColor: Colors.transparent,
                                               focusColor: Colors.transparent,
                                               hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
+                                              highlightColor: Colors.transparent,
                                               onTap: () async {
                                                 logFirebaseEvent(
                                                     'REPEAT_ORDERS_Container_4kfqfnjb_ON_TAP');
@@ -4759,12 +4749,11 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 width: 25.0,
                                                 height: 25.0,
                                                 decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
+                                                  color:
+                                                      FlutterFlowTheme.of(context)
+                                                          .secondaryBackground,
                                                   borderRadius:
-                                                      BorderRadius.circular(
-                                                          6.0),
+                                                      BorderRadius.circular(6.0),
                                                   border: Border.all(
                                                     color: FlutterFlowTheme.of(
                                                             context)
@@ -4779,8 +4768,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               splashColor: Colors.transparent,
                                               focusColor: Colors.transparent,
                                               hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
+                                              highlightColor: Colors.transparent,
                                               onTap: () async {
                                                 logFirebaseEvent(
                                                     'REPEAT_ORDERS_PAGE_Icon_kbkfmyt7_ON_TAP');
@@ -4791,8 +4779,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                               },
                                               child: Icon(
                                                 Icons.check_box_rounded,
-                                                color:
-                                                    FFAppConstants.indigoColor,
+                                                color: FFAppConstants.indigoColor,
                                                 size: 30.0,
                                               ),
                                             );
@@ -4810,8 +4797,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 font: GoogleFonts.montserrat(
                                                   fontWeight: FontWeight.w600,
                                                   fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .bodyMedium
                                                           .fontStyle,
                                                 ),
@@ -4829,45 +4815,37 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                     ],
                                   ),
                                 ),
-                                 FFAppState()
-                                                                    .zeroString ==
-                                                                getJsonField(
-                                                                  FFAppState()
-                                                                      .zoneInfo,
-                                                                  r'''$.zone_id''',
-                                                                ).toString() ?                                                              
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 0.0, 0.0),
-                                          child: Text(
-                                            'Please select a serviceable location',
-                                  
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color:
-                                                      FFAppConstants.redDF3F56,
-                                                  fontSize: 14.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
+                                if (FFAppState().zeroString ==
+                                    getJsonField(
+                                      FFAppState().zoneInfo,
+                                      r'''$.zone_id''',
+                                    ).toString())
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 5.0, 0.0, 0.0),
+                                    child: Text(
+                                      FFAppConstants.locationmessage,
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w500,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: FFAppConstants.redDF3F56,
+                                            fontSize: 12.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
                                           ),
-                                        )
-                                        :Container(),
+                                    ),
+                                  ),
                                 Row(
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment:
@@ -4883,10 +4861,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           logFirebaseEvent(
                                               'Button_update_app_state');
                                           FFAppState().isSubCartVisible = false;
-                                          FFAppState().subCartVisibility =
-                                              false;
-                                          FFAppState().selectedDeliveryDate =
-                                              '';
+                                          FFAppState().subCartVisibility = false;
+                                          FFAppState().selectedDeliveryDate = '';
                                           safeSetState(() {});
                                           logFirebaseEvent(
                                               'Button_update_page_state');
@@ -4904,26 +4880,22 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                         options: FFButtonOptions(
                                           width: 120.0,
                                           height: 30.0,
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  12.0, 0.0, 12.0, 0.0),
+                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                              12.0, 0.0, 12.0, 0.0),
                                           iconPadding:
                                               EdgeInsetsDirectional.fromSTEB(
                                                   0.0, 0.0, 0.0, 0.0),
                                           color: FFAppConstants.redDF3F56,
-                                          textStyle: FlutterFlowTheme.of(
-                                                  context)
+                                          textStyle: FlutterFlowTheme.of(context)
                                               .titleSmall
                                               .override(
                                                 font: GoogleFonts.montserrat(
                                                   fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .titleSmall
                                                           .fontWeight,
                                                   fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .titleSmall
                                                           .fontStyle,
                                                 ),
@@ -4960,8 +4932,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           _model.connectivityResult =
                                               await actions
                                                   .checkInternetConnection();
-                                          if (_model.connectivityResult ==
-                                              true) {
+                                          if (_model.connectivityResult == true) {
                                             if (functions.getRepeatdays(
                                                     FFAppState().isSunSelected,
                                                     FFAppState().isMonSelected,
@@ -4969,8 +4940,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     FFAppState().isWedSelected,
                                                     FFAppState().isThuSelected,
                                                     FFAppState().isFriSelected,
-                                                    FFAppState()
-                                                        .isSatSelected) !=
+                                                    FFAppState().isSatSelected) !=
                                                 '') {
                                               if (FFAppState().isWeekSelected !=
                                                   0) {
@@ -5004,8 +4974,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                         await QuickartGroup
                                                             .addtosubcartCall
                                                             .call(
-                                                      userid:
-                                                          FFAppState().userID,
+                                                      userid: FFAppState().userID,
                                                       qty: '1',
                                                       storeid: getJsonField(
                                                         FFAppState().zoneInfo,
@@ -5016,8 +4985,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                           .toString(),
                                                       deviceid:
                                                           FFAppState().deviceID,
-                                                      repeatOrder: functions
-                                                          .getRepeatdays(
+                                                      repeatOrder:
+                                                          functions.getRepeatdays(
                                                               FFAppState()
                                                                   .isSunSelected,
                                                               FFAppState()
@@ -5041,8 +5010,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                       subTotalDate: FFAppState()
                                                           .selectedDeliveryDate,
                                                       itemName: _model.itemName,
-                                                      itemPrice:
-                                                          _model.itemPrice,
+                                                      itemPrice: _model.itemPrice,
                                                       autoRenew:
                                                           _model.isAutoRenew ==
                                                                   'no'
@@ -5052,7 +5020,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                           ? 'ios'
                                                           : 'android',
                                                     );
-
+        
                                                     if ((_model.apiResultco2
                                                             ?.succeeded ??
                                                         true)) {
@@ -5066,29 +5034,22 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                               maxWait: 2000);
                                                       logFirebaseEvent(
                                                           'Button_update_app_state');
-                                                      FFAppState()
-                                                              .isWedSelected =
+                                                      FFAppState().isWedSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isSunSelected =
+                                                      FFAppState().isSunSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isMonSelected =
+                                                      FFAppState().isMonSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isTueSelected =
+                                                      FFAppState().isTueSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isThuSelected =
+                                                      FFAppState().isThuSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isFriSelected =
+                                                      FFAppState().isFriSelected =
                                                           false;
-                                                      FFAppState()
-                                                              .isSatSelected =
+                                                      FFAppState().isSatSelected =
                                                           false;
-                                                      FFAppState()
-                                                          .categoryName = 'sub';
+                                                      FFAppState().categoryName =
+                                                          'sub';
                                                       FFAppState()
                                                           .isWeekSelected = 0;
                                                       FFAppState()
@@ -5133,15 +5094,13 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                               .subCartVisibility =
                                                           false;
                                                       FFAppState()
-                                                              .refreshTrigger =
-                                                          true;
+                                                          .refreshTrigger = true;
                                                       safeSetState(() {});
                                                       logFirebaseEvent(
                                                           'Button_update_page_state');
                                                       _model.firstDeliveryDate =
                                                           'null';
-                                                      _model.timeSlotjson =
-                                                          null;
+                                                      _model.timeSlotjson = null;
                                                       safeSetState(() {});
                                                       logFirebaseEvent(
                                                           'Button_custom_action');
@@ -5152,8 +5111,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                             .toString(),
                                                         _model.itemName!,
                                                         'Subscription product',
-                                                        double.parse((_model
-                                                            .itemPrice!)),
+                                                        double.parse(
+                                                            (_model.itemPrice!)),
                                                         1 + 1,
                                                         0.0,
                                                         'add',
@@ -5170,33 +5129,26 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                         'CheckAllDaysAnalytics',
                                                         parameters: {
                                                           FFAppState()
-                                                                  .isSunSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isSunSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isMonSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isMonSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isTueSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isTueSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isWedSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isWedSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isThuSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isThuSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isFriSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isFriSelected
+                                                              .toString(): false,
                                                           FFAppState()
-                                                                  .isSatSelected
-                                                                  .toString():
-                                                              false,
+                                                              .isSatSelected
+                                                              .toString(): false,
                                                           FFAppState()
                                                                   .categoryName:
                                                               'sub',
@@ -5230,14 +5182,12 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                               color: FFAppConstants
                                                                   .blackColor0A0A0A,
                                                               fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
+                                                                  FontWeight.w500,
                                                               fontSize: 12.0,
                                                             ),
                                                           ),
                                                           duration: Duration(
-                                                              milliseconds:
-                                                                  4000),
+                                                              milliseconds: 4000),
                                                           backgroundColor:
                                                               FFAppConstants
                                                                   .NeutralBlack50Color,
@@ -5247,8 +5197,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                   } else {
                                                     logFirebaseEvent(
                                                         'Button_show_snack_bar');
-                                                    ScaffoldMessenger.of(
-                                                            context)
+                                                    ScaffoldMessenger.of(context)
                                                         .showSnackBar(
                                                       SnackBar(
                                                         content: Text(
@@ -5306,8 +5255,8 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     content: Text(
                                                       FFAppConstants
                                                           .subscriptionDurationString,
-                                                      style: GoogleFonts
-                                                          .montserrat(
+                                                      style:
+                                                          GoogleFonts.montserrat(
                                                         color: FFAppConstants
                                                             .blackColor0A0A0A,
                                                         fontWeight:
@@ -5331,20 +5280,17 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                 SnackBar(
                                                   content: Text(
                                                     FFAppConstants.repeatDays,
-                                                    style:
-                                                        GoogleFonts.montserrat(
+                                                    style: GoogleFonts.montserrat(
                                                       color: FFAppConstants
                                                           .blackColor0A0A0A,
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                      fontWeight: FontWeight.w500,
                                                       fontSize: 12.0,
                                                     ),
                                                   ),
                                                   duration: Duration(
                                                       milliseconds: 4000),
-                                                  backgroundColor:
-                                                      FFAppConstants
-                                                          .NeutralBlack50Color,
+                                                  backgroundColor: FFAppConstants
+                                                      .NeutralBlack50Color,
                                                 ),
                                               );
                                             }
@@ -5363,40 +5309,36 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                     fontSize: 12.0,
                                                   ),
                                                 ),
-                                                duration: Duration(
-                                                    milliseconds: 4000),
+                                                duration:
+                                                    Duration(milliseconds: 4000),
                                                 backgroundColor: FFAppConstants
                                                     .NeutralBlack50Color,
                                               ),
                                             );
                                           }
-
+        
                                           safeSetState(() {});
                                         },
                                         text: 'Confirm',
                                         options: FFButtonOptions(
                                           width: 120.0,
                                           height: 30.0,
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  12.0, 0.0, 12.0, 0.0),
+                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                              12.0, 0.0, 12.0, 0.0),
                                           iconPadding:
                                               EdgeInsetsDirectional.fromSTEB(
                                                   0.0, 0.0, 0.0, 0.0),
                                           color: FFAppConstants.green86DF67,
-                                          textStyle: FlutterFlowTheme.of(
-                                                  context)
+                                          textStyle: FlutterFlowTheme.of(context)
                                               .titleSmall
                                               .override(
                                                 font: GoogleFonts.montserrat(
                                                   fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .titleSmall
                                                           .fontWeight,
                                                   fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
+                                                      FlutterFlowTheme.of(context)
                                                           .titleSmall
                                                           .fontStyle,
                                                 ),

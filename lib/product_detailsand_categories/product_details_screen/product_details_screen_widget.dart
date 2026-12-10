@@ -56,8 +56,8 @@ class ProductDetailsScreenWidget extends StatefulWidget {
       _ProductDetailsScreenWidgetState();
 }
 
-class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
-    with WidgetsBindingObserver {
+class _ProductDetailsScreenWidgetState
+    extends State<ProductDetailsScreenWidget> {
   late ProductDetailsScreenModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -66,97 +66,80 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
   void initState() {
     super.initState();
     _model = createModel(context, () => ProductDetailsScreenModel());
-    WidgetsBinding.instance.addObserver(this);
-    _reloadPage();
+
+    logFirebaseEvent('screen_view',
+        parameters: {'screen_name': 'product_details_screen'});
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      logFirebaseEvent('PRODUCT_DETAILS_SCREEN_product_details_s');
+      logFirebaseEvent('product_details_screen_update_app_state');
+      FFAppState().productID = widget!.id!.toString();
+      FFAppState().isSubcribeCartVisible = false;
+      safeSetState(() {});
+      if (widget!.id != null) {
+        logFirebaseEvent('product_details_screen_update_app_state');
+        FFAppState().productID = widget!.id!.toString();
+        safeSetState(() {});
+        logFirebaseEvent('product_details_screen_backend_call');
+        _model.apiResultSeoSource = await QuickartGroup.seosourceCall.call(
+          utmSource: widget!.utmSource,
+          utmcampaign: widget!.utmCampaign,
+          utmnetwork: widget!.utmNetwork,
+          utmmedium: widget!.utmMedium,
+          utmkeyword: widget!.utmKeyword,
+          placement: widget!.utmPlacement,
+          userid: FFAppState().userID,
+          deviceid: FFAppState().deviceID,
+          fcmtoken: FFAppState().fcmToken,
+          platform: isiOS == true ? 'ios' : 'android',
+        );
+
+        if ((_model.apiResultSeoSource?.succeeded ?? true)) {
+          logFirebaseEvent('product_details_screen_custom_action');
+          await actions.facebookEventClass(
+            widget!.utmKeyword!,
+            widget!.utmPlacement!,
+            FFAppState().userID,
+            0.0,
+            0,
+            0.0,
+            'utmSource',
+            FFAppState().emptyJson,
+            'product detail',
+            widget!.utmSource,
+            widget!.utmCampaign,
+            widget!.utmNetwork,
+            widget!.utmMedium,
+          );
+        } else {
+          logFirebaseEvent('product_details_screen_show_snack_bar');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                getJsonField(
+                  (_model.apiResultSeoSource?.jsonBody ?? ''),
+                  r'''$.message''',
+                ).toString(),
+                style: TextStyle(
+                  color: FlutterFlowTheme.of(context).primaryText,
+                ),
+              ),
+              duration: Duration(milliseconds: 4000),
+              backgroundColor: FFAppConstants.NeutralBlack50Color,
+            ),
+          );
+        }
+      }
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
+    _model.dispose();
 
     super.dispose();
-  }
-
-//Page Load bacome in foreground...G1
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // App has come back to foreground
-      _reloadPage();
-    }
-  }
-
-//Page Load setup...G1
-  void _reloadPage() {
-    setState(() {
-      //Add initstate code
-      logFirebaseEvent('screen_view',
-          parameters: {'screen_name': 'product_details_screen'});
-      // On page load action.
-      SchedulerBinding.instance.addPostFrameCallback((_) async {
-        logFirebaseEvent('PRODUCT_DETAILS_SCREEN_product_details_s');
-        logFirebaseEvent('product_details_screen_update_app_state');
-        FFAppState().productID = widget!.id!.toString();
-        FFAppState().isSubcribeCartVisible = false;
-        safeSetState(() {});
-        if (widget!.id != null) {
-          logFirebaseEvent('product_details_screen_update_app_state');
-          FFAppState().productID = widget!.id!.toString();
-          safeSetState(() {});
-          logFirebaseEvent('product_details_screen_backend_call');
-          _model.apiResultSeoSource = await QuickartGroup.seosourceCall.call(
-            utmSource: widget!.utmSource,
-            utmcampaign: widget!.utmCampaign,
-            utmnetwork: widget!.utmNetwork,
-            utmmedium: widget!.utmMedium,
-            utmkeyword: widget!.utmKeyword,
-            placement: widget!.utmPlacement,
-            userid: FFAppState().userID,
-            deviceid: FFAppState().deviceID,
-            fcmtoken: FFAppState().fcmToken,
-            platform: isiOS == true ? 'ios' : 'android',
-          );
-
-          if ((_model.apiResultSeoSource?.succeeded ?? true)) {
-            logFirebaseEvent('product_details_screen_custom_action');
-            await actions.facebookEventClass(
-              widget!.utmKeyword!,
-              widget!.utmPlacement!,
-              FFAppState().userID,
-              0.0,
-              0,
-              0.0,
-              'utmSource',
-              FFAppState().emptyJson,
-              'product detail',
-              widget!.utmSource,
-              widget!.utmCampaign,
-              widget!.utmNetwork,
-              widget!.utmMedium,
-            );
-          } else {
-            logFirebaseEvent('product_details_screen_show_snack_bar');
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  getJsonField(
-                    (_model.apiResultSeoSource?.jsonBody ?? ''),
-                    r'''$.message''',
-                  ).toString(),
-                  style: TextStyle(
-                    color: FlutterFlowTheme.of(context).primaryText,
-                  ),
-                ),
-                duration: Duration(milliseconds: 4000),
-                backgroundColor: FFAppConstants.NeutralBlack50Color,
-              ),
-            );
-          }
-        }
-      });
-
-      WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
-    });
   }
 
   @override
@@ -2026,6 +2009,93 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                     ),
                                   ),
                                 ),
+                                if (functions.getVariantDescription(
+                                            getJsonField(
+                                              QuickartGroup.productDetailCall
+                                                  .productDetailData(
+                                                productDetailsScreenProductDetailResponse
+                                                    .jsonBody,
+                                              ),
+                                              r'''$.varients''',
+                                            ),
+                                            (_model.selectedVarient == 0
+                                                    ? getJsonField(
+                                                        QuickartGroup
+                                                            .productDetailCall
+                                                            .productDetailData(
+                                                          productDetailsScreenProductDetailResponse
+                                                              .jsonBody,
+                                                        ),
+                                                        r'''$.varients[0].varient_id''',
+                                                      )
+                                                    : _model.selectedVarient!)
+                                                .toString(),
+                                            'delivery_banner') !=
+                                        null &&
+                                    functions.getVariantDescription(
+                                            getJsonField(
+                                              QuickartGroup.productDetailCall
+                                                  .productDetailData(
+                                                productDetailsScreenProductDetailResponse
+                                                    .jsonBody,
+                                              ),
+                                              r'''$.varients''',
+                                            ),
+                                            (_model.selectedVarient == 0
+                                                    ? getJsonField(
+                                                        QuickartGroup
+                                                            .productDetailCall
+                                                            .productDetailData(
+                                                          productDetailsScreenProductDetailResponse
+                                                              .jsonBody,
+                                                        ),
+                                                        r'''$.varients[0].varient_id''',
+                                                      )
+                                                    : _model.selectedVarient!)
+                                                .toString(),
+                                            'delivery_banner') !=
+                                        '')
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        20.0, 0.0, 20.0, 0.0),
+                                    child: Container(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          1.0,
+                                      decoration: BoxDecoration(
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                        child: Image.network(
+                                          functions.getVariantDescription(
+                                              getJsonField(
+                                                QuickartGroup.productDetailCall
+                                                    .productDetailData(
+                                                  productDetailsScreenProductDetailResponse
+                                                      .jsonBody,
+                                                ),
+                                                r'''$.varients''',
+                                              ),
+                                              (_model.selectedVarient == 0
+                                                      ? getJsonField(
+                                                          QuickartGroup
+                                                              .productDetailCall
+                                                              .productDetailData(
+                                                            productDetailsScreenProductDetailResponse
+                                                                .jsonBody,
+                                                          ),
+                                                          r'''$.varients[0].varient_id''',
+                                                        )
+                                                      : _model.selectedVarient!)
+                                                  .toString(),
+                                              'delivery_banner'),
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       20.0, 0.0, 20.0, 0.0),
@@ -2373,7 +2443,25 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                                     _model.apiResultWeek1 =
                                                                         await QuickartGroup
                                                                             .totaldeliveriesCall
-                                                                            .call();
+                                                                            .call(
+                                                                      varientId: int.parse(functions.getVariantDescription(
+                                                                          getJsonField(
+                                                                            QuickartGroup.productDetailCall.productDetailData(
+                                                                              productDetailsScreenProductDetailResponse.jsonBody,
+                                                                            ),
+                                                                            r'''$.varients''',
+                                                                          ),
+                                                                          (_model.selectedVarient == 0
+                                                                                  ? getJsonField(
+                                                                                      QuickartGroup.productDetailCall.productDetailData(
+                                                                                        productDetailsScreenProductDetailResponse.jsonBody,
+                                                                                      ),
+                                                                                      r'''$.varients[0].varient_id''',
+                                                                                    )
+                                                                                  : _model.selectedVarient!)
+                                                                              .toString(),
+                                                                          'varient_id')),
+                                                                    );
 
                                                                     if ((_model
                                                                             .apiResultWeek1
@@ -3718,7 +3806,8 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                                             )
                                                           : _model
                                                               .selectedVarient!)
-                                                      .toString())),
+                                                      .toString(),
+                                                  'description')),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
@@ -4148,7 +4237,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                               height: valueOrDefault<double>(
                                 (_model.datePicked != null) == true
                                     ? 550.0
-                                    : 410.0,
+                                    : 430.0,
                                 600.0,
                               ),
                               decoration: BoxDecoration(
@@ -5101,7 +5190,7 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                   ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        20.0, 28.0, 20.0, 0.0),
+                                        20.0, 30.0, 20.0, 0.0),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.max,
                                       crossAxisAlignment:
@@ -5430,12 +5519,23 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                               FFAppState().appInfo,
                                               r'''$.calendar_t_value''',
                                             )),
-                                            firstDate: functions
-                                                .tCalenderDate(getJsonField(
-                                              FFAppState().appInfo,
-                                              r'''$.calendar_t_value''',
-                                            )),
-                                            lastDate: DateTime(2050),
+                                            firstDate: DateTime(1900),
+                                            lastDate: (functions.tCalenderDate(
+                                                    int.parse((getJsonField(
+                                                              (_model.apiResultWeek1
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                              r'''$.date_threshold''',
+                                                            ) !=
+                                                            null
+                                                        ? getJsonField(
+                                                            (_model.apiResultWeek1
+                                                                    ?.jsonBody ??
+                                                                ''),
+                                                            r'''$.date_threshold''',
+                                                          ).toString()
+                                                        : '100'))) ??
+                                                DateTime(2050)),
                                             builder: (context, child) {
                                               return wrapInMaterialDatePickerTheme(
                                                 context,
@@ -6432,7 +6532,6 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                             }
                                           },
                                         ),
-                                        
                                         Padding(
                                           padding:
                                               EdgeInsetsDirectional.fromSTEB(
@@ -6466,45 +6565,37 @@ class _ProductDetailsScreenWidgetState extends State<ProductDetailsScreenWidget>
                                       ],
                                     ),
                                   ),
-                                           FFAppState()
-                                                                    .zeroString ==
-                                                                getJsonField(
-                                                                  FFAppState()
-                                                                      .zoneInfo,
-                                                                  r'''$.zone_id''',
-                                                                ).toString() ?                                                              
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 0.0, 0.0),
-                                          child: Text(
-                                            'Please select a serviceable location',
-                                  
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color:
-                                                      FFAppConstants.redDF3F56,
-                                                  fontSize: 14.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        )
-                                        :Container(),
+                                  if (FFAppState().zeroString ==
+                                      getJsonField(
+                                        FFAppState().zoneInfo,
+                                        r'''$.zone_id''',
+                                      ).toString())
+                                    Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 5.0, 0.0, 0.0),
+                                      child: Text(
+                                        FFAppConstants.locationmessage,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.montserrat(
+                                                fontWeight: FontWeight.w500,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: FFAppConstants.redDF3F56,
+                                              fontSize: 12.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w500,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),

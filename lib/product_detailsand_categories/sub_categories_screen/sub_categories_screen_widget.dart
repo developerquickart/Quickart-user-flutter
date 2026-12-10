@@ -1431,7 +1431,7 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                         .width -
                                                     82)
                                                 : MediaQuery.sizeOf(context)
-                                                    .width,
+                                                    .width - 3,
                                             300.0,
                                           ),
                                           height: _model.imagePath != 'null'
@@ -1482,9 +1482,13 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                             .width *
                                                         0.8,
                                                 height:
-                                                    MediaQuery.sizeOf(context)
-                                                            .height *
-                                                        0.83,
+                                                    _model.imagePath != 'null'
+                                              ? (MediaQuery.sizeOf(context)
+                                                      .height -
+                                                  310)
+                                              : (MediaQuery.sizeOf(context)
+                                                      .height -
+                                                  150),
                                                 decoration: BoxDecoration(),
                                                 child: Builder(
                                                   builder: (context) {
@@ -1868,7 +1872,7 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                                                                                 .toString());
                                                                                                             FFAppState().refreshTrigger = true;
                                                                                                             FFAppState().cartMessage = getJsonField(
-                                                                                                              (_model.apiResultbf5Copy1?.jsonBody ?? ''),
+                                                                                                              (_model.apiResultsmdcCopy1?.jsonBody ?? ''),
                                                                                                               r'''$.data.small_order_message''',
                                                                                                             ).toString();
                                                                                                             safeSetState(() {});
@@ -4094,11 +4098,15 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                 width:
                                                     MediaQuery.sizeOf(context)
                                                             .width *
-                                                        0.98,
+                                                        0.95,
                                                 height:
-                                                    MediaQuery.sizeOf(context)
-                                                            .height *
-                                                        0.83,
+                                                     _model.imagePath != 'null'
+                                              ? (MediaQuery.sizeOf(context)
+                                                      .height -
+                                                  310)
+                                              : (MediaQuery.sizeOf(context)
+                                                      .height -
+                                                  150),
                                                 decoration: BoxDecoration(),
                                                 child: Builder(
                                                   builder: (context) {
@@ -4130,7 +4138,7 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                         crossAxisCount: 2,
                                                         crossAxisSpacing: 5.0,
                                                         mainAxisSpacing: 5.0,
-                                                        childAspectRatio: 0.69,
+                                                        childAspectRatio: 0.67,
                                                       ),
                                                       scrollDirection:
                                                           Axis.vertical,
@@ -4468,7 +4476,7 @@ class _SubCategoriesScreenWidgetState extends State<SubCategoriesScreenWidget>
                                                                                                                 )!
                                                                                                                 .toString());
                                                                                                             FFAppState().refreshTrigger = true;
-                                                                                                            FFAppState().cartMessage = getJsonField(
+                                                                                                           FFAppState().cartMessage = getJsonField(
                                                                                                               (_model.apiResultsmdcCopy22?.jsonBody ?? ''),
                                                                                                               r'''$.data.small_order_message''',
                                                                                                             ).toString();

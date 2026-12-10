@@ -33,6 +33,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import 'daily_cart_screen_model.dart';
 export 'daily_cart_screen_model.dart';
@@ -1137,13 +1138,13 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             FocusManager.instance.primaryFocus?.unfocus();
                                                                                                           },
                                                                                                           child: CustomAlertDailogWidget(
-                                                                                                            des: FFAppState()
-                                                                    .zeroString !=
-                                                                getJsonField(
-                                                                  FFAppState()
-                                                                      .zoneInfo,
-                                                                  r'''$.zone_id''',
-                                                                ).toString()?'This product is not available for selected date and timeslot' : 'Please select a serviceable location',
+                                                                                                            des: FFAppState().zeroString ==
+                                                                                                                    getJsonField(
+                                                                                                                      FFAppState().zoneInfo,
+                                                                                                                      r'''$.zone_id''',
+                                                                                                                    ).toString()
+                                                                                                                ? FFAppConstants.locationmessage
+                                                                                                                : 'This product is not available for selected date and timeslot',
                                                                                                             height: 160.0,
                                                                                                             title: ' ',
                                                                                                           ),
@@ -2625,9 +2626,31 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                                     FFAppState().countryCode = '971';
                                                                                                                                                     FFAppState().couponDiscount = 0.0;
                                                                                                                                                     FFAppState().update(() {});
+                                                                                                                                                    logFirebaseEvent('Button_update_page_state');
+                                                                                                                                                    _model.previousCartTotal = functions.getDoubleValue(getJsonField(
+                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                                                      r'''$.data.total_price''',
+                                                                                                                                                    ).toString());
+                                                                                                                                                    safeSetState(() {});
                                                                                                                                                     logFirebaseEvent('Button_refresh_database_request');
                                                                                                                                                     safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                                                                     await _model.waitForApiRequestCompleted(maxWait: 5000);
+                                                                                                                                                    logFirebaseEvent('Button_update_page_state');
+                                                                                                                                                    _model.isShowAnimation = functions.isOfferUnlocked(
+                                                                                                                                                                functions.getDoubleValue(getJsonField(
+                                                                                                                                                                  (_model.addtoCartAPIDCP1?.jsonBody ?? ''),
+                                                                                                                                                                  r'''$.data.total_price''',
+                                                                                                                                                                ).toString()),
+                                                                                                                                                                getJsonField(
+                                                                                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                                                                  r'''$.data.offer_product.cart_unlock_offers''',
+                                                                                                                                                                ),
+                                                                                                                                                                _model.previousCartTotal,
+                                                                                                                                                                'cart') ==
+                                                                                                                                                            true
+                                                                                                                                                        ? true
+                                                                                                                                                        : false;
+                                                                                                                                                    safeSetState(() {});
                                                                                                                                                     logFirebaseEvent('Button_google_analytics_event');
                                                                                                                                                     logFirebaseEvent(
                                                                                                                                                       'Add From Cart',
@@ -2635,15 +2658,6 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                                         'API Name': 'Add  To Cart',
                                                                                                                                                       },
                                                                                                                                                     );
-                                                                                                                                                    logFirebaseEvent('Button_update_page_state');
-                                                                                                                                                    _model.isShowAnimation = FFAppState().cartTotalPrice >
-                                                                                                                                                            getJsonField(
-                                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                              r'''$.data.oneday_min_order_amount''',
-                                                                                                                                                            )
-                                                                                                                                                        ? true
-                                                                                                                                                        : false;
-                                                                                                                                                    safeSetState(() {});
                                                                                                                                                     logFirebaseEvent('Button_wait__delay');
                                                                                                                                                     await Future.delayed(
                                                                                                                                                       Duration(
@@ -4777,21 +4791,21 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                     ),
                                                                   ),
                                                                 ),
-                                                              if (((getJsonField(
-                                                                        dailyCartScreenShowspcatcartResponse
-                                                                            .jsonBody,
-                                                                        r'''$.data.offer_product''',
-                                                                      ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList()
-                                                                              as Iterable<ProductCountStruct?>)
-                                                                          .withoutNulls
-                                                                          .length >
-                                                                      0) &&
-                                                                  (getJsonField(
+                                                              if ((getJsonField(
                                                                         dailyCartScreenShowspcatcartResponse
                                                                             .jsonBody,
                                                                         r'''$.data.offer_product''',
                                                                       ) !=
-                                                                      null))
+                                                                      null) &&
+                                                                  ((getJsonField(
+                                                                        dailyCartScreenShowspcatcartResponse
+                                                                            .jsonBody,
+                                                                        r'''$.data.offer_product.cart_unlock_offers''',
+                                                                      ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList()
+                                                                              as Iterable<ProductCountStruct?>)
+                                                                          .withoutNulls
+                                                                          .length >
+                                                                      0))
                                                                 Padding(
                                                                   padding: EdgeInsetsDirectional
                                                                       .fromSTEB(
@@ -4805,7 +4819,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                             .width *
                                                                         1.0,
                                                                     height:
-                                                                        210.0,
+                                                                        330.0,
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       color: FFAppConstants
@@ -4849,30 +4863,266 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                         ),
                                                                                       ),
                                                                                     ),
-                                                                                    Container(
-                                                                                      width: MediaQuery.sizeOf(context).width - 70,
-                                                                                      decoration: BoxDecoration(),
-                                                                                      child: Text(
-                                                                                        'Buy for AED ${getJsonField(
-                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                          r'''$.data.oneday_min_order_amount''',
-                                                                                        ).toString()} & get this product for just AED 1',
-                                                                                        maxLines: 2,
-                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                              font: GoogleFonts.montserrat(
-                                                                                                fontWeight: FontWeight.w600,
-                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                    Padding(
+                                                                                      padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                      child: Container(
+                                                                                        width: MediaQuery.sizeOf(context).width - 70,
+                                                                                        decoration: BoxDecoration(),
+                                                                                        child: Column(
+                                                                                          mainAxisSize: MainAxisSize.max,
+                                                                                          crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
+                                                                                          textBaseline: TextBaseline.alphabetic,
+                                                                                          children: [
+                                                                                            if (getJsonField(
+                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                  r'''$.data.offer_product.message''',
+                                                                                                ) !=
+                                                                                                null)
+                                                                                              Text(
+                                                                                                getJsonField(
+                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                  r'''$.data.offer_product.message''',
+                                                                                                ).toString(),
+                                                                                                maxLines: 2,
+                                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                      font: GoogleFonts.montserrat(
+                                                                                                        fontWeight: FontWeight.w600,
+                                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                      ),
+                                                                                                      color: FFAppConstants.blackColor0A0A0A,
+                                                                                                      fontSize: 12.0,
+                                                                                                      letterSpacing: 0.0,
+                                                                                                      fontWeight: FontWeight.w600,
+                                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                    ),
                                                                                               ),
-                                                                                              color: FFAppConstants.blackColor0A0A0A,
-                                                                                              fontSize: 12.0,
-                                                                                              letterSpacing: 0.0,
-                                                                                              fontWeight: FontWeight.w600,
-                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                            ),
+                                                                                            if (getJsonField(
+                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                  r'''$.data.offer_product.message2''',
+                                                                                                ) !=
+                                                                                                null)
+                                                                                              Padding(
+                                                                                                padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 0.0, 0.0),
+                                                                                                child: Text(
+                                                                                                  getJsonField(
+                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                    r'''$.data.offer_product.message2''',
+                                                                                                  ).toString(),
+                                                                                                  maxLines: 2,
+                                                                                                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                        font: GoogleFonts.montserrat(
+                                                                                                          fontWeight: FontWeight.w500,
+                                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                        ),
+                                                                                                        color: FFAppConstants.blackColor0A0A0A,
+                                                                                                        fontSize: 10.0,
+                                                                                                        letterSpacing: 0.0,
+                                                                                                        fontWeight: FontWeight.w500,
+                                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                      ),
+                                                                                                ),
+                                                                                              ),
+                                                                                          ],
+                                                                                        ),
                                                                                       ),
                                                                                     ),
                                                                                   ],
                                                                                 ),
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                          Padding(
+                                                                            padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                0.0,
+                                                                                10.0,
+                                                                                0.0,
+                                                                                5.0),
+                                                                            child:
+                                                                                Container(
+                                                                              width: MediaQuery.sizeOf(context).width - 30,
+                                                                              decoration: BoxDecoration(
+                                                                                color: Colors.white,
+                                                                                borderRadius: BorderRadius.circular(10.0),
+                                                                              ),
+                                                                              child: Column(
+                                                                                mainAxisSize: MainAxisSize.max,
+                                                                                children: [
+                                                                                  Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(10.0, 9.0, 10.0, 5.0),
+                                                                                    child: LinearPercentIndicator(
+                                                                                      percent: functions.getCartOfferProgress(
+                                                                                          double.tryParse(getJsonField(
+                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                r'''$.data.total_price''',
+                                                                                              ).toString()) ??
+                                                                                              0.0,
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.offer_product.cart_unlock_offers''',
+                                                                                          )),
+                                                                                      width: 320.0,
+                                                                                      lineHeight: 8.0,
+                                                                                      animation: true,
+                                                                                      animateFromLastPercent: true,
+                                                                                      progressColor: FFAppConstants.darkGreen,
+                                                                                      backgroundColor: FFAppConstants.lightGreen,
+                                                                                      barRadius: Radius.circular(6.0),
+                                                                                      padding: EdgeInsets.zero,
+                                                                                    ),
+                                                                                  ),
+                                                                                  Container(
+                                                                                    width: MediaQuery.sizeOf(context).width,
+                                                                                    height: 70.0,
+                                                                                    decoration: BoxDecoration(
+                                                                                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                                                                                      borderRadius: BorderRadius.circular(10.0),
+                                                                                    ),
+                                                                                    child: Builder(
+                                                                                      builder: (context) {
+                                                                                        final itemOffer = getJsonField(
+                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                          r'''$.data.offer_product.cart_unlock_offers''',
+                                                                                        ).toList();
+
+                                                                                        return ListView.builder(
+                                                                                          padding: EdgeInsets.zero,
+                                                                                          shrinkWrap: true,
+                                                                                          scrollDirection: Axis.horizontal,
+                                                                                          itemCount: itemOffer.length,
+                                                                                          itemBuilder: (context, itemOfferIndex) {
+                                                                                            final itemOfferItem = itemOffer[itemOfferIndex];
+                                                                                            return Padding(
+                                                                                              padding: EdgeInsets.all(5.0),
+                                                                                              child: Container(
+                                                                                                width: 100.0,
+                                                                                                height: 100.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                                                                                                ),
+                                                                                                child: Column(
+                                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                                  children: [
+                                                                                                    Container(
+                                                                                                      width: 40.0,
+                                                                                                      height: 40.0,
+                                                                                                      decoration: BoxDecoration(
+                                                                                                        color: functions.getDoubleValue(getJsonField(
+                                                                                                                  itemOfferItem,
+                                                                                                                  r'''$.amount_needed''',
+                                                                                                                ).toString()) ==
+                                                                                                                0.0
+                                                                                                            ? FFAppConstants.darkGreen
+                                                                                                            : FFAppConstants.lightGreyColor,
+                                                                                                        borderRadius: BorderRadius.circular(20.0),
+                                                                                                      ),
+                                                                                                      alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                                      child: Column(
+                                                                                                        mainAxisSize: MainAxisSize.max,
+                                                                                                        mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
+                                                                                                        children: [
+                                                                                                          Text(
+                                                                                                            getJsonField(
+                                                                                                              itemOfferItem,
+                                                                                                              r'''$.threshold_amount''',
+                                                                                                            ).toString(),
+                                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                                    fontWeight: FontWeight.w600,
+                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                  ),
+                                                                                                                  color: FFAppConstants.zeroValue !=
+                                                                                                                          getJsonField(
+                                                                                                                            itemOfferItem,
+                                                                                                                            r'''$.amount_needed''',
+                                                                                                                          )
+                                                                                                                      ? FFAppConstants.blackColor0A0A0A
+                                                                                                                      : FFAppConstants.whiteColor,
+                                                                                                                  fontSize: 13.0,
+                                                                                                                  letterSpacing: 0.0,
+                                                                                                                  fontWeight: FontWeight.w600,
+                                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                ),
+                                                                                                          ),
+                                                                                                          Text(
+                                                                                                            FFAppConstants.currancyAED,
+                                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                                    fontWeight: FontWeight.w500,
+                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                  ),
+                                                                                                                  color: FFAppConstants.zeroValue !=
+                                                                                                                          getJsonField(
+                                                                                                                            itemOfferItem,
+                                                                                                                            r'''$.amount_needed''',
+                                                                                                                          )
+                                                                                                                      ? FFAppConstants.blackColor0A0A0A
+                                                                                                                      : FFAppConstants.whiteColor,
+                                                                                                                  fontSize: 10.0,
+                                                                                                                  letterSpacing: 0.0,
+                                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                ),
+                                                                                                          ),
+                                                                                                        ],
+                                                                                                      ),
+                                                                                                    ),
+                                                                                                    Builder(
+                                                                                                      builder: (context) {
+                                                                                                        if (FFAppConstants.zeroValue !=
+                                                                                                            getJsonField(
+                                                                                                              itemOfferItem,
+                                                                                                              r'''$.amount_needed''',
+                                                                                                            )) {
+                                                                                                          return Padding(
+                                                                                                            padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 0.0, 0.0),
+                                                                                                            child: Text(
+                                                                                                              '${FFAppConstants.currancyAED}${getJsonField(
+                                                                                                                itemOfferItem,
+                                                                                                                r'''$.amount_needed''',
+                                                                                                              ).toString()} left',
+                                                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                    font: GoogleFonts.montserrat(
+                                                                                                                      fontWeight: FontWeight.w600,
+                                                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                    ),
+                                                                                                                    fontSize: 10.0,
+                                                                                                                    letterSpacing: 0.0,
+                                                                                                                    fontWeight: FontWeight.w600,
+                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                  ),
+                                                                                                            ),
+                                                                                                          );
+                                                                                                        } else {
+                                                                                                          return Padding(
+                                                                                                            padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 0.0, 0.0),
+                                                                                                            child: Text(
+                                                                                                              'Unlocked',
+                                                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                    font: GoogleFonts.montserrat(
+                                                                                                                      fontWeight: FontWeight.w600,
+                                                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                    ),
+                                                                                                                    color: FFAppConstants.darkGreen,
+                                                                                                                    fontSize: 10.0,
+                                                                                                                    letterSpacing: 0.0,
+                                                                                                                    fontWeight: FontWeight.w600,
+                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                  ),
+                                                                                                            ),
+                                                                                                          );
+                                                                                                        }
+                                                                                                      },
+                                                                                                    ),
+                                                                                                  ],
+                                                                                                ),
+                                                                                              ),
+                                                                                            );
+                                                                                          },
+                                                                                        );
+                                                                                      },
+                                                                                    ),
+                                                                                  ),
+                                                                                ],
                                                                               ),
                                                                             ),
                                                                           ),
@@ -4888,19 +5138,19 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                     builder: (context) {
                                                                                       final offerItem = getJsonField(
                                                                                         dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                        r'''$.data.offer_product''',
+                                                                                        r'''$.data.offer_product.cart_unlock_offers''',
                                                                                       ).toList();
 
-                                                                                      return ListView.builder(
+                                                                                      return ListView.separated(
                                                                                         padding: EdgeInsets.zero,
-                                                                                        primary: false,
                                                                                         shrinkWrap: true,
                                                                                         scrollDirection: Axis.horizontal,
                                                                                         itemCount: offerItem.length,
+                                                                                        separatorBuilder: (_, __) => SizedBox(width: 10.0),
                                                                                         itemBuilder: (context, offerItemIndex) {
                                                                                           final offerItemItem = offerItem[offerItemIndex];
                                                                                           return Container(
-                                                                                            width: MediaQuery.sizeOf(context).width - 30,
+                                                                                            width: MediaQuery.sizeOf(context).width - 60,
                                                                                             height: 160.0,
                                                                                             decoration: BoxDecoration(
                                                                                               color: FFAppConstants.whiteColor,
@@ -4911,7 +5161,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                 bottomRight: Radius.circular(8.0),
                                                                                               ),
                                                                                               border: Border.all(
-                                                                                                width: 0.5,
+                                                                                                color: false ==
+                                                                                                        getJsonField(
+                                                                                                          offerItemItem,
+                                                                                                          r'''$.locked''',
+                                                                                                        )
+                                                                                                    ? FFAppConstants.darkGreen
+                                                                                                    : FFAppConstants.indigoColor,
+                                                                                                width: 1.5,
                                                                                               ),
                                                                                             ),
                                                                                             alignment: AlignmentDirectional(0.0, 0.0),
@@ -4922,7 +5179,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                 Align(
                                                                                                   alignment: AlignmentDirectional(0.0, -1.0),
                                                                                                   child: Container(
-                                                                                                    width: MediaQuery.sizeOf(context).width - 30,
+                                                                                                    width: MediaQuery.sizeOf(context).width - 60,
                                                                                                     height: 110.0,
                                                                                                     decoration: BoxDecoration(
                                                                                                       color: FFAppConstants.whiteColor,
@@ -4987,7 +5244,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                                                                             children: [
                                                                                                               Container(
-                                                                                                                width: MediaQuery.sizeOf(context).width - 160,
+                                                                                                                width: MediaQuery.sizeOf(context).width - 190,
                                                                                                                 decoration: BoxDecoration(),
                                                                                                                 child: Padding(
                                                                                                                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 3.0),
@@ -5012,7 +5269,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                 ),
                                                                                                               ),
                                                                                                               Container(
-                                                                                                                width: MediaQuery.sizeOf(context).width - 160,
+                                                                                                                width: MediaQuery.sizeOf(context).width - 190,
                                                                                                                 decoration: BoxDecoration(),
                                                                                                                 child: Row(
                                                                                                                   mainAxisSize: MainAxisSize.max,
@@ -5113,10 +5370,13 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                   ),
                                                                                                                                 ),
                                                                                                                                 TextSpan(
-                                                                                                                                  text: functions.setDecimalValue(getJsonField(
-                                                                                                                                    offerItemItem,
-                                                                                                                                    r'''$.price''',
-                                                                                                                                  ).toString())!,
+                                                                                                                                  text: valueOrDefault<String>(
+                                                                                                                                    functions.setDecimalValue(getJsonField(
+                                                                                                                                      offerItemItem,
+                                                                                                                                      r'''$.offer_price''',
+                                                                                                                                    ).toString()),
+                                                                                                                                    '0',
+                                                                                                                                  ),
                                                                                                                                   style: GoogleFonts.montserrat(
                                                                                                                                     color: FFAppConstants.blackColor0A0A0A,
                                                                                                                                     fontWeight: FontWeight.w600,
@@ -5138,13 +5398,10 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                         ),
                                                                                                                       ],
                                                                                                                     ),
-                                                                                                                    if ((functions.checkDoubleValue(functions.setDecimalValue(getJsonField(
-                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                              r'''$.data.total_price''',
-                                                                                                                            ).toString())!)! >=
+                                                                                                                    if ((false ==
                                                                                                                             getJsonField(
-                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                              r'''$.data.oneday_min_order_amount''',
+                                                                                                                              offerItemItem,
+                                                                                                                              r'''$.locked''',
                                                                                                                             )) &&
                                                                                                                         (false ==
                                                                                                                             getJsonField(
@@ -5152,7 +5409,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                               r'''$.is_added''',
                                                                                                                             )))
                                                                                                                       Padding(
-                                                                                                                        padding: EdgeInsetsDirectional.fromSTEB(30.0, 0.0, 5.0, 0.0),
+                                                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 3.0, 0.0),
                                                                                                                         child: FFButtonWidget(
                                                                                                                           onPressed: () async {
                                                                                                                             logFirebaseEvent('DAILY_CART_SCREEN_PAGE_ADD_BTN_ON_TAP');
@@ -5183,6 +5440,10 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                   r'''$.product_name''',
                                                                                                                                 ).toString(),
                                                                                                                                 platform: isiOS ? 'ios' : 'android',
+                                                                                                                                zoneID: getJsonField(
+                                                                                                                                  FFAppState().zoneInfo,
+                                                                                                                                  r'''$.zone_id''',
+                                                                                                                                ).toString(),
                                                                                                                               );
 
                                                                                                                               if ((_model.addtoCartAPID?.succeeded ?? true)) {
@@ -5199,6 +5460,34 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                   (_model.addtoCartAPID?.jsonBody ?? ''),
                                                                                                                                 )!;
                                                                                                                                 FFAppState().update(() {});
+                                                                                                                                logFirebaseEvent('Button_custom_action');
+                                                                                                                                await actions.facebookEventClass(
+                                                                                                                                  FFAppState().userID,
+                                                                                                                                  getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.product_name''',
+                                                                                                                                  ).toString(),
+                                                                                                                                  'Daily odder product',
+                                                                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.offer_price''',
+                                                                                                                                  ).toString()),
+                                                                                                                                  1,
+                                                                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.mrp''',
+                                                                                                                                  ).toString()),
+                                                                                                                                  'daily1AEDOffer',
+                                                                                                                                  FFAppState().emptyJson,
+                                                                                                                                  ' 1 Aed Offer',
+                                                                                                                                  getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.varient_id''',
+                                                                                                                                  ).toString(),
+                                                                                                                                  '0',
+                                                                                                                                  '0',
+                                                                                                                                  '0',
+                                                                                                                                );
                                                                                                                                 logFirebaseEvent('Button_refresh_database_request');
                                                                                                                                 safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                                                 await _model.waitForApiRequestCompleted(maxWait: 5000);
@@ -5258,7 +5547,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                             height: 26.0,
                                                                                                                             padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                                                                                                                             iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                                                                                                                            color: FFAppConstants.indigoColor,
+                                                                                                                            color: FFAppConstants.darkGreen,
                                                                                                                             textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                                                                                                                                   font: GoogleFonts.montserrat(
                                                                                                                                     fontWeight: FlutterFlowTheme.of(context).titleSmall.fontWeight,
@@ -5294,7 +5583,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                     width: MediaQuery.sizeOf(context).width * 1.0,
                                                                                                     height: 40.0,
                                                                                                     decoration: BoxDecoration(
-                                                                                                      color: FFAppConstants.lightGreen,
+                                                                                                      color: Color(0xFFD9FBE3),
                                                                                                       borderRadius: BorderRadius.only(
                                                                                                         bottomLeft: Radius.circular(8.0),
                                                                                                         bottomRight: Radius.circular(8.0),
@@ -5337,13 +5626,10 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                         ),
                                                                                                         Builder(
                                                                                                           builder: (context) {
-                                                                                                            if (functions.checkDoubleValue(functions.setDecimalValue(getJsonField(
-                                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                  r'''$.data.total_price''',
-                                                                                                                ).toString())!)! <
+                                                                                                            if (false !=
                                                                                                                 getJsonField(
-                                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                  r'''$.data.oneday_min_order_amount''',
+                                                                                                                  offerItemItem,
+                                                                                                                  r'''$.locked''',
                                                                                                                 )) {
                                                                                                               return Padding(
                                                                                                                 padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 0.0, 0.0),
@@ -5366,459 +5652,10 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                             ),
                                                                                                                       ),
                                                                                                                       TextSpan(
-                                                                                                                        text: functions.calculateDifference(
-                                                                                                                            valueOrDefault<String>(
-                                                                                                                              functions
-                                                                                                                                  .totalValueAmountUpdae(
-                                                                                                                                      FFAppState().isDeliveryPartnerTipSelected,
-                                                                                                                                      FFAppState().couponDiscount.toString(),
-                                                                                                                                      getJsonField(
-                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                        r'''$.data.total_price''',
-                                                                                                                                      ).toString(),
-                                                                                                                                      getJsonField(
-                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                        r'''$.data.referral_balance''',
-                                                                                                                                      ).toString(),
-                                                                                                                                      'false',
-                                                                                                                                      _model.selectedPaymentMethod,
-                                                                                                                                      (_model.selectedPaymentMethod == 'COD') &&
-                                                                                                                                              (functions.stringToDouble(valueOrDefault<String>(
-                                                                                                                                                    functions
-                                                                                                                                                        .totalValueAmountUpdae(
-                                                                                                                                                            FFAppState().isDeliveryPartnerTipSelected,
-                                                                                                                                                            FFAppState().couponDiscount.toString(),
-                                                                                                                                                            getJsonField(
-                                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                              r'''$.data.total_price''',
-                                                                                                                                                            ).toString(),
-                                                                                                                                                            functions
-                                                                                                                                                                .checkWalletWithAction(
-                                                                                                                                                                    _model.isRefWalletCheckBoxSelected,
-                                                                                                                                                                    valueOrDefault<String>(
-                                                                                                                                                                      functions
-                                                                                                                                                                          .totalValueAmountUpdae(
-                                                                                                                                                                              FFAppState().isDeliveryPartnerTipSelected,
-                                                                                                                                                                              FFAppState().couponDiscount.toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.total_price''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.referral_balance''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              'false',
-                                                                                                                                                                              _model.selectedPaymentMethod,
-                                                                                                                                                                              _model.selectedPaymentMethod == 'COD'
-                                                                                                                                                                                  ? getJsonField(
-                                                                                                                                                                                      functions.getZoneRuleByType(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'cod'),
-                                                                                                                                                                                      r'''$.zone_rule_value''',
-                                                                                                                                                                                    ).toString()
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              'false',
-                                                                                                                                                                              '0',
-                                                                                                                                                                              functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.data''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'amount',
-                                                                                                                                                                                          'discount')) >
-                                                                                                                                                                                      0.0
-                                                                                                                                                                                  ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.data''',
-                                                                                                                                                                                        true,
-                                                                                                                                                                                      )!,
-                                                                                                                                                                                      'amount',
-                                                                                                                                                                                      'discount')
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.data''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'amount',
-                                                                                                                                                                                          'surge_charge')) >
-                                                                                                                                                                                      0.0
-                                                                                                                                                                                  ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.data''',
-                                                                                                                                                                                        true,
-                                                                                                                                                                                      )!,
-                                                                                                                                                                                      'amount',
-                                                                                                                                                                                      'surge_charge')
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                functions.getZoneRuleByType(
-                                                                                                                                                                                    getJsonField(
-                                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                      r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                      true,
-                                                                                                                                                                                    )!,
-                                                                                                                                                                                    'min_order'),
-                                                                                                                                                                                r'''$.zone_price_effect''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.zone_delivery_addons''',
-                                                                                                                                                                                true,
-                                                                                                                                                                              ),
-                                                                                                                                                                              false)
-                                                                                                                                                                          .toString(),
-                                                                                                                                                                      '0.00',
-                                                                                                                                                                    ),
-                                                                                                                                                                    getJsonField(
-                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                      r'''$.data.referral_balance''',
-                                                                                                                                                                    ).toString(),
-                                                                                                                                                                    getJsonField(
-                                                                                                                                                                      FFAppState().appInfo,
-                                                                                                                                                                      r'''$.wallet_deduction_percentage''',
-                                                                                                                                                                    ).toString())
-                                                                                                                                                                .toString(),
-                                                                                                                                                            'add',
-                                                                                                                                                            _model.selectedPaymentMethod,
-                                                                                                                                                            _model.selectedPaymentMethod == 'COD'
-                                                                                                                                                                ? getJsonField(
-                                                                                                                                                                    functions.getZoneRuleByType(
-                                                                                                                                                                        getJsonField(
-                                                                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                          r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                          true,
-                                                                                                                                                                        )!,
-                                                                                                                                                                        'cod'),
-                                                                                                                                                                    r'''$.zone_rule_value''',
-                                                                                                                                                                  ).toString()
-                                                                                                                                                                : '0',
-                                                                                                                                                            functions
-                                                                                                                                                                .calculateFinalPayableForCashPayment(
-                                                                                                                                                                    valueOrDefault<String>(
-                                                                                                                                                                      functions
-                                                                                                                                                                          .totalValueAmountUpdae(
-                                                                                                                                                                              FFAppState().isDeliveryPartnerTipSelected,
-                                                                                                                                                                              FFAppState().couponDiscount.toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.total_price''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.referral_balance''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              'false',
-                                                                                                                                                                              _model.selectedPaymentMethod,
-                                                                                                                                                                              _model.selectedPaymentMethod == 'COD'
-                                                                                                                                                                                  ? getJsonField(
-                                                                                                                                                                                      functions.getZoneRuleByType(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'cod'),
-                                                                                                                                                                                      r'''$.zone_rule_value''',
-                                                                                                                                                                                    ).toString()
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              'false',
-                                                                                                                                                                              '0',
-                                                                                                                                                                              functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.data''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'amount',
-                                                                                                                                                                                          'discount')) >
-                                                                                                                                                                                      0.0
-                                                                                                                                                                                  ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.data''',
-                                                                                                                                                                                        true,
-                                                                                                                                                                                      )!,
-                                                                                                                                                                                      'amount',
-                                                                                                                                                                                      'discount')
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                          getJsonField(
-                                                                                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                            r'''$.data.data''',
-                                                                                                                                                                                            true,
-                                                                                                                                                                                          )!,
-                                                                                                                                                                                          'amount',
-                                                                                                                                                                                          'surge_charge')) >
-                                                                                                                                                                                      0.0
-                                                                                                                                                                                  ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.data''',
-                                                                                                                                                                                        true,
-                                                                                                                                                                                      )!,
-                                                                                                                                                                                      'amount',
-                                                                                                                                                                                      'surge_charge')
-                                                                                                                                                                                  : '0',
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                functions.getZoneRuleByType(
-                                                                                                                                                                                    getJsonField(
-                                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                      r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                      true,
-                                                                                                                                                                                    )!,
-                                                                                                                                                                                    'min_order'),
-                                                                                                                                                                                r'''$.zone_price_effect''',
-                                                                                                                                                                              ).toString(),
-                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                r'''$.data.zone_delivery_addons''',
-                                                                                                                                                                                true,
-                                                                                                                                                                              ),
-                                                                                                                                                                              false)
-                                                                                                                                                                          .toString(),
-                                                                                                                                                                      '0.00',
-                                                                                                                                                                    ),
-                                                                                                                                                                    functions
-                                                                                                                                                                        .checkWalletWithAction(
-                                                                                                                                                                            _model.isRefWalletCheckBoxSelected,
-                                                                                                                                                                            valueOrDefault<String>(
-                                                                                                                                                                              functions
-                                                                                                                                                                                  .totalValueAmountUpdae(
-                                                                                                                                                                                      FFAppState().isDeliveryPartnerTipSelected,
-                                                                                                                                                                                      FFAppState().couponDiscount.toString(),
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.total_price''',
-                                                                                                                                                                                      ).toString(),
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.referral_balance''',
-                                                                                                                                                                                      ).toString(),
-                                                                                                                                                                                      'false',
-                                                                                                                                                                                      _model.selectedPaymentMethod,
-                                                                                                                                                                                      _model.selectedPaymentMethod == 'COD'
-                                                                                                                                                                                          ? getJsonField(
-                                                                                                                                                                                              functions.getZoneRuleByType(
-                                                                                                                                                                                                  getJsonField(
-                                                                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                                    r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                                    true,
-                                                                                                                                                                                                  )!,
-                                                                                                                                                                                                  'cod'),
-                                                                                                                                                                                              r'''$.zone_rule_value''',
-                                                                                                                                                                                            ).toString()
-                                                                                                                                                                                          : '0',
-                                                                                                                                                                                      'false',
-                                                                                                                                                                                      '0',
-                                                                                                                                                                                      functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                                  getJsonField(
-                                                                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                                    r'''$.data.data''',
-                                                                                                                                                                                                    true,
-                                                                                                                                                                                                  )!,
-                                                                                                                                                                                                  'amount',
-                                                                                                                                                                                                  'discount')) >
-                                                                                                                                                                                              0.0
-                                                                                                                                                                                          ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                                r'''$.data.data''',
-                                                                                                                                                                                                true,
-                                                                                                                                                                                              )!,
-                                                                                                                                                                                              'amount',
-                                                                                                                                                                                              'discount')
-                                                                                                                                                                                          : '0',
-                                                                                                                                                                                      functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                                  getJsonField(
-                                                                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                                    r'''$.data.data''',
-                                                                                                                                                                                                    true,
-                                                                                                                                                                                                  )!,
-                                                                                                                                                                                                  'amount',
-                                                                                                                                                                                                  'surge_charge')) >
-                                                                                                                                                                                              0.0
-                                                                                                                                                                                          ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                                              getJsonField(
-                                                                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                                r'''$.data.data''',
-                                                                                                                                                                                                true,
-                                                                                                                                                                                              )!,
-                                                                                                                                                                                              'amount',
-                                                                                                                                                                                              'surge_charge')
-                                                                                                                                                                                          : '0',
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        functions.getZoneRuleByType(
-                                                                                                                                                                                            getJsonField(
-                                                                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                              r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                                              true,
-                                                                                                                                                                                            )!,
-                                                                                                                                                                                            'min_order'),
-                                                                                                                                                                                        r'''$.zone_price_effect''',
-                                                                                                                                                                                      ).toString(),
-                                                                                                                                                                                      getJsonField(
-                                                                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                                        r'''$.data.zone_delivery_addons''',
-                                                                                                                                                                                        true,
-                                                                                                                                                                                      ),
-                                                                                                                                                                                      false)
-                                                                                                                                                                                  .toString(),
-                                                                                                                                                                              '0.00',
-                                                                                                                                                                            ),
-                                                                                                                                                                            getJsonField(
-                                                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                              r'''$.data.referral_balance''',
-                                                                                                                                                                            ).toString(),
-                                                                                                                                                                            getJsonField(
-                                                                                                                                                                              FFAppState().appInfo,
-                                                                                                                                                                              r'''$.wallet_deduction_percentage''',
-                                                                                                                                                                            ).toString())
-                                                                                                                                                                        .toString(),
-                                                                                                                                                                    getJsonField(
-                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                      r'''$.data.wallet_balance''',
-                                                                                                                                                                    ).toString(),
-                                                                                                                                                                    _model.isWalletCheckBoxSelected)
-                                                                                                                                                                .toString(),
-                                                                                                                                                            'add',
-                                                                                                                                                            functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                        getJsonField(
-                                                                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                          r'''$.data.data''',
-                                                                                                                                                                          true,
-                                                                                                                                                                        )!,
-                                                                                                                                                                        'amount',
-                                                                                                                                                                        'discount')) >
-                                                                                                                                                                    0.0
-                                                                                                                                                                ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                    getJsonField(
-                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                      r'''$.data.data''',
-                                                                                                                                                                      true,
-                                                                                                                                                                    )!,
-                                                                                                                                                                    'amount',
-                                                                                                                                                                    'discount')
-                                                                                                                                                                : '0',
-                                                                                                                                                            functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                        getJsonField(
-                                                                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                          r'''$.data.data''',
-                                                                                                                                                                          true,
-                                                                                                                                                                        )!,
-                                                                                                                                                                        'amount',
-                                                                                                                                                                        'surge_charge')) >
-                                                                                                                                                                    0.0
-                                                                                                                                                                ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                                    getJsonField(
-                                                                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                      r'''$.data.data''',
-                                                                                                                                                                      true,
-                                                                                                                                                                    )!,
-                                                                                                                                                                    'amount',
-                                                                                                                                                                    'surge_charge')
-                                                                                                                                                                : '0',
-                                                                                                                                                            getJsonField(
-                                                                                                                                                              functions.getZoneRuleByType(
-                                                                                                                                                                  getJsonField(
-                                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                                    r'''$.data.zone_permanent_charges''',
-                                                                                                                                                                    true,
-                                                                                                                                                                  )!,
-                                                                                                                                                                  'min_order'),
-                                                                                                                                                              r'''$.zone_price_effect''',
-                                                                                                                                                            ).toString(),
-                                                                                                                                                            getJsonField(
-                                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                              r'''$.data.zone_delivery_addons''',
-                                                                                                                                                              true,
-                                                                                                                                                            ),
-                                                                                                                                                            false)
-                                                                                                                                                        .toString(),
-                                                                                                                                                    '0.00',
-                                                                                                                                                  )) >
-                                                                                                                                                  0.0)
-                                                                                                                                          ? getJsonField(
-                                                                                                                                              functions.getZoneRuleByType(
-                                                                                                                                                  getJsonField(
-                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                    r'''$.data.zone_permanent_charges''',
-                                                                                                                                                    true,
-                                                                                                                                                  )!,
-                                                                                                                                                  'cod'),
-                                                                                                                                              r'''$.zone_price_effect''',
-                                                                                                                                            ).toString()
-                                                                                                                                          : '0',
-                                                                                                                                      'false',
-                                                                                                                                      '0',
-                                                                                                                                      functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                  getJsonField(
-                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                    r'''$.data.data''',
-                                                                                                                                                    true,
-                                                                                                                                                  )!,
-                                                                                                                                                  'amount',
-                                                                                                                                                  'discount')) >
-                                                                                                                                              0.0
-                                                                                                                                          ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                              getJsonField(
-                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                r'''$.data.data''',
-                                                                                                                                                true,
-                                                                                                                                              )!,
-                                                                                                                                              'amount',
-                                                                                                                                              'discount')
-                                                                                                                                          : '0',
-                                                                                                                                      functions.stringToDouble(functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                                  getJsonField(
-                                                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                    r'''$.data.data''',
-                                                                                                                                                    true,
-                                                                                                                                                  )!,
-                                                                                                                                                  'amount',
-                                                                                                                                                  'surge_charge')) >
-                                                                                                                                              0.0
-                                                                                                                                          ? functions.checkSelectedTimeslotCashbackDiscount(
-                                                                                                                                              getJsonField(
-                                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                                r'''$.data.data''',
-                                                                                                                                                true,
-                                                                                                                                              )!,
-                                                                                                                                              'amount',
-                                                                                                                                              'surge_charge')
-                                                                                                                                          : '0',
-                                                                                                                                      getJsonField(
-                                                                                                                                        functions.getZoneRuleByType(
-                                                                                                                                            getJsonField(
-                                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                              r'''$.data.zone_permanent_charges''',
-                                                                                                                                              true,
-                                                                                                                                            )!,
-                                                                                                                                            'min_order'),
-                                                                                                                                        r'''$.zone_price_effect''',
-                                                                                                                                      ).toString(),
-                                                                                                                                      getJsonField(
-                                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                                        r'''$.data.zone_delivery_addons''',
-                                                                                                                                        true,
-                                                                                                                                      ),
-                                                                                                                                      false)
-                                                                                                                                  .toString(),
-                                                                                                                              '0.00',
-                                                                                                                            ),
-                                                                                                                            getJsonField(
-                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                                                              r'''$.data.oneday_min_order_amount''',
-                                                                                                                            ).toString())!,
+                                                                                                                        text: getJsonField(
+                                                                                                                          offerItemItem,
+                                                                                                                          r'''$.amount_needed''',
+                                                                                                                        ).toString(),
                                                                                                                         style: GoogleFonts.montserrat(
                                                                                                                           color: FFAppConstants.blackColor0A0A0A,
                                                                                                                           fontWeight: FontWeight.bold,
@@ -5892,17 +5729,26 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                   ),
                                                                                 ),
                                                                               ),
-                                                                              if ((functions.checkDoubleValue(getJsonField(
-                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                        r'''$.data.total_price''',
-                                                                                      ).toString())! >=
-                                                                                      getJsonField(
-                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
-                                                                                        r'''$.data.oneday_min_order_amount''',
-                                                                                      )) &&
+                                                                              if ((functions.isOfferUnlocked(
+                                                                                          functions.getDoubleValue(getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.total_price''',
+                                                                                          ).toString()),
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.offer_product.cart_unlock_offers''',
+                                                                                          ),
+                                                                                          _model.previousCartTotal > 0.0
+                                                                                              ? _model.previousCartTotal
+                                                                                              : functions.getDoubleValue(getJsonField(
+                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                  r'''$.data.total_price''',
+                                                                                                ).toString()),
+                                                                                          'offer') ==
+                                                                                      true) &&
                                                                                   (_model.isShowAnimation == true))
                                                                                 Align(
-                                                                                  alignment: AlignmentDirectional(0.32, 8.01),
+                                                                                  alignment: AlignmentDirectional(0.0, 0.0),
                                                                                   child: ClipRRect(
                                                                                     borderRadius: BorderRadius.circular(8.0),
                                                                                     child: Image.asset(

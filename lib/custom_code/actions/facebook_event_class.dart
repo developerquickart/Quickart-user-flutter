@@ -553,6 +553,24 @@ Future facebookEventClass(
     });
 
     print("📊 Tracked event: Af_User_Platform");
+       await amplitude.track(
+      BaseEvent(
+        "Deeplink click ",
+        eventProperties: {
+          "utm_source": utmSource,
+          "utm_campaign": utmCampaign,
+          "utm_network": utmNetwork,
+          "utm_medium": utmMedium,
+          "utm_keyword": varientID,
+          "placement": itemName,
+          "user_id": category,
+          "platform": Platform.isIOS ? "iOS" : "Android",
+          "utm_url": orderType,
+        },
+      ),
+    );
+
+    print("📊 Amplitude: Tracked event Af_User_Platform");
   } else if (eventType == 'cart') {
     await appsflyer.logEvent("view_cart", {
       "platform": Platform.isIOS ? "iOS" : "Android",
@@ -1402,6 +1420,70 @@ Future facebookEventClass(
 
     await amplitude.track(event);
     print('📊 Amplitude Event: API Error');
+      } else if (eventType == 'subscriptionBannerClick') {
+    final eventValues = {
+      "af_content_type": "subscription_offer_banner",
+      "user_id": varientID.toString(),
+      "platform": Platform.isIOS ? "iOS" : "Android",
+    };
+
+    // AppsFlyer Event
+    try {
+      await appsflyer.logEvent(
+        "af_subscription_banner_click",
+        eventValues,
+      );
+      print("AppsFlyer: Subscription Banner Click Sent");
+    } catch (e) {
+      print("AppsFlyer Error: $e");
+    }
+
+    // Amplitude Event
+    try {
+      await amplitude.track(
+        BaseEvent(
+          "Subscription Offer Banner Clicked",
+          eventProperties: {
+            "user_id": varientID.toString(),
+            "offer_type": "subscription offer 5+2",
+            "platform": Platform.isIOS ? "iOS" : "Android",
+          },
+        ),
+      );
+      print("Amplitude: Subscription Banner Click Sent");
+    } catch (e) {
+      print("Amplitude Error: $e");
+    }
+  } else if (eventType == 'daily1AEDOffer') {
+    await appsflyer.logEvent("dailyCart1AEDOffer", {
+      "af_currency": currency,
+      "af_revenue": mrp,
+      "user_id": varientID,
+      "item_variant_id": utmSource,
+      "item_variant_name": itemName,
+      "af_quantity": qty,
+      "af_price": price,
+      "af_content_type": category,
+      "af_source": Platform.isIOS ? "iOS" : "Android",
+    });
+    final event = BaseEvent(
+      'daily Cart 1 AED Offer',
+      eventProperties: {
+        'platform': Platform.isIOS ? 'iOS' : 'Android',
+        'user_id': itemName,
+        "item_variant_id": utmSource,
+        "item_variant_nam": itemName,
+        'amount': mrp,
+        'currency': currency,
+        'order_id': utmSource,
+        "order_type": orderType,
+      },
+    );
+
+    await amplitude.track(event);
+
+    print("📊 Tracked event: purchase → $itemName");
+
   }
 
   /// Facebook event pass...G1

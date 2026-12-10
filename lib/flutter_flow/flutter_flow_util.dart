@@ -337,6 +337,7 @@ dynamic getJsonField(
   String jsonPath, [
   bool isForList = false,
 ]) {
+
   final field = JsonPath(jsonPath).read(response);
   if (field.isEmpty) {
     return null;

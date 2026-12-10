@@ -19,6 +19,8 @@ import '/index.dart';
 import 'dart:async';
 import 'dashboard_screen_widget.dart' show DashboardScreenWidget;
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart'
+    as smooth_page_indicator;
 import 'package:stop_watch_timer/stop_watch_timer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
@@ -48,10 +50,11 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   bool isIntoPageShow = false;
 
   String bannerTypeTrial = 'trial';
-  
+
   int lastDashboardRefreshKey = 0;
 
   bool isDashboardRefreshing = false;
+
   ///  State fields for stateful widgets in this page.
 
   Completer<ApiCallResponse>? apiRequestCompleter;
@@ -66,8 +69,20 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   // Stores action output result for [Custom Action - generateReferralLink] action in DashboardScreen widget.
   String? refCodew;
   // State field(s) for Carousel widget.
-  CarouselSliderController? carouselController;
-  int carouselCurrentIndex = 0;
+  CarouselSliderController? carouselController1;
+  int carouselCurrentIndex1 = 1;
+
+  // State field(s) for PageView widget.
+  PageController? pageViewController;
+
+  int get pageViewCurrentIndex => pageViewController != null &&
+          pageViewController!.hasClients &&
+          pageViewController!.page != null
+      ? pageViewController!.page!.round()
+      : 0;
+  // State field(s) for Carousel widget.
+  CarouselSliderController? carouselController2;
+  int carouselCurrentIndex2 = 0;
 
   // Model for productsListView component.
   late ProductsListViewModel productsListViewModel2;

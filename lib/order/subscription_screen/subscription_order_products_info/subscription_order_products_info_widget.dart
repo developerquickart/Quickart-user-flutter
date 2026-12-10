@@ -428,316 +428,145 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                   subscriptionDetailsIndex];
                                           return Stack(
                                             children: [
-                                              Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        0.0, 10.0, 0.0, 0.0),
-                                                child: InkWell(
-                                                  splashColor:
-                                                      Colors.transparent,
-                                                  focusColor:
-                                                      Colors.transparent,
-                                                  hoverColor:
-                                                      Colors.transparent,
-                                                  highlightColor:
-                                                      Colors.transparent,
-                                                  onTap: () async {
-                                                    logFirebaseEvent(
-                                                        'SUBSCRIPTION_ORDER_PRODUCTS_INFO_Contain');
-                                                    logFirebaseEvent(
-                                                        'Container_update_page_state');
-                                                    _model.isLoadingIndiocator =
-                                                        true;
-                                                    safeSetState(() {});
+                                              InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  logFirebaseEvent(
+                                                      'SUBSCRIPTION_ORDER_PRODUCTS_INFO_Contain');
+                                                  logFirebaseEvent(
+                                                      'Container_update_page_state');
+                                                  _model.isLoadingIndiocator =
+                                                      true;
+                                                  safeSetState(() {});
+                                                  if (FFAppConstants
+                                                          .orderOutForDelivery !=
+                                                      getJsonField(
+                                                        subscriptionDetailsItem,
+                                                        r'''$.order_status''',
+                                                      ).toString()) {
                                                     if (FFAppConstants
-                                                            .orderOutForDelivery !=
+                                                            .orderStatusCompleted !=
                                                         getJsonField(
                                                           subscriptionDetailsItem,
                                                           r'''$.order_status''',
                                                         ).toString()) {
                                                       if (FFAppConstants
-                                                              .orderStatusCompleted !=
+                                                              .orderStatusCancelled !=
                                                           getJsonField(
                                                             subscriptionDetailsItem,
                                                             r'''$.order_status''',
                                                           ).toString()) {
                                                         if (FFAppConstants
-                                                                .orderStatusCancelled !=
+                                                                .orderStatusPending ==
                                                             getJsonField(
                                                               subscriptionDetailsItem,
                                                               r'''$.order_status''',
                                                             ).toString()) {
-                                                          if (FFAppConstants
-                                                                  .orderStatusPending ==
-                                                              getJsonField(
+                                                          if (functions
+                                                                  .checkSubscriptionDate(
+                                                                      getJsonField(
                                                                 subscriptionDetailsItem,
-                                                                r'''$.order_status''',
-                                                              ).toString()) {
-                                                            if (functions
-                                                                    .checkSubscriptionDate(
-                                                                        getJsonField(
-                                                                  subscriptionDetailsItem,
-                                                                  r'''$.delivery_date''',
-                                                                ).toString()) ==
-                                                                true) {
-                                                              if (FFAppConstants
-                                                                      .orderStatusPause !=
-                                                                  getJsonField(
-                                                                    subscriptionDetailsItem,
-                                                                    r'''$.order_status''',
-                                                                  ).toString()) {
-                                                                logFirebaseEvent(
-                                                                    'Container_backend_call');
-                                                                _model.apiResultOrderPause1 =
-                                                                    await QuickartGroup
-                                                                        .subscriptionOrderPauseCall
-                                                                        .call(
-                                                                  susbscriptionId:
-                                                                      getJsonField(
-                                                                    subscriptionDetailsItem,
-                                                                    r'''$.subscription_id''',
-                                                                  ).toString(),
-                                                                  pauseReason:
-                                                                      'pause by customer',
-                                                                  cartId:
-                                                                      getJsonField(
-                                                                    subscriptionDetailsItem,
-                                                                    r'''$.cart_id''',
-                                                                  ).toString(),
-                                                                  storeOrderId:
-                                                                      getJsonField(
-                                                                    subscriptionDetailsItem,
-                                                                    r'''$.store_order_id''',
-                                                                  ).toString(),
-                                                                  platform: isiOS
-                                                                      ? 'ios'
-                                                                      : 'android',
-                                                                );
-
-                                                                if ((_model
-                                                                        .apiResultOrderPause1
-                                                                        ?.succeeded ??
-                                                                    true)) {
-                                                                  logFirebaseEvent(
-                                                                      'Container_custom_action');
-                                                                  await actions
-                                                                      .facebookEventClass(
-                                                                    getJsonField(
-                                                                      subscriptionDetailsItem,
-                                                                      r'''$.subscription_id''',
-                                                                    ).toString(),
-                                                                    getJsonField(
-                                                                      subscriptionDetailsItem,
-                                                                      r'''$.cart_id''',
-                                                                    ).toString(),
-                                                                    getJsonField(
-                                                                      subscriptionDetailsItem,
-                                                                      r'''$.store_order_id''',
-                                                                    ).toString(),
-                                                                    0.0,
-                                                                    0,
-                                                                    0.0,
-                                                                    'subscriptionPause',
-                                                                    FFAppState()
-                                                                        .emptyJson,
-                                                                    dateTimeFormat(
-                                                                        "yMMMd",
-                                                                        getCurrentTimestamp),
-                                                                    FFAppState()
-                                                                        .userID,
-                                                                    getJsonField(
-                                                                      subscriptionDetailsItem,
-                                                                      r'''$.delivery_date''',
-                                                                    ).toString(),
-                                                                    '0',
-                                                                    '0',
-                                                                  );
-                                                                  logFirebaseEvent(
-                                                                      'Container_refresh_database_request');
-                                                                  safeSetState(() =>
-                                                                      _model.apiRequestCompleter =
-                                                                          null);
-                                                                  await _model
-                                                                      .waitForApiRequestCompleted();
-                                                                  logFirebaseEvent(
-                                                                      'Container_wait__delay');
-                                                                  await Future
-                                                                      .delayed(
-                                                                    Duration(
-                                                                      milliseconds:
-                                                                          200,
-                                                                    ),
-                                                                  );
-                                                                  logFirebaseEvent(
-                                                                      'Container_update_page_state');
-                                                                  _model.isLoadingIndiocator =
-                                                                      false;
-                                                                  _model.isUpdatedJson =
-                                                                      true;
-                                                                  safeSetState(
-                                                                      () {});
-                                                                } else {
-                                                                  logFirebaseEvent(
-                                                                      'Container_show_snack_bar');
-                                                                  ScaffoldMessenger.of(
-                                                                          context)
-                                                                      .showSnackBar(
-                                                                    SnackBar(
-                                                                      content:
-                                                                          Text(
-                                                                        getJsonField(
-                                                                          (_model.apiResultOrderPause1?.jsonBody ??
-                                                                              ''),
-                                                                          r'''$.message''',
-                                                                        ).toString(),
-                                                                        style: GoogleFonts
-                                                                            .montserrat(
-                                                                          color:
-                                                                              FFAppConstants.indigoColor,
-                                                                        ),
-                                                                      ),
-                                                                      duration: Duration(
-                                                                          milliseconds:
-                                                                              1250),
-                                                                      backgroundColor:
-                                                                          FFAppConstants
-                                                                              .primaryPurpleE4D8F5,
-                                                                    ),
-                                                                  );
-                                                                  logFirebaseEvent(
-                                                                      'Container_update_page_state');
-                                                                  _model.isLoadingIndiocator =
-                                                                      false;
-                                                                  safeSetState(
-                                                                      () {});
-                                                                }
-                                                              } else {
-                                                                logFirebaseEvent(
-                                                                    'Container_update_app_state');
-
-                                                                safeSetState(
-                                                                    () {});
-                                                                logFirebaseEvent(
-                                                                    'Container_update_page_state');
-                                                                _model.isLoadingIndiocator =
-                                                                    false;
-                                                                safeSetState(
-                                                                    () {});
-                                                              }
-                                                            } else {
-                                                              logFirebaseEvent(
-                                                                  'Container_show_snack_bar');
-                                                              ScaffoldMessenger
-                                                                      .of(context)
-                                                                  .showSnackBar(
-                                                                SnackBar(
-                                                                  content: Text(
-                                                                    FFAppConstants
-                                                                        .subscriptionDateMsg,
-                                                                    style: GoogleFonts
-                                                                        .montserrat(
-                                                                      color: FFAppConstants
-                                                                          .indigoColor,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w500,
-                                                                      fontSize:
-                                                                          14.0,
-                                                                    ),
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                  ),
-                                                                  duration: Duration(
-                                                                      milliseconds:
-                                                                          1500),
-                                                                  backgroundColor:
-                                                                      FFAppConstants
-                                                                          .primaryPurpleE4D8F5,
-                                                                ),
-                                                              );
-                                                              logFirebaseEvent(
-                                                                  'Container_update_page_state');
-                                                              _model.isLoadingIndiocator =
-                                                                  false;
-                                                              safeSetState(
-                                                                  () {});
-                                                            }
-                                                          } else {
+                                                                r'''$.delivery_date''',
+                                                              ).toString()) ==
+                                                              true) {
                                                             if (FFAppConstants
-                                                                    .orderStatusConfirm ==
+                                                                    .orderStatusPause !=
                                                                 getJsonField(
                                                                   subscriptionDetailsItem,
                                                                   r'''$.order_status''',
                                                                 ).toString()) {
                                                               logFirebaseEvent(
-                                                                  'Container_show_snack_bar');
-                                                              ScaffoldMessenger
-                                                                      .of(context)
-                                                                  .showSnackBar(
-                                                                SnackBar(
-                                                                  content: Text(
-                                                                    'This order is under process.',
-                                                                    style:
-                                                                        TextStyle(
-                                                                      color: FFAppConstants
-                                                                          .indigoColor,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w500,
-                                                                      fontSize:
-                                                                          14.0,
-                                                                    ),
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                  ),
-                                                                  duration: Duration(
-                                                                      milliseconds:
-                                                                          1000),
-                                                                  backgroundColor:
-                                                                      FFAppConstants
-                                                                          .primaryPurpleE4D8F5,
-                                                                ),
+                                                                  'Container_backend_call');
+                                                              _model.apiResultOrderPause1 =
+                                                                  await QuickartGroup
+                                                                      .subscriptionOrderPauseCall
+                                                                      .call(
+                                                                susbscriptionId:
+                                                                    getJsonField(
+                                                                  subscriptionDetailsItem,
+                                                                  r'''$.subscription_id''',
+                                                                ).toString(),
+                                                                pauseReason:
+                                                                    'pause by customer',
+                                                                cartId:
+                                                                    getJsonField(
+                                                                  subscriptionDetailsItem,
+                                                                  r'''$.cart_id''',
+                                                                ).toString(),
+                                                                storeOrderId:
+                                                                    getJsonField(
+                                                                  subscriptionDetailsItem,
+                                                                  r'''$.store_order_id''',
+                                                                ).toString(),
+                                                                platform: isiOS
+                                                                    ? 'ios'
+                                                                    : 'android',
                                                               );
-                                                              logFirebaseEvent(
-                                                                  'Container_update_page_state');
-                                                              _model.isLoadingIndiocator =
-                                                                  false;
-                                                              safeSetState(
-                                                                  () {});
-                                                            } else {
-                                                              if (FFAppConstants
-                                                                      .orderStatusPause ==
+
+                                                              if ((_model
+                                                                      .apiResultOrderPause1
+                                                                      ?.succeeded ??
+                                                                  true)) {
+                                                                logFirebaseEvent(
+                                                                    'Container_custom_action');
+                                                                await actions
+                                                                    .facebookEventClass(
                                                                   getJsonField(
                                                                     subscriptionDetailsItem,
-                                                                    r'''$.order_status''',
-                                                                  ).toString()) {
+                                                                    r'''$.subscription_id''',
+                                                                  ).toString(),
+                                                                  getJsonField(
+                                                                    subscriptionDetailsItem,
+                                                                    r'''$.cart_id''',
+                                                                  ).toString(),
+                                                                  getJsonField(
+                                                                    subscriptionDetailsItem,
+                                                                    r'''$.store_order_id''',
+                                                                  ).toString(),
+                                                                  0.0,
+                                                                  0,
+                                                                  0.0,
+                                                                  'subscriptionPause',
+                                                                  FFAppState()
+                                                                      .emptyJson,
+                                                                  dateTimeFormat(
+                                                                      "yMMMd",
+                                                                      getCurrentTimestamp),
+                                                                  FFAppState()
+                                                                      .userID,
+                                                                  getJsonField(
+                                                                    subscriptionDetailsItem,
+                                                                    r'''$.delivery_date''',
+                                                                  ).toString(),
+                                                                  '0',
+                                                                  '0',
+                                                                );
+                                                                logFirebaseEvent(
+                                                                    'Container_refresh_database_request');
+                                                                safeSetState(() =>
+                                                                    _model.apiRequestCompleter =
+                                                                        null);
+                                                                await _model
+                                                                    .waitForApiRequestCompleted();
+                                                                logFirebaseEvent(
+                                                                    'Container_wait__delay');
+                                                                await Future
+                                                                    .delayed(
+                                                                  Duration(
+                                                                    milliseconds:
+                                                                        200,
+                                                                  ),
+                                                                );
                                                                 logFirebaseEvent(
                                                                     'Container_update_page_state');
                                                                 _model.isLoadingIndiocator =
                                                                     false;
-                                                                safeSetState(
-                                                                    () {});
-                                                                logFirebaseEvent(
-                                                                    'Container_update_page_state');
-                                                                _model.pauseResume =
+                                                                _model.isUpdatedJson =
                                                                     true;
-                                                                _model.orderTimeSlot =
-                                                                    getJsonField(
-                                                                  subscriptionDetailsItem,
-                                                                  r'''$.time_slot''',
-                                                                ).toString();
-                                                                _model.subscriptionId =
-                                                                    getJsonField(
-                                                                  subscriptionDetailsItem,
-                                                                  r'''$.subscription_id''',
-                                                                ).toString();
-                                                                _model.subscriptionCartId =
-                                                                    getJsonField(
-                                                                  subscriptionDetailsItem,
-                                                                  r'''$.cart_id''',
-                                                                ).toString();
                                                                 safeSetState(
                                                                     () {});
                                                               } else {
@@ -749,16 +578,20 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                   SnackBar(
                                                                     content:
                                                                         Text(
-                                                                      'You can\'t pause or resume this order.',
-                                                                      style:
-                                                                          TextStyle(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryText,
+                                                                      getJsonField(
+                                                                        (_model.apiResultOrderPause1?.jsonBody ??
+                                                                            ''),
+                                                                        r'''$.message''',
+                                                                      ).toString(),
+                                                                      style: GoogleFonts
+                                                                          .montserrat(
+                                                                        color: FFAppConstants
+                                                                            .indigoColor,
                                                                       ),
                                                                     ),
                                                                     duration: Duration(
                                                                         milliseconds:
-                                                                            1200),
+                                                                            1250),
                                                                     backgroundColor:
                                                                         FFAppConstants
                                                                             .primaryPurpleE4D8F5,
@@ -771,39 +604,165 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                 safeSetState(
                                                                     () {});
                                                               }
+                                                            } else {
+                                                              logFirebaseEvent(
+                                                                  'Container_update_app_state');
+
+                                                              safeSetState(
+                                                                  () {});
+                                                              logFirebaseEvent(
+                                                                  'Container_update_page_state');
+                                                              _model.isLoadingIndiocator =
+                                                                  false;
+                                                              safeSetState(
+                                                                  () {});
                                                             }
+                                                          } else {
+                                                            logFirebaseEvent(
+                                                                'Container_show_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  FFAppConstants
+                                                                      .subscriptionDateMsg,
+                                                                  style: GoogleFonts
+                                                                      .montserrat(
+                                                                    color: FFAppConstants
+                                                                        .indigoColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontSize:
+                                                                        14.0,
+                                                                  ),
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .start,
+                                                                ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        1500),
+                                                                backgroundColor:
+                                                                    FFAppConstants
+                                                                        .primaryPurpleE4D8F5,
+                                                              ),
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'Container_update_page_state');
+                                                            _model.isLoadingIndiocator =
+                                                                false;
+                                                            safeSetState(() {});
                                                           }
                                                         } else {
-                                                          logFirebaseEvent(
-                                                              'Container_show_snack_bar');
-                                                          ScaffoldMessenger.of(
-                                                                  context)
-                                                              .showSnackBar(
-                                                            SnackBar(
-                                                              content: Text(
-                                                                'This order has been cancelled',
-                                                                style: GoogleFonts
-                                                                    .montserrat(
-                                                                  color: FFAppConstants
-                                                                      .indigoColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
+                                                          if (FFAppConstants
+                                                                  .orderStatusConfirm ==
+                                                              getJsonField(
+                                                                subscriptionDetailsItem,
+                                                                r'''$.order_status''',
+                                                              ).toString()) {
+                                                            logFirebaseEvent(
+                                                                'Container_show_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  'This order is under process.',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: FFAppConstants
+                                                                        .indigoColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontSize:
+                                                                        14.0,
+                                                                  ),
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .start,
                                                                 ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        1000),
+                                                                backgroundColor:
+                                                                    FFAppConstants
+                                                                        .primaryPurpleE4D8F5,
                                                               ),
-                                                              duration: Duration(
-                                                                  milliseconds:
-                                                                      1500),
-                                                              backgroundColor:
-                                                                  FFAppConstants
-                                                                      .primaryPurpleE4D8F5,
-                                                            ),
-                                                          );
-                                                          logFirebaseEvent(
-                                                              'Container_update_page_state');
-                                                          _model.isLoadingIndiocator =
-                                                              false;
-                                                          safeSetState(() {});
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'Container_update_page_state');
+                                                            _model.isLoadingIndiocator =
+                                                                false;
+                                                            safeSetState(() {});
+                                                          } else {
+                                                            if (FFAppConstants
+                                                                    .orderStatusPause ==
+                                                                getJsonField(
+                                                                  subscriptionDetailsItem,
+                                                                  r'''$.order_status''',
+                                                                ).toString()) {
+                                                              logFirebaseEvent(
+                                                                  'Container_update_page_state');
+                                                              _model.isLoadingIndiocator =
+                                                                  false;
+                                                              safeSetState(
+                                                                  () {});
+                                                              logFirebaseEvent(
+                                                                  'Container_update_page_state');
+                                                              _model.pauseResume =
+                                                                  true;
+                                                              _model.orderTimeSlot =
+                                                                  getJsonField(
+                                                                subscriptionDetailsItem,
+                                                                r'''$.time_slot''',
+                                                              ).toString();
+                                                              _model.subscriptionId =
+                                                                  getJsonField(
+                                                                subscriptionDetailsItem,
+                                                                r'''$.subscription_id''',
+                                                              ).toString();
+                                                              _model.subscriptionCartId =
+                                                                  getJsonField(
+                                                                subscriptionDetailsItem,
+                                                                r'''$.cart_id''',
+                                                              ).toString();
+                                                              safeSetState(
+                                                                  () {});
+                                                            } else {
+                                                              logFirebaseEvent(
+                                                                  'Container_show_snack_bar');
+                                                              ScaffoldMessenger
+                                                                      .of(context)
+                                                                  .showSnackBar(
+                                                                SnackBar(
+                                                                  content: Text(
+                                                                    'You can\'t pause or resume this order.',
+                                                                    style:
+                                                                        TextStyle(
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primaryText,
+                                                                    ),
+                                                                  ),
+                                                                  duration: Duration(
+                                                                      milliseconds:
+                                                                          1200),
+                                                                  backgroundColor:
+                                                                      FFAppConstants
+                                                                          .primaryPurpleE4D8F5,
+                                                                ),
+                                                              );
+                                                              logFirebaseEvent(
+                                                                  'Container_update_page_state');
+                                                              _model.isLoadingIndiocator =
+                                                                  false;
+                                                              safeSetState(
+                                                                  () {});
+                                                            }
+                                                          }
                                                         }
                                                       } else {
                                                         logFirebaseEvent(
@@ -813,7 +772,7 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                             .showSnackBar(
                                                           SnackBar(
                                                             content: Text(
-                                                              'This order has been delivered succesfully',
+                                                              'This order has been cancelled',
                                                               style: GoogleFonts
                                                                   .montserrat(
                                                                 color: FFAppConstants
@@ -845,16 +804,19 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                           .showSnackBar(
                                                         SnackBar(
                                                           content: Text(
-                                                            'Your order is on its way for delivery',
-                                                            style: TextStyle(
+                                                            'This order has been delivered succesfully',
+                                                            style: GoogleFonts
+                                                                .montserrat(
                                                               color: FFAppConstants
                                                                   .indigoColor,
-                                                              fontSize: 15.0,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
                                                             ),
                                                           ),
                                                           duration: Duration(
                                                               milliseconds:
-                                                                  1000),
+                                                                  1500),
                                                           backgroundColor:
                                                               FFAppConstants
                                                                   .primaryPurpleE4D8F5,
@@ -866,46 +828,75 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                           false;
                                                       safeSetState(() {});
                                                     }
-
-                                                    safeSetState(() {});
-                                                  },
-                                                  child: Container(
-                                                    width: 100.0,
-                                                    height: 100.0,
-                                                    decoration: BoxDecoration(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .info,
-                                                      borderRadius:
-                                                          BorderRadius.only(
-                                                        topLeft:
-                                                            Radius.circular(
-                                                                14.0),
-                                                        topRight:
-                                                            Radius.circular(
-                                                                14.0),
-                                                        bottomLeft:
-                                                            Radius.circular(
-                                                                16.0),
-                                                        bottomRight:
-                                                            Radius.circular(
-                                                                16.0),
+                                                  } else {
+                                                    logFirebaseEvent(
+                                                        'Container_show_snack_bar');
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      SnackBar(
+                                                        content: Text(
+                                                          'Your order is on its way for delivery',
+                                                          style: TextStyle(
+                                                            color: FFAppConstants
+                                                                .indigoColor,
+                                                            fontSize: 15.0,
+                                                          ),
+                                                        ),
+                                                        duration: Duration(
+                                                            milliseconds: 1000),
+                                                        backgroundColor:
+                                                            FFAppConstants
+                                                                .primaryPurpleE4D8F5,
                                                       ),
+                                                    );
+                                                    logFirebaseEvent(
+                                                        'Container_update_page_state');
+                                                    _model.isLoadingIndiocator =
+                                                        false;
+                                                    safeSetState(() {});
+                                                  }
+
+                                                  safeSetState(() {});
+                                                },
+                                                child: Container(
+                                                  width: 100.0,
+                                                  height: 100.0,
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    borderRadius:
+                                                        BorderRadius.only(
+                                                      topLeft:
+                                                          Radius.circular(14.0),
+                                                      topRight:
+                                                          Radius.circular(14.0),
+                                                      bottomLeft:
+                                                          Radius.circular(16.0),
+                                                      bottomRight:
+                                                          Radius.circular(16.0),
                                                     ),
-                                                    child: Stack(
-                                                      children: [
-                                                        Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  0.0, -1.0),
+                                                  ),
+                                                  child: Stack(
+                                                    children: [
+                                                      Align(
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                0.0, -1.0),
+                                                        child: Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(
+                                                                      0.0,
+                                                                      10.0,
+                                                                      0.0,
+                                                                      0.0),
                                                           child: Container(
                                                             width: MediaQuery
                                                                         .sizeOf(
                                                                             context)
                                                                     .width *
                                                                 1.0,
-                                                            height: 40.0,
+                                                            height: 35.0,
                                                             decoration:
                                                                 BoxDecoration(
                                                               color: functions
@@ -925,30 +916,214 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                         14.0),
                                                               ),
                                                             ),
-                                                            child: Align(
-                                                              alignment:
-                                                                  AlignmentDirectional(
-                                                                      0.0, 0.0),
-                                                              child: Padding(
+                                                            alignment:
+                                                                AlignmentDirectional(
+                                                                    0.0, 0.0),
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                if (getJsonField(
+                                                                      subscriptionDetailsItem,
+                                                                      r'''$.free_delivery''',
+                                                                    ) !=
+                                                                    null)
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0.0,
+                                                                            3.0,
+                                                                            0.0,
+                                                                            0.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width:
+                                                                          50.0,
+                                                                      height:
+                                                                          12.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: FFAppConstants
+                                                                            .yellowColor,
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(10.0),
+                                                                      ),
+                                                                      alignment:
+                                                                          AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0),
+                                                                      child:
+                                                                          Align(
+                                                                        alignment: AlignmentDirectional(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Text(
+                                                                          'FREE',
+                                                                          textAlign:
+                                                                              TextAlign.center,
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.montserrat(
+                                                                                  fontWeight: FontWeight.w600,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                ),
+                                                                                color: FFAppConstants.blackColor0A0A0A,
+                                                                                fontSize: 8.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FontWeight.w600,
+                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                Align(
+                                                                  alignment:
+                                                                      AlignmentDirectional(
+                                                                          0.0,
+                                                                          -1.0),
+                                                                  child:
+                                                                      Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0.0,
+                                                                            valueOrDefault<double>(
+                                                                              getJsonField(
+                                                                                        subscriptionDetailsItem,
+                                                                                        r'''$.free_delivery''',
+                                                                                      ) !=
+                                                                                      null
+                                                                                  ? 0.0
+                                                                                  : 10.0,
+                                                                              0.0,
+                                                                            ),
+                                                                            0.0,
+                                                                            0.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          20.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: functions
+                                                                            .setOrderInfoBgColor(getJsonField(
+                                                                          subscriptionDetailsItem,
+                                                                          r'''$.order_status''',
+                                                                        ).toString()),
+                                                                        borderRadius:
+                                                                            BorderRadius.only(
+                                                                          topLeft:
+                                                                              Radius.circular(14.0),
+                                                                          topRight:
+                                                                              Radius.circular(14.0),
+                                                                        ),
+                                                                      ),
+                                                                      alignment:
+                                                                          AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0),
+                                                                      child:
+                                                                          Align(
+                                                                        alignment: AlignmentDirectional(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Text(
+                                                                          FFAppConstants.orderStatusOutForDelivery ==
+                                                                                  getJsonField(
+                                                                                    subscriptionDetailsItem,
+                                                                                    r'''$.order_status''',
+                                                                                  ).toString()
+                                                                              ? 'Out For Delivery'
+                                                                              : getJsonField(
+                                                                                  subscriptionDetailsItem,
+                                                                                  r'''$.order_status''',
+                                                                                ).toString(),
+                                                                          textAlign:
+                                                                              TextAlign.center,
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.montserrat(
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                ),
+                                                                                color: functions.setOrderInfoBgColorCopy(getJsonField(
+                                                                                  subscriptionDetailsItem,
+                                                                                  r'''$.order_status''',
+                                                                                ).toString()),
+                                                                                fontSize: 11.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Align(
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                0.0, 1.0),
+                                                        child: Container(
+                                                          width:
+                                                              MediaQuery.sizeOf(
+                                                                          context)
+                                                                      .width *
+                                                                  1.0,
+                                                          height: 58.0,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: functions
+                                                                .setOrderInfoBgColor(
+                                                                    getJsonField(
+                                                              subscriptionDetailsItem,
+                                                              r'''$.order_status''',
+                                                            ).toString()),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .only(
+                                                              bottomLeft: Radius
+                                                                  .circular(
+                                                                      14.0),
+                                                              bottomRight:
+                                                                  Radius
+                                                                      .circular(
+                                                                          14.0),
+                                                            ),
+                                                          ),
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Padding(
                                                                 padding:
                                                                     EdgeInsetsDirectional
                                                                         .fromSTEB(
                                                                             0.0,
-                                                                            10.0,
+                                                                            5.0,
                                                                             0.0,
                                                                             0.0),
                                                                 child: Text(
-                                                                  FFAppConstants
-                                                                              .orderStatusOutForDelivery ==
-                                                                          getJsonField(
-                                                                            subscriptionDetailsItem,
-                                                                            r'''$.order_status''',
-                                                                          ).toString()
-                                                                      ? 'Out For Delivery'
-                                                                      : getJsonField(
-                                                                          subscriptionDetailsItem,
-                                                                          r'''$.order_status''',
-                                                                        ).toString(),
+                                                                  functions.customDateFormatter(
+                                                                      getJsonField(
+                                                                        subscriptionDetailsItem,
+                                                                        r'''$.delivery_date''',
+                                                                      ).toString(),
+                                                                      '6')!,
                                                                   textAlign:
                                                                       TextAlign
                                                                           .center,
@@ -959,7 +1134,7 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                         font: GoogleFonts
                                                                             .montserrat(
                                                                           fontWeight:
-                                                                              FontWeight.w500,
+                                                                              FontWeight.w600,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
@@ -970,170 +1145,89 @@ class _SubscriptionOrderProductsInfoWidgetState
                                                                           r'''$.order_status''',
                                                                         ).toString()),
                                                                         fontSize:
-                                                                            11.0,
+                                                                            8.0,
                                                                         letterSpacing:
                                                                             0.0,
                                                                         fontWeight:
-                                                                            FontWeight.w500,
+                                                                            FontWeight.w600,
                                                                         fontStyle: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .fontStyle,
                                                                       ),
                                                                 ),
                                                               ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  0.0, 1.0),
-                                                          child: Container(
-                                                            width: MediaQuery
-                                                                        .sizeOf(
-                                                                            context)
-                                                                    .width *
-                                                                1.0,
-                                                            height: 58.0,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: functions
-                                                                  .setOrderInfoBgColor(
-                                                                      getJsonField(
-                                                                subscriptionDetailsItem,
-                                                                r'''$.order_status''',
-                                                              ).toString()),
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .only(
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        14.0),
-                                                                bottomRight: Radius
-                                                                    .circular(
-                                                                        14.0),
-                                                              ),
-                                                            ),
-                                                            child: Column(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .max,
-                                                              children: [
-                                                                Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          5.0,
-                                                                          0.0,
-                                                                          0.0),
-                                                                  child: Text(
-                                                                    functions.customDateFormatter(
-                                                                        getJsonField(
-                                                                          subscriptionDetailsItem,
-                                                                          r'''$.delivery_date''',
-                                                                        ).toString(),
-                                                                        '6')!,
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.montserrat(
-                                                                            fontWeight:
-                                                                                FontWeight.w600,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                          ),
-                                                                          color:
-                                                                              functions.setOrderInfoBgColorCopy(getJsonField(
-                                                                            subscriptionDetailsItem,
-                                                                            r'''$.order_status''',
-                                                                          ).toString()),
-                                                                          fontSize:
-                                                                              8.0,
-                                                                          letterSpacing:
-                                                                              0.0,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                  ),
-                                                                ),
-                                                                Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          5.0,
-                                                                          0.0,
-                                                                          5.0),
-                                                                  child:
-                                                                      Container(
-                                                                    width: 90.0,
-                                                                    height: 0.5,
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      color: functions
-                                                                          .setOrderInfoBgColorCopy(
-                                                                              getJsonField(
-                                                                        subscriptionDetailsItem,
-                                                                        r'''$.order_status''',
-                                                                      ).toString()),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          2.0,
-                                                                          0.0,
-                                                                          0.0),
-                                                                  child: Text(
-                                                                    functions
-                                                                        .dateFormatterSubscription(
+                                                              Padding(
+                                                                padding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0.0,
+                                                                            5.0,
+                                                                            0.0,
+                                                                            5.0),
+                                                                child:
+                                                                    Container(
+                                                                  width: 90.0,
+                                                                  height: 0.5,
+                                                                  decoration:
+                                                                      BoxDecoration(
+                                                                    color: functions
+                                                                        .setOrderInfoBgColorCopy(
                                                                             getJsonField(
                                                                       subscriptionDetailsItem,
-                                                                      r'''$.time_slot''',
-                                                                    ).toString())!,
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.montserrat(
-                                                                            fontWeight:
-                                                                                FontWeight.w600,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                          ),
-                                                                          color:
-                                                                              functions.setOrderInfoBgColorCopy(getJsonField(
-                                                                            subscriptionDetailsItem,
-                                                                            r'''$.order_status''',
-                                                                          ).toString()),
-                                                                          fontSize:
-                                                                              10.0,
-                                                                          letterSpacing:
-                                                                              0.0,
+                                                                      r'''$.order_status''',
+                                                                    ).toString()),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              Padding(
+                                                                padding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0.0,
+                                                                            2.0,
+                                                                            0.0,
+                                                                            0.0),
+                                                                child: Text(
+                                                                  functions
+                                                                      .dateFormatterSubscription(
+                                                                          getJsonField(
+                                                                    subscriptionDetailsItem,
+                                                                    r'''$.time_slot''',
+                                                                  ).toString())!,
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .montserrat(
                                                                           fontWeight:
                                                                               FontWeight.w600,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
-                                                                  ),
+                                                                        color: functions
+                                                                            .setOrderInfoBgColorCopy(getJsonField(
+                                                                          subscriptionDetailsItem,
+                                                                          r'''$.order_status''',
+                                                                        ).toString()),
+                                                                        fontSize:
+                                                                            10.0,
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .bodyMedium
+                                                                            .fontStyle,
+                                                                      ),
                                                                 ),
-                                                              ],
-                                                            ),
+                                                              ),
+                                                            ],
                                                           ),
                                                         ),
-                                                      ],
-                                                    ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
                                               ),

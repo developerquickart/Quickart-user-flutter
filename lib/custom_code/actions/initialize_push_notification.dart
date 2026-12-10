@@ -150,7 +150,7 @@ Future initializePushNotification() async {
       //   data["deep_link_value"],
       //   Map<String, dynamic>.from(data),
       // );
-       try {
+      try {
         final data = jsonDecode(response.payload!);
 
         _handleNotificationTap(
@@ -189,9 +189,9 @@ Future initializePushNotification() async {
     //   deepLink,
     //   Map<String, dynamic>.from(message.data),
     // );
-      _handleNotificationTap(
-        Map<String, dynamic>.from(message.data),
-      );
+    _handleNotificationTap(
+      Map<String, dynamic>.from(message.data),
+    );
   });
 
   final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
@@ -201,7 +201,7 @@ Future initializePushNotification() async {
   // NotificationService.instance.setInitialNotification(
   //   initialMessage == null ? null : Map<String, dynamic>.from(initialMessage.data),
   // );
- if (initialMessage != null) {
+  if (initialMessage != null) {
     print('🚀 Opened from terminated state');
     print('Initial data: ${initialMessage.data}');
 

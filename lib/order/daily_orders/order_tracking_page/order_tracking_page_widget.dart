@@ -6080,59 +6080,59 @@ class _OrderTrackingPageWidgetState extends State<OrderTrackingPageWidget> {
                                                               MainAxisAlignment
                                                                   .spaceBetween,
                                                           children: [
-                                                            if (_model
-                                                                    .trialorderType ==
-                                                                getJsonField(
-                                                                  productModelItem,
-                                                                  r'''$.type''',
-                                                                ).toString())
-                                                              Padding(
-                                                                padding:
-                                                                    EdgeInsetsDirectional
-                                                                        .fromSTEB(
-                                                                            0.0,
-                                                                            0.0,
-                                                                            5.0,
-                                                                            0.0),
-                                                                child: Text(
-                                                                  (String
-                                                                      var1) {
-                                                                    return var1[0]
-                                                                            .toUpperCase() +
-                                                                        var1.substring(
-                                                                            1);
-                                                                  }(functions
-                                                                      .trimString(
-                                                                          getJsonField(
-                                                                    productModelItem,
-                                                                    r'''$.type''',
-                                                                  ).toString())!),
-                                                                  style: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .montserrat(
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                        color: FFAppConstants
-                                                                            .darkGreen,
-                                                                        fontSize:
-                                                                            12.0,
-                                                                        letterSpacing:
-                                                                            0.0,
-                                                                        fontWeight:
-                                                                            FontWeight.w600,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .fontStyle,
-                                                                      ),
-                                                                ),
-                                                              ),
+                                                            // if (_model
+                                                            //         .trialorderType ==
+                                                            //     getJsonField(
+                                                            //       productModelItem,
+                                                            //       r'''$.type''',
+                                                            //     ).toString())
+                                                            //   Padding(
+                                                            //     padding:
+                                                            //         EdgeInsetsDirectional
+                                                            //             .fromSTEB(
+                                                            //                 0.0,
+                                                            //                 0.0,
+                                                            //                 5.0,
+                                                            //                 0.0),
+                                                            //     child: Text(
+                                                            //       (String
+                                                            //           var1) {
+                                                            //         return var1[0]
+                                                            //                 .toUpperCase() +
+                                                            //             var1.substring(
+                                                            //                 1);
+                                                            //       }(functions
+                                                            //           .trimString(
+                                                            //               getJsonField(
+                                                            //         productModelItem,
+                                                            //         r'''$.type''',
+                                                            //       ).toString())!),
+                                                            //       style: FlutterFlowTheme.of(
+                                                            //               context)
+                                                            //           .bodyMedium
+                                                            //           .override(
+                                                            //             font: GoogleFonts
+                                                            //                 .montserrat(
+                                                            //               fontWeight:
+                                                            //                   FontWeight.w600,
+                                                            //               fontStyle: FlutterFlowTheme.of(context)
+                                                            //                   .bodyMedium
+                                                            //                   .fontStyle,
+                                                            //             ),
+                                                            //             color: FFAppConstants
+                                                            //                 .darkGreen,
+                                                            //             fontSize:
+                                                            //                 12.0,
+                                                            //             letterSpacing:
+                                                            //                 0.0,
+                                                            //             fontWeight:
+                                                            //                 FontWeight.w600,
+                                                            //             fontStyle: FlutterFlowTheme.of(context)
+                                                            //                 .bodyMedium
+                                                            //                 .fontStyle,
+                                                            //           ),
+                                                            //     ),
+                                                            //   ),
                                                             Builder(
                                                               builder:
                                                                   (context) {

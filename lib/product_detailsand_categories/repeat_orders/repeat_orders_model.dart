@@ -57,7 +57,7 @@ class RepeatOrdersModel extends FlutterFlowModel<RepeatOrdersWidget> {
   ///  State fields for stateful widgets in this page.
 
   Completer<ApiCallResponse>? apiRequestCompleter;
-  // Stores action output result for [Backend Call - API (totaldeliveries)] action in repeatOrders widget.
+  // Stores action output result for [Backend Call - API (totaldeliveries)] action in Container widget.
   ApiCallResponse? apiResultsWeeksRepeatOrder;
   // Stores action output result for [Custom Action - checkInternetConnection] action in Button widget.
   bool? connectivityResultAddCart;

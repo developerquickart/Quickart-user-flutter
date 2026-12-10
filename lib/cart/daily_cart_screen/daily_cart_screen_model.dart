@@ -34,6 +34,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class DailyCartScreenModel extends FlutterFlowModel<DailyCartScreenWidget> {
@@ -98,6 +99,8 @@ class DailyCartScreenModel extends FlutterFlowModel<DailyCartScreenWidget> {
   bool isOTPSend = false;
 
   bool isOTPVerified = false;
+
+  double previousCartTotal = 0.0;
 
   ///  State fields for stateful widgets in this page.
 

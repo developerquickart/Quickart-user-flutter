@@ -17,5 +17,5 @@ import 'package:appsflyer_sdk/appsflyer_sdk.dart';
 Future initializeAppsflyer() async {
   // Add your function code here!
   await AppsflyerService().initialize();
-   AppsflyerService().resetDeepLinkSession();
+  // await AppsflyerService().resetDeepLinkSession();
 }

@@ -84,14 +84,6 @@ class _CartSubscriptionScreenWidgetState
       logFirebaseEvent('cartSubscriptionScreen_update_page_state');
       _model.isPaymentDone = true;
       safeSetState(() {});
-      logFirebaseEvent('cartSubscriptionScreen_backend_call');
-      _model.apiResultaWeeks = await QuickartGroup.totaldeliveriesCall.call();
-
-      if ((_model.apiResultaWeeks?.succeeded ?? true)) {
-        logFirebaseEvent('cartSubscriptionScreen_update_app_state');
-        FFAppState().varientID = 0;
-        FFAppState().isSubCartVisible = false;
-      }
       if (FFAppState().screenName == 'addCard') {
         logFirebaseEvent('cartSubscriptionScreen_backend_call');
         _model.apiResultBankDetail =
@@ -800,7 +792,7 @@ class _CartSubscriptionScreenWidgetState
                                                                                         productSubModelItem,
                                                                                         r'''$.varient_id''',
                                                                                       );
-                                                                                      FFAppState().isSubCartVisible = true;
+                                                                                      FFAppState().isSubCartVisible = false;
                                                                                       FFAppState().isSunSelected = functions.getSelectedDay(
                                                                                           getJsonField(
                                                                                             productSubModelItem,
@@ -2277,6 +2269,19 @@ class _CartSubscriptionScreenWidgetState
                                                                                                     '0',
                                                                                                     '0',
                                                                                                   );
+                                                                                                  logFirebaseEvent('Column_backend_call');
+                                                                                                  _model.apiResultaWeeks2 = await QuickartGroup.totaldeliveriesCall.call(
+                                                                                                    varientId: getJsonField(
+                                                                                                      productSubModelItem,
+                                                                                                      r'''$.varient_id''',
+                                                                                                    ),
+                                                                                                  );
+
+                                                                                                  if ((_model.apiResultaWeeks2?.succeeded ?? true)) {
+                                                                                                    logFirebaseEvent('Column_update_page_state');
+                                                                                                    _model.totalDeliveries = (_model.apiResultaWeeks2?.jsonBody ?? '');
+                                                                                                    safeSetState(() {});
+                                                                                                  }
                                                                                                   if ((FFAppState().isSubCartVisible == true) &&
                                                                                                       (FFAppState().varientID ==
                                                                                                           getJsonField(
@@ -2739,6 +2744,43 @@ class _CartSubscriptionScreenWidgetState
                                                                                                           ),
                                                                                                         ),
                                                                                                       ),
+                                                                                                    if (getJsonField(
+                                                                                                          productSubModelItem,
+                                                                                                          r'''$.delivery_message''',
+                                                                                                        ) !=
+                                                                                                        null)
+                                                                                                      Align(
+                                                                                                        alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                                        child: Padding(
+                                                                                                          padding: EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 5.0),
+                                                                                                          child: Text(
+                                                                                                            getJsonField(
+                                                                                                              productSubModelItem,
+                                                                                                              r'''$.delivery_message''',
+                                                                                                            ).toString(),
+                                                                                                            textAlign: TextAlign.center,
+                                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                  font: GoogleFonts.montserrat(
+                                                                                                                    fontWeight: FontWeight.w600,
+                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                  ),
+                                                                                                                  color: functions.stringContains(
+                                                                                                                              getJsonField(
+                                                                                                                                productSubModelItem,
+                                                                                                                                r'''$.delivery_message''',
+                                                                                                                              ).toString(),
+                                                                                                                              'Select 1 unit') ==
+                                                                                                                          true
+                                                                                                                      ? Color(0xFF9B7B4A)
+                                                                                                                      : FFAppConstants.darkGreen,
+                                                                                                                  fontSize: 12.0,
+                                                                                                                  letterSpacing: 0.0,
+                                                                                                                  fontWeight: FontWeight.w600,
+                                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                ),
+                                                                                                          ),
+                                                                                                        ),
+                                                                                                      ),
                                                                                                   ],
                                                                                                 ),
                                                                                               ),
@@ -2759,6 +2801,19 @@ class _CartSubscriptionScreenWidgetState
                                                                                                     r'''$.varient_id''',
                                                                                                   );
                                                                                                   safeSetState(() {});
+                                                                                                  logFirebaseEvent('Column_backend_call');
+                                                                                                  _model.apiResultaWeeks1 = await QuickartGroup.totaldeliveriesCall.call(
+                                                                                                    varientId: getJsonField(
+                                                                                                      productSubModelItem,
+                                                                                                      r'''$.varient_id''',
+                                                                                                    ),
+                                                                                                  );
+
+                                                                                                  if ((_model.apiResultaWeeks1?.succeeded ?? true)) {
+                                                                                                    logFirebaseEvent('Column_update_page_state');
+                                                                                                    _model.totalDeliveries = (_model.apiResultaWeeks1?.jsonBody ?? '');
+                                                                                                    safeSetState(() {});
+                                                                                                  }
                                                                                                   if ((FFAppState().isSubCartVisible == true) &&
                                                                                                       (FFAppState().varientID ==
                                                                                                           getJsonField(
@@ -17856,7 +17911,7 @@ class _CartSubscriptionScreenWidgetState
                             width: double.infinity,
                             height: FFAppState().selectedDeliveryDate != null &&
                                     FFAppState().selectedDeliveryDate != ''
-                                ? 500.0
+                                ? 499.0
                                 : 400.0,
                             decoration: BoxDecoration(
                               color: Colors.white,
@@ -18864,9 +18919,7 @@ class _CartSubscriptionScreenWidgetState
                                                     builder: (context) {
                                                       final weekModel =
                                                           getJsonField(
-                                                        (_model.apiResultaWeeks
-                                                                ?.jsonBody ??
-                                                            ''),
+                                                        _model.totalDeliveries,
                                                         r'''$.data''',
                                                       ).toList();
 
@@ -19102,12 +19155,21 @@ class _CartSubscriptionScreenWidgetState
                                             FFAppState().appInfo,
                                             r'''$.calendar_t_value''',
                                           )),
-                                          firstDate: functions
-                                              .tCalenderDate(getJsonField(
-                                            FFAppState().appInfo,
-                                            r'''$.calendar_t_value''',
-                                          )),
-                                          lastDate: DateTime(2050),
+                                          firstDate: DateTime(1900),
+                                          lastDate: (functions.tCalenderDate(
+                                                  int.parse((getJsonField(
+                                                            _model
+                                                                .totalDeliveries,
+                                                            r'''$.date_threshold''',
+                                                          ) !=
+                                                          null
+                                                      ? getJsonField(
+                                                          _model
+                                                              .totalDeliveries,
+                                                          r'''$.date_threshold''',
+                                                        ).toString()
+                                                      : '100'))) ??
+                                              DateTime(2050)),
                                           builder: (context, child) {
                                             return wrapInMaterialDatePickerTheme(
                                               context,
@@ -20133,45 +20195,37 @@ class _CartSubscriptionScreenWidgetState
                                     ],
                                   ),
                                 ),
-                                  FFAppState()
-                                                                    .zeroString ==
-                                                                getJsonField(
-                                                                  FFAppState()
-                                                                      .zoneInfo,
-                                                                  r'''$.zone_id''',
-                                                                ).toString() ?                                                              
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  5.0, 0.0, 0.0, 0.0),
-                                          child: Text(
-                                            'Please select a serviceable location',
-                                  
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color:
-                                                      FFAppConstants.redDF3F56,
-                                                  fontSize: 14.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
+                                if (FFAppState().zeroString ==
+                                    getJsonField(
+                                      FFAppState().zoneInfo,
+                                      r'''$.zone_id''',
+                                    ).toString())
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 5.0, 0.0, 0.0),
+                                    child: Text(
+                                      FFAppConstants.locationmessage,
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w500,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: FFAppConstants.redDF3F56,
+                                            fontSize: 12.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
                                           ),
-                                        )
-                                        :Container(),
+                                    ),
+                                  ),
                                 Row(
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment:

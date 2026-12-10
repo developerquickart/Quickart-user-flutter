@@ -60,8 +60,8 @@ android {
         applicationId "com.quickart.customer"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 36
-        versionCode 96 //flutterVersionCode.toInteger()
-        versionName "3.7" //flutterVersionName
+        versionCode 97 //flutterVersionCode.toInteger()
+        versionName "3.8" //flutterVersionName
         multiDexEnabled true
 
     }

@@ -239,6 +239,8 @@ class AppsflyerService {
     } else if (deepLinkValue == "trialProductListing") {
       final String? productId = params["id"]?.toString();
       targetRoute = "/trialProductListing?id=$productId&$utm";
+    } else if (deepLinkValue == "subscriptionOfferScreen") {
+      targetRoute = "/subscriptionOfferScreen?$utm";
     } else {
       // if (FFAppState().isUserLogin == true) {
 
@@ -298,7 +300,8 @@ class AppsflyerService {
     String deepLink,
     Map<String, dynamic> params,
   ) async {
-        await _ensureZoneInfo();
+    await _ensureZoneInfo();
+
     await actions.facebookEventClass(
       deepLink,
       params['user_id']?.toString() ?? '',

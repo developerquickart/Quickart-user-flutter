@@ -1033,11 +1033,39 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-        FFRoute(
-          name: DailyCartScreenCopyWidget.routeName,
-          path: DailyCartScreenCopyWidget.routePath,
-          builder: (context, params) => DailyCartScreenCopyWidget(),
-        )
+         FFRoute(
+          name: SubscriptionOfferScreenWidget.routeName,
+          path: SubscriptionOfferScreenWidget.routePath,
+          builder: (context, params) => SubscriptionOfferScreenWidget(
+           
+            utmSource: params.getParam(
+              'utmSource',
+              ParamType.String,
+            ),
+            utmCampaign: params.getParam(
+              'utmCampaign',
+              ParamType.String,
+            ),
+            utmNetwork: params.getParam(
+              'utmNetwork',
+              ParamType.String,
+            ),
+            utmMedium: params.getParam(
+              'utmMedium',
+              ParamType.String,
+            ),
+            utmKeyword: params.getParam(
+              'utmKeyword',
+              ParamType.String,
+            ),
+            utmPlacement: params.getParam(
+              'utmPlacement',
+              ParamType.String,
+            ),
+          ),
+        ),
+        
+        
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
 

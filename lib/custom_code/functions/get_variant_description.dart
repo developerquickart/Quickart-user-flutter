@@ -18,6 +18,7 @@ import '/auth/firebase_auth/auth_util.dart';
 String getVariantDescription(
   dynamic variants,
   String selectedVariabtId,
+  String keyToGet,
 ) {
   if (variants == null || selectedVariabtId.isEmpty) return "";
 
@@ -29,9 +30,9 @@ String getVariantDescription(
       orElse: () => null,
     );
 
-    if (variant != null && variant['description'] != null) {
+    if (variant != null && variant[keyToGet] != null) {
       // print("G1----->${variant['description'].toString()}");
-      return variant['description'].toString();
+      return variant[keyToGet].toString();
     }
     return "";
   } catch (e) {

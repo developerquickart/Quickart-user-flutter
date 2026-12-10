@@ -89,10 +89,10 @@ class CartSubscriptionScreenModel
 
   String discount = 'discount';
 
+  dynamic totalDeliveries;
+
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (totaldeliveries)] action in cartSubscriptionScreen widget.
-  ApiCallResponse? apiResultaWeeks;
   // Stores action output result for [Backend Call - API (userbankdetails)] action in cartSubscriptionScreen widget.
   ApiCallResponse? apiResultBankDetail;
   // State field(s) for TabBar widget.
@@ -125,8 +125,12 @@ class CartSubscriptionScreenModel
   bool? isInternet;
   // Stores action output result for [Backend Call - API (updatessubcart )] action in Container widget.
   ApiCallResponse? apiResultupdatesub;
+  // Stores action output result for [Backend Call - API (totaldeliveries)] action in Column widget.
+  ApiCallResponse? apiResultaWeeks2;
   // Stores action output result for [Backend Call - API (timeslot)] action in Column widget.
   ApiCallResponse? apiResultTimeSlot11;
+  // Stores action output result for [Backend Call - API (totaldeliveries)] action in Column widget.
+  ApiCallResponse? apiResultaWeeks1;
   // Stores action output result for [Backend Call - API (timeslot)] action in Column widget.
   ApiCallResponse? apiResultTimeSlot13;
   // Model for productsListView component.

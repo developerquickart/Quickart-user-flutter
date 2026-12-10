@@ -20,6 +20,8 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart'
+    as smooth_page_indicator;
 import 'package:stop_watch_timer/stop_watch_timer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
@@ -65,23 +67,20 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
   @override
   void initState() {
     super.initState();
+        FFAppState().addListener(_onAppStateChanged);
     _model = createModel(context, () => DashboardScreenModel());
 
     WidgetsBinding.instance.addObserver(this);
-    _model.lastDashboardRefreshKey = FFAppState().dashboardRefreshKey;
-
-    FFAppState().addListener(_onAppStateChanged);
-    // _reloadPage();
-    print('DashboardScreenWidget initState called');
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        print('Dashboard initState reload');
-        _reloadPage();
-      }
-    });
+    _reloadPage();
   }
 
-  void _onAppStateChanged() {
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+ FFAppState().removeListener(_onAppStateChanged);
+    super.dispose();
+  }
+ void _onAppStateChanged() {
     final currentKey = FFAppState().dashboardRefreshKey;
 
     if (currentKey == _model.lastDashboardRefreshKey) {
@@ -100,20 +99,10 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
       _reloadPage();
     });
   }
-
-  @override
-  void dispose() {
-    FFAppState().removeListener(_onAppStateChanged);
-
-    WidgetsBinding.instance.removeObserver(this);
-
-    super.dispose();
-  }
-
 //Page Load bacome in foreground...G1
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) {
+    if (state == AppLifecycleState.resumed) {
       // App has come back to foreground
       _reloadPage();
     }
@@ -121,319 +110,294 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
 
 //Page Load setup...G1
   void _reloadPage() {
-    if (!mounted || _model.isDashboardRefreshing) return;
-
-    _model.isDashboardRefreshing = true;
     setState(() {
       //Add initstate code
-
       logFirebaseEvent('screen_view',
           parameters: {'screen_name': 'DashboardScreen'});
       // On page load action.
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        try {
-          if (!mounted) return;
-          logFirebaseEvent('DASHBOARD_SCREEN_DashboardScreen_ON_INIT');
-          logFirebaseEvent('DashboardScreen_refresh_database_request');
-          safeSetState(() => _model.apiRequestCompleter = null);
-          await _model.waitForApiRequestCompleted(maxWait: 5000);
-          if (!mounted) return;
-          logFirebaseEvent('DashboardScreen_update_page_state');
-          _model.isIntoPageShow = true;
+        logFirebaseEvent('DASHBOARD_SCREEN_DashboardScreen_ON_INIT');
+        logFirebaseEvent('DashboardScreen_refresh_database_request');
+        safeSetState(() => _model.apiRequestCompleter = null);
+        await _model.waitForApiRequestCompleted(maxWait: 5000);
+        logFirebaseEvent('DashboardScreen_update_page_state');
+        _model.isIntoPageShow = true;
+        safeSetState(() {});
+        logFirebaseEvent('DashboardScreen_custom_action');
+        await actions.facebookEventClass(
+          FFAppState().userID,
+          ' ',
+          ' ',
+          0.0,
+          0,
+          0.0,
+          'home',
+          FFAppState().emptyJson,
+          ' ',
+          ' ',
+          ' ',
+          ' ',
+          ' ',
+        );
+        logFirebaseEvent('DashboardScreen_custom_action');
+        await actions.setAppsFlyerCUID(
+          FFAppState().userID,
+        );
+        logFirebaseEvent('DashboardScreen_custom_action');
+        await actions.facebookEventClass(
+          FFAppState().userID,
+          ' ',
+          ' ',
+          0.0,
+          0,
+          0.0,
+          'location',
+          FFAppState().emptyJson,
+          ' ',
+          ' ',
+          ' ',
+          ' ',
+          ' ',
+        );
+        logFirebaseEvent('DashboardScreen_backend_call');
+        _model.apiResultCartCount =
+            await QuickartGroup.updateproductdetailsCall.call(
+          userid: FFAppState().userID,
+          platform: FFAppState().platform,
+          storeId: getJsonField(
+            FFAppState().zoneInfo,
+            r'''$.store_id''',
+          ).toString(),
+          zoneID: getJsonField(
+            FFAppState().zoneInfo,
+            r'''$.zone_id''',
+          ).toString(),
+        );
+
+        if ((_model.apiResultCartCount?.succeeded ?? true)) {
+          logFirebaseEvent('DashboardScreen_update_app_state');
+          FFAppState().cartTotalCount = getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.dailycartCount''',
+          );
+          FFAppState().cartTotalPrice = functions.checkDoubleValue(getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.dailytotalPrice''',
+          ).toString())!;
+          FFAppState().cartSavingPrice =
+              functions.checkDoubleValue(getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.dailydiscountOnMrp''',
+          ).toString())!;
+          FFAppState().subCartTotalItem = getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.subscriptioncartCount''',
+          );
+          FFAppState().subCartTotalPrice =
+              functions.checkDoubleValue(getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.subscriptiontotalPrice''',
+          ).toString())!;
+          FFAppState().subCartSavingAmount =
+              functions.checkDoubleValue(getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.subscriptiondiscountOnMrp''',
+          ).toString())!;
+          FFAppState().userWalletstr = getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.userwallet''',
+          ).toString();
+          FFAppState().isCartShow = false;
+          FFAppState().nullValue = 'null';
+          FFAppState().cartMessage = getJsonField(
+            (_model.apiResultCartCount?.jsonBody ?? ''),
+            r'''$.data.small_order_message''',
+          ).toString();
           safeSetState(() {});
-          logFirebaseEvent('DashboardScreen_custom_action');
-          await actions.facebookEventClass(
-            FFAppState().userID,
-            ' ',
-            ' ',
-            0.0,
-            0,
-            0.0,
-            'home',
-            FFAppState().emptyJson,
-            ' ',
-            ' ',
-            ' ',
-            ' ',
-            ' ',
-          );
-          if (!mounted) return;
-          logFirebaseEvent('DashboardScreen_custom_action');
-          await actions.setAppsFlyerCUID(
-            FFAppState().userID,
-          );
-          if (!mounted) return;
-          logFirebaseEvent('DashboardScreen_custom_action');
-          await actions.facebookEventClass(
-            FFAppState().userID,
-            ' ',
-            ' ',
-            0.0,
-            0,
-            0.0,
-            'location',
-            FFAppState().emptyJson,
-            ' ',
-            ' ',
-            ' ',
-            ' ',
-            ' ',
-          );
-          if (!mounted) return;
-          logFirebaseEvent('DashboardScreen_backend_call');
-          _model.apiResultCartCount =
-              await QuickartGroup.updateproductdetailsCall.call(
-            userid: FFAppState().userID,
-            platform: FFAppState().platform,
-            storeId: getJsonField(
-              FFAppState().zoneInfo,
-              r'''$.store_id''',
-            ).toString(),
-            zoneID: getJsonField(
-              FFAppState().zoneInfo,
-              r'''$.zone_id''',
-            ).toString(),
-          );
-          if (!mounted) return;
-          print(
-              'DashboardScreen updateproductdetailsCall response: ${_model.apiResultCartCount?.jsonBody}');
-          if ((_model.apiResultCartCount?.succeeded ?? true)) {
-            logFirebaseEvent('DashboardScreen_update_app_state');
-            FFAppState().cartTotalCount = getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.dailycartCount''',
+          if (widget!.utmSource != null && widget!.utmSource != '') {
+            logFirebaseEvent('DashboardScreen_backend_call');
+            _model.apiResultSeoSouDashboard =
+                await QuickartGroup.seosourceCall.call(
+              utmSource: widget!.utmSource,
+              utmcampaign: widget!.utmCampaign,
+              utmnetwork: widget!.utmNetwork,
+              utmmedium: widget!.utmNetwork,
+              utmkeyword: FFAppState().utmKeyword,
+              placement: widget!.utmPlacement,
+              userid: FFAppState().userID,
+              deviceid: FFAppState().deviceID,
+              fcmtoken: FFAppState().fcmToken,
+              platform: FFAppState().platform,
             );
-            FFAppState().cartTotalPrice =
-                functions.checkDoubleValue(getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.dailytotalPrice''',
-            ).toString())!;
-            FFAppState().cartSavingPrice =
-                functions.checkDoubleValue(getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.dailydiscountOnMrp''',
-            ).toString())!;
-            FFAppState().subCartTotalItem = getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.subscriptioncartCount''',
-            );
-            FFAppState().subCartTotalPrice =
-                functions.checkDoubleValue(getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.subscriptiontotalPrice''',
-            ).toString())!;
-            FFAppState().subCartSavingAmount =
-                functions.checkDoubleValue(getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.subscriptiondiscountOnMrp''',
-            ).toString())!;
-            FFAppState().userWalletstr = getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.userwallet''',
-            ).toString();
-            FFAppState().isCartShow = false;
-            FFAppState().nullValue = 'null';
-            FFAppState().cartMessage = getJsonField(
-              (_model.apiResultCartCount?.jsonBody ?? ''),
-              r'''$.data.small_order_message''',
-            ).toString();
-            safeSetState(() {});
-            if (widget!.utmSource != null && widget!.utmSource != '') {
-              logFirebaseEvent('DashboardScreen_backend_call');
-              _model.apiResultSeoSouDashboard =
-                  await QuickartGroup.seosourceCall.call(
-                utmSource: widget!.utmSource,
-                utmcampaign: widget!.utmCampaign,
-                utmnetwork: widget!.utmNetwork,
-                utmmedium: widget!.utmNetwork,
-                utmkeyword: FFAppState().utmKeyword,
-                placement: widget!.utmPlacement,
-                userid: FFAppState().userID,
-                deviceid: FFAppState().deviceID,
-                fcmtoken: FFAppState().fcmToken,
-                platform: FFAppState().platform,
+
+            if ((_model.apiResultSeoSouDashboard?.succeeded ?? true)) {
+              logFirebaseEvent('DashboardScreen_google_analytics_event');
+              logFirebaseEvent(
+                'DashboardAnalytics',
+                parameters: {
+                  'API Name': 'Dashboard',
+                  'Keyword': FFAppState().keyword,
+                },
               );
-              if (!mounted) return;
-
-              if ((_model.apiResultSeoSouDashboard?.succeeded ?? true)) {
-                logFirebaseEvent('DashboardScreen_google_analytics_event');
-                logFirebaseEvent(
-                  'DashboardAnalytics',
-                  parameters: {
-                    'API Name': 'Dashboard',
-                    'Keyword': FFAppState().keyword,
-                  },
-                );
-                logFirebaseEvent('DashboardScreen_custom_action');
-                await actions.facebookEventClass(
-                  widget!.utmKeyword!,
-                  widget!.utmPlacement!,
-                  FFAppState().userID,
-                  0.0,
-                  0,
-                  0.0,
-                  'utmSource',
-                  FFAppState().emptyJson,
-                  ' dashboard',
-                  widget!.utmSource,
-                  widget!.utmCampaign,
-                  widget!.utmNetwork,
-                  widget!.utmMedium,
-                );
-                if (!mounted) return;
-              } else {
-                logFirebaseEvent('DashboardScreen_show_snack_bar');
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      getJsonField(
-                        (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
-                        r'''$.message''',
-                      ).toString(),
-                      style: GoogleFonts.montserrat(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 12.0,
-                      ),
-                    ),
-                    duration: Duration(milliseconds: 1200),
-                    backgroundColor: FFAppConstants.NeutralBlack50Color,
-                  ),
-                );
-              }
-
-              logFirebaseEvent('DashboardScreen_backend_call');
-              _model.apiResultso1IOS = await QuickartGroup.appinfoCall.call(
-                userid: FFAppState().userID,
-                stroreid: getJsonField(
-                  FFAppState().zoneInfo,
-                  r'''$.store_id''',
-                ).toString(),
-                platform: 'ios',
-                fcmToken: FFAppState().fcmToken,
-                deviceid: FFAppState().deviceID,
+              logFirebaseEvent('DashboardScreen_custom_action');
+              await actions.facebookEventClass(
+                widget!.utmKeyword!,
+                widget!.utmPlacement!,
+                FFAppState().userID,
+                0.0,
+                0,
+                0.0,
+                'utmSource',
+                FFAppState().emptyJson,
+                ' dashboard',
+                widget!.utmSource,
+                widget!.utmCampaign,
+                widget!.utmNetwork,
+                widget!.utmMedium,
               );
-              if (!mounted) return;
-
-              if ((_model.apiResultso1IOS?.succeeded ?? true)) {
-                logFirebaseEvent('DashboardScreen_update_app_state');
-                FFAppState().appInfo = getJsonField(
-                  (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
-                  r'''$.data''',
-                );
-                FFAppState().userWalletstr = getJsonField(
-                  (_model.apiResultso1IOS?.jsonBody ?? ''),
-                  r'''$.data.userwallet''',
-                ).toString();
-                FFAppState().dashboardBanner = getJsonField(
-                  (_model.apiResultso1IOS?.jsonBody ?? ''),
-                  r'''$.oneapi_bg_first_image''',
-                ).toString();
-                FFAppState().trialPackBannerImage = getJsonField(
-                  (_model.apiResultso1IOS?.jsonBody ?? ''),
-                  r'''$.trailpackimage''',
-                ).toString();
-                FFAppState().update(() {});
-              } else {
-                logFirebaseEvent('DashboardScreen_show_snack_bar');
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      QuickartGroup.appinfoCall.message(
-                        (_model.apiResultso1IOS?.jsonBody ?? ''),
-                      )!,
-                      style: GoogleFonts.montserrat(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    duration: Duration(milliseconds: 4000),
-                    backgroundColor: FFAppConstants.NeutralBlack50Color,
-                  ),
-                );
-              }
             } else {
-              logFirebaseEvent('DashboardScreen_backend_call');
-              _model.apiResultso = await QuickartGroup.appinfoCall.call(
-                userid: FFAppState().userID,
-                stroreid: getJsonField(
-                  FFAppState().zoneInfo,
-                  r'''$.store_id''',
-                ).toString(),
-                platform: 'ios',
-                fcmToken: FFAppState().fcmToken,
-                deviceid: FFAppState().deviceID,
+              logFirebaseEvent('DashboardScreen_show_snack_bar');
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    getJsonField(
+                      (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
+                      r'''$.message''',
+                    ).toString(),
+                    style: GoogleFonts.montserrat(
+                      color: FlutterFlowTheme.of(context).primaryText,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.0,
+                    ),
+                  ),
+                  duration: Duration(milliseconds: 1200),
+                  backgroundColor: FFAppConstants.NeutralBlack50Color,
+                ),
               );
-              if (!mounted) return;
-
-              if ((_model.apiResultso?.succeeded ?? true)) {
-                logFirebaseEvent('DashboardScreen_update_app_state');
-                FFAppState().appInfo = QuickartGroup.appinfoCall.data(
-                  (_model.apiResultso?.jsonBody ?? ''),
-                );
-                FFAppState().userWalletstr = getJsonField(
-                  (_model.apiResultso?.jsonBody ?? ''),
-                  r'''$.data.userwallet''',
-                ).toString();
-                FFAppState().dashboardBanner = getJsonField(
-                  (_model.apiResultso?.jsonBody ?? ''),
-                  r'''$.oneapi_bg_first_image''',
-                ).toString();
-                FFAppState().trialPackBannerImage = getJsonField(
-                  (_model.apiResultso?.jsonBody ?? ''),
-                  r'''$.trailpackimage''',
-                ).toString();
-                FFAppState().update(() {});
-              }
             }
 
-            logFirebaseEvent('DashboardScreen_custom_action');
-            _model.refCodew = await actions.generateReferralLink(
-              getJsonField(
-                FFAppState().appInfo,
-                r'''$.referral_code''',
+            logFirebaseEvent('DashboardScreen_backend_call');
+            _model.apiResultso1IOS = await QuickartGroup.appinfoCall.call(
+              userid: FFAppState().userID,
+              stroreid: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.store_id''',
               ).toString(),
+              platform: 'ios',
+              fcmToken: FFAppState().fcmToken,
+              deviceid: FFAppState().deviceID,
             );
-            if (!mounted) return;
-          } else {
-            logFirebaseEvent('DashboardScreen_show_snack_bar');
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  getJsonField(
-                    (_model.apiResultCartCount?.jsonBody ?? ''),
-                    r'''$.message''',
-                  ).toString(),
-                  style: GoogleFonts.montserrat(
-                    color: FFAppConstants.indigoColor,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 12.0,
+
+            if ((_model.apiResultso1IOS?.succeeded ?? true)) {
+              logFirebaseEvent('DashboardScreen_update_app_state');
+              FFAppState().appInfo = getJsonField(
+                (_model.apiResultSeoSouDashboard?.jsonBody ?? ''),
+                r'''$.data''',
+              );
+              FFAppState().userWalletstr = getJsonField(
+                (_model.apiResultso1IOS?.jsonBody ?? ''),
+                r'''$.data.userwallet''',
+              ).toString();
+              FFAppState().dashboardBanner = getJsonField(
+                (_model.apiResultso1IOS?.jsonBody ?? ''),
+                r'''$.oneapi_bg_first_image''',
+              ).toString();
+              FFAppState().trialPackBannerImage = getJsonField(
+                (_model.apiResultso1IOS?.jsonBody ?? ''),
+                r'''$.trailpackimage''',
+              ).toString();
+              FFAppState().update(() {});
+            } else {
+              logFirebaseEvent('DashboardScreen_show_snack_bar');
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    QuickartGroup.appinfoCall.message(
+                      (_model.apiResultso1IOS?.jsonBody ?? ''),
+                    )!,
+                    style: GoogleFonts.montserrat(
+                      color: FlutterFlowTheme.of(context).primaryText,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
+                  duration: Duration(milliseconds: 4000),
+                  backgroundColor: FFAppConstants.NeutralBlack50Color,
                 ),
-                duration: Duration(milliseconds: 3000),
-                backgroundColor: FFAppConstants.primaryPurpleE4D8F5,
-              ),
+              );
+            }
+          } else {
+            logFirebaseEvent('DashboardScreen_backend_call');
+            _model.apiResultso = await QuickartGroup.appinfoCall.call(
+              userid: FFAppState().userID,
+              stroreid: getJsonField(
+                FFAppState().zoneInfo,
+                r'''$.store_id''',
+              ).toString(),
+              platform: 'ios',
+              fcmToken: FFAppState().fcmToken,
+              deviceid: FFAppState().deviceID,
             );
+
+            if ((_model.apiResultso?.succeeded ?? true)) {
+              logFirebaseEvent('DashboardScreen_update_app_state');
+              FFAppState().appInfo = QuickartGroup.appinfoCall.data(
+                (_model.apiResultso?.jsonBody ?? ''),
+              );
+              FFAppState().userWalletstr = getJsonField(
+                (_model.apiResultso?.jsonBody ?? ''),
+                r'''$.data.userwallet''',
+              ).toString();
+              FFAppState().dashboardBanner = getJsonField(
+                (_model.apiResultso?.jsonBody ?? ''),
+                r'''$.oneapi_bg_first_image''',
+              ).toString();
+              FFAppState().trialPackBannerImage = getJsonField(
+                (_model.apiResultso?.jsonBody ?? ''),
+                r'''$.trailpackimage''',
+              ).toString();
+              FFAppState().update(() {});
+            }
           }
 
-          if (getJsonField(
-                FFAppState().zoneInfo,
-                r'''$.address''',
-              ) ==
-              null) {
-            logFirebaseEvent('DashboardScreen_custom_action');
-            await actions.startAddressFetch();
-            if (!mounted) return;
-          }
-          logFirebaseEvent('DashboardScreen_update_page_state');
-          _model.isIntoPageShow = false;
-          safeSetState(() {});
-        } catch (e, stackTrace) {
-          print('Dashboard refresh error: $e');
-          print(stackTrace);
-        } finally {
-          _model.isDashboardRefreshing = false;
+          logFirebaseEvent('DashboardScreen_custom_action');
+          _model.refCodew = await actions.generateReferralLink(
+            getJsonField(
+              FFAppState().appInfo,
+              r'''$.referral_code''',
+            ).toString(),
+          );
+        } else {
+          logFirebaseEvent('DashboardScreen_show_snack_bar');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                getJsonField(
+                  (_model.apiResultCartCount?.jsonBody ?? ''),
+                  r'''$.message''',
+                ).toString(),
+                style: GoogleFonts.montserrat(
+                  color: FFAppConstants.indigoColor,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12.0,
+                ),
+              ),
+              duration: Duration(milliseconds: 3000),
+              backgroundColor: FFAppConstants.primaryPurpleE4D8F5,
+            ),
+          );
         }
+
+        if (getJsonField(
+              FFAppState().zoneInfo,
+              r'''$.address''',
+            ) ==
+            null) {
+          logFirebaseEvent('DashboardScreen_custom_action');
+          await actions.startAddressFetch();
+        }
+        logFirebaseEvent('DashboardScreen_update_page_state');
+        _model.isIntoPageShow = false;
+        safeSetState(() {});
       });
 
       WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -463,12 +427,6 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
             )))
           .future,
       builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return _dashboardLoadError(
-            context,
-            'Dashboard request failed. Please try again.',
-          );
-        }
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
@@ -483,14 +441,6 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
           );
         }
         final dashboardScreenOneAPIResponse = snapshot.data!;
-        if (!dashboardScreenOneAPIResponse.succeeded) {
-          return _dashboardLoadError(
-            context,
-            dashboardScreenOneAPIResponse.statusCode == -1
-                ? 'Unable to reach the server. Check your connection and try again.'
-                : 'Dashboard request failed (HTTP ${dashboardScreenOneAPIResponse.statusCode}). Please try again.',
-          );
-        }
 
         return GestureDetector(
           onTap: () {
@@ -680,10 +630,14 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                       ),
                                                                 ),
                                                                 TextSpan(
-                                                                  text: functions
-                                                                      .extractFirstName(
-                                                                          FFAppState()
-                                                                              .userName) ?? "",
+                                                                  text: FFAppState().userName !=
+                                                                              null &&
+                                                                          FFAppState().userName !=
+                                                                              ''
+                                                                      ? functions
+                                                                          .extractFirstName(
+                                                                              FFAppState().userName)!
+                                                                      : ' ',
                                                                   style: GoogleFonts
                                                                       .montserrat(
                                                                     color:
@@ -1386,6 +1340,428 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                             ],
                                           ),
                                         ),
+                                        if (getJsonField(
+                                              dashboardScreenOneAPIResponse
+                                                  .jsonBody,
+                                              r'''$.hero_img''',
+                                            ) !=
+                                            null)
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      10.0, 190.0, 10.0, 0.0),
+                                              child: Container(
+                                                width:
+                                                    MediaQuery.sizeOf(context)
+                                                        .width,
+                                                height: 80.0,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.transparent,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          15.0),
+                                                ),
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          15.0),
+                                                  child: Image.network(
+                                                    '${getJsonField(
+                                                      dashboardScreenOneAPIResponse
+                                                          .jsonBody,
+                                                      r'''$.hero_img''',
+                                                    ).toString()}?width=${(double.parse(MediaQuery.sizeOf(context).width.toString()) - 20).toString()}&height=80&quality=100',
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width *
+                                                        0.95,
+                                                    height: 80.0,
+                                                    fit: BoxFit.fitWidth,
+                                                    alignment:
+                                                        Alignment(0.0, 0.0),
+                                                    errorBuilder: (context,
+                                                            error,
+                                                            stackTrace) =>
+                                                        Image.asset(
+                                                      'assets/images/error_image.png',
+                                                      width: MediaQuery.sizeOf(
+                                                                  context)
+                                                              .width *
+                                                          0.95,
+                                                      height: 80.0,
+                                                      fit: BoxFit.fitWidth,
+                                                      alignment:
+                                                          Alignment(0.0, 0.0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        if ((getJsonField(
+                                                  dashboardScreenOneAPIResponse
+                                                      .jsonBody,
+                                                  r'''$.delivery_banner''',
+                                                ) !=
+                                                null) &&
+                                            ((getJsonField(
+                                                  dashboardScreenOneAPIResponse
+                                                      .jsonBody,
+                                                  r'''$.delivery_banner''',
+                                                )
+                                                            .toList()
+                                                            .map<ProductCountStruct?>(
+                                                                ProductCountStruct
+                                                                    .maybeFromMap)
+                                                            .toList()
+                                                        as Iterable<
+                                                            ProductCountStruct?>)
+                                                    .withoutNulls
+                                                    .length >
+                                                0))
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      0.0,
+                                                      valueOrDefault<double>(
+                                                        getJsonField(
+                                                                  dashboardScreenOneAPIResponse
+                                                                      .jsonBody,
+                                                                  r'''$.hero_img''',
+                                                                ) !=
+                                                                null
+                                                            ? 260.0
+                                                            : 180.0,
+                                                        0.0,
+                                                      ),
+                                                      0.0,
+                                                      0.0),
+                                              child: Container(
+                                                width:
+                                                    MediaQuery.sizeOf(context)
+                                                        .width,
+                                                height:
+                                                    MediaQuery.sizeOf(context)
+                                                        .width,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.transparent,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          0.0),
+                                                ),
+                                                child: Column(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  children: [
+                                                    Padding(
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0),
+                                                      child: Builder(
+                                                        builder: (context) {
+                                                          final imageSlider =
+                                                              getJsonField(
+                                                            dashboardScreenOneAPIResponse
+                                                                .jsonBody,
+                                                            r'''$.delivery_banner''',
+                                                          ).toList();
+
+                                                          return Container(
+                                                            width: MediaQuery
+                                                                    .sizeOf(
+                                                                        context)
+                                                                .width,
+                                                            height: MediaQuery
+                                                                    .sizeOf(
+                                                                        context)
+                                                                .width,
+                                                            child:
+                                                                CarouselSlider
+                                                                    .builder(
+                                                              itemCount:
+                                                                  imageSlider
+                                                                      .length,
+                                                              itemBuilder: (context,
+                                                                  imageSliderIndex,
+                                                                  _) {
+                                                                final imageSliderItem =
+                                                                    imageSlider[
+                                                                        imageSliderIndex];
+                                                                return Padding(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .only(
+                                                                          right:
+                                                                              10.0),
+                                                                  child:
+                                                                      InkWell(
+                                                                    splashColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    focusColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    hoverColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    highlightColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    onTap:
+                                                                        () async {
+                                                                      logFirebaseEvent(
+                                                                          'DASHBOARD_SCREEN_Image_zjefil4y_ON_TAP');
+                                                                      logFirebaseEvent(
+                                                                          'Image_navigate_to');
+
+                                                                      context.pushNamed(
+                                                                          SubscriptionOfferScreenWidget
+                                                                              .routeName);
+                                                                    },
+                                                                    child:
+                                                                        ClipRRect(
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              0.0),
+                                                                      child: Image
+                                                                          .network(
+                                                                        getJsonField(
+                                                                          imageSliderItem,
+                                                                          r'''$.banner_image''',
+                                                                        ).toString(),
+                                                                        fit: BoxFit
+                                                                            .fitWidth,
+                                                                        alignment: Alignment(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        errorBuilder: (context,
+                                                                                error,
+                                                                                stackTrace) =>
+                                                                            Image.asset(
+                                                                          'assets/images/error_image.png',
+                                                                          fit: BoxFit
+                                                                              .fitWidth,
+                                                                          alignment: Alignment(
+                                                                              0.0,
+                                                                              0.0),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                              carouselController:
+                                                                  _model.carouselController1 ??=
+                                                                      CarouselSliderController(),
+                                                              options:
+                                                                  CarouselOptions(
+                                                                initialPage: max(
+                                                                    0,
+                                                                    min(
+                                                                        1,
+                                                                        imageSlider.length -
+                                                                            1)),
+                                                                viewportFraction:
+                                                                    0.8,
+                                                                disableCenter:
+                                                                    true,
+                                                                enlargeCenterPage:
+                                                                    false,
+                                                                enlargeFactor:
+                                                                    0.0,
+                                                                enableInfiniteScroll:
+                                                                    true,
+                                                                scrollDirection:
+                                                                    Axis.horizontal,
+                                                                autoPlay: false,
+                                                                onPageChanged: (index,
+                                                                        _) =>
+                                                                    _model.carouselCurrentIndex1 =
+                                                                        index,
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                      ),
+                                                    ),
+                                                    if (FFAppState()
+                                                            .nullValue ==
+                                                        'jiv')
+                                                      Builder(
+                                                        builder: (context) {
+                                                          final imageLis =
+                                                              getJsonField(
+                                                            dashboardScreenOneAPIResponse
+                                                                .jsonBody,
+                                                            r'''$.delivery_banner''',
+                                                          ).toList();
+
+                                                          return Container(
+                                                            width: MediaQuery
+                                                                        .sizeOf(
+                                                                            context)
+                                                                    .width *
+                                                                0.7,
+                                                            height: MediaQuery
+                                                                    .sizeOf(
+                                                                        context)
+                                                                .width,
+                                                            child: Stack(
+                                                              children: [
+                                                                Padding(
+                                                                  padding: EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          0.0,
+                                                                          0.0,
+                                                                          10.0,
+                                                                          0.0),
+                                                                  child: PageView
+                                                                      .builder(
+                                                                    controller: _model
+                                                                            .pageViewController ??=
+                                                                        PageController(
+                                                                            initialPage:
+                                                                                max(0, min(0, imageLis.length - 1))),
+                                                                    scrollDirection:
+                                                                        Axis.horizontal,
+                                                                    itemCount:
+                                                                        imageLis
+                                                                            .length,
+                                                                    itemBuilder:
+                                                                        (context,
+                                                                            imageLisIndex) {
+                                                                      final imageLisItem =
+                                                                          imageLis[
+                                                                              imageLisIndex];
+                                                                      return InkWell(
+                                                                        splashColor:
+                                                                            Colors.transparent,
+                                                                        focusColor:
+                                                                            Colors.transparent,
+                                                                        hoverColor:
+                                                                            Colors.transparent,
+                                                                        highlightColor:
+                                                                            Colors.transparent,
+                                                                        onTap:
+                                                                            () async {
+                                                                          logFirebaseEvent(
+                                                                              'DASHBOARD_SCREEN_Image_j3lbjex3_ON_TAP');
+                                                                          logFirebaseEvent(
+                                                                              'Image_navigate_to');
+
+                                                                          context
+                                                                              .pushNamed(SubscriptionOfferScreenWidget.routeName);
+                                                                        },
+                                                                        child:
+                                                                            ClipRRect(
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(0.0),
+                                                                          child:
+                                                                              CachedNetworkImage(
+                                                                            fadeInDuration:
+                                                                                Duration(milliseconds: 500),
+                                                                            fadeOutDuration:
+                                                                                Duration(milliseconds: 500),
+                                                                            imageUrl:
+                                                                                getJsonField(
+                                                                              imageLisItem,
+                                                                              r'''$.banner_image''',
+                                                                            ).toString(),
+                                                                            width:
+                                                                                double.infinity,
+                                                                            fit:
+                                                                                BoxFit.contain,
+                                                                            errorWidget: (context, error, stackTrace) =>
+                                                                                Image.asset(
+                                                                              'assets/images/error_image.png',
+                                                                              width: double.infinity,
+                                                                              fit: BoxFit.contain,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      );
+                                                                    },
+                                                                  ),
+                                                                ),
+                                                                Align(
+                                                                  alignment:
+                                                                      AlignmentDirectional(
+                                                                          0.0,
+                                                                          1.0),
+                                                                  child:
+                                                                      Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0.0,
+                                                                            0.0,
+                                                                            0.0,
+                                                                            12.0),
+                                                                    child: smooth_page_indicator
+                                                                        .SmoothPageIndicator(
+                                                                      controller: _model
+                                                                              .pageViewController ??=
+                                                                          PageController(
+                                                                              initialPage: max(0, min(0, imageLis.length - 1))),
+                                                                      count: imageLis
+                                                                          .length,
+                                                                      axisDirection:
+                                                                          Axis.horizontal,
+                                                                      onDotClicked:
+                                                                          (i) async {
+                                                                        await _model
+                                                                            .pageViewController!
+                                                                            .animateToPage(
+                                                                          i,
+                                                                          duration:
+                                                                              Duration(milliseconds: 500),
+                                                                          curve:
+                                                                              Curves.ease,
+                                                                        );
+                                                                        safeSetState(
+                                                                            () {});
+                                                                      },
+                                                                      effect: smooth_page_indicator
+                                                                          .ExpandingDotsEffect(
+                                                                        expansionFactor:
+                                                                            3.0,
+                                                                        spacing:
+                                                                            5.0,
+                                                                        radius:
+                                                                            16.0,
+                                                                        dotWidth:
+                                                                            8.0,
+                                                                        dotHeight:
+                                                                            5.0,
+                                                                        dotColor:
+                                                                            Color(0xFFE0E0E0),
+                                                                        activeDotColor:
+                                                                            Color(0xFF2E317E),
+                                                                        paintStyle:
+                                                                            PaintingStyle.fill,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          );
+                                                        },
+                                                      ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         if ((getJsonField(
                                                   dashboardScreenOneAPIResponse
                                                       .jsonBody,
@@ -1413,7 +1789,30 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                             child: Padding(
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(
-                                                      0.0, 280.0, 0.0, 0.0),
+                                                      0.0,
+                                                      valueOrDefault<double>(
+                                                        double.parse(((getJsonField(
+                                                                      dashboardScreenOneAPIResponse
+                                                                          .jsonBody,
+                                                                      r'''$.delivery_banner''',
+                                                                    ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList() as Iterable<ProductCountStruct?>)
+                                                                        .withoutNulls
+                                                                        .length >
+                                                                    0
+                                                                ? (getJsonField(
+                                                                          dashboardScreenOneAPIResponse
+                                                                              .jsonBody,
+                                                                          r'''$.hero_img''',
+                                                                        ) !=
+                                                                        null
+                                                                    ? (double.parse(MediaQuery.sizeOf(context).width.toString()) + 50).toString()
+                                                                    : (double.parse(MediaQuery.sizeOf(context).width.toString()) - 20).toString())
+                                                                : '100')) +
+                                                            180,
+                                                        0.0,
+                                                      ),
+                                                      0.0,
+                                                      0.0),
                                               child: Container(
                                                 width:
                                                     MediaQuery.sizeOf(context)
@@ -1474,7 +1873,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                       .transparent,
                                                               onTap: () async {
                                                                 logFirebaseEvent(
-                                                                    'DASHBOARD_SCREEN_Image_5mojqg6p_ON_TAP');
+                                                                    'DASHBOARD_SCREEN_Image_ie0o2ccf_ON_TAP');
                                                                 if (_model
                                                                         .bannerTypeRefer ==
                                                                     (getJsonField(
@@ -1716,7 +2115,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                           );
                                                         },
                                                         carouselController: _model
-                                                                .carouselController ??=
+                                                                .carouselController2 ??=
                                                             CarouselSliderController(),
                                                         options:
                                                             CarouselOptions(
@@ -1752,7 +2151,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                               true,
                                                           onPageChanged: (index,
                                                                   _) =>
-                                                              _model.carouselCurrentIndex =
+                                                              _model.carouselCurrentIndex2 =
                                                                   index,
                                                         ),
                                                       ),
@@ -6504,34 +6903,6 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
           ),
         );
       },
-    );
-  }
-
-  Widget _dashboardLoadError(BuildContext context, String message) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: FlutterFlowTheme.of(context).bodyMedium,
-              ),
-              const SizedBox(height: 16.0),
-              ElevatedButton(
-                onPressed: () {
-                  safeSetState(() => _model.apiRequestCompleter = null);
-                },
-                child: const Text('Retry'),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
