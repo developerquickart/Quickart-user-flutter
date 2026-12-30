@@ -1417,7 +1417,7 @@ Future facebookEventClass(
         'platform': Platform.isIOS ? 'iOS' : 'Android',
       },
     );
-
+print('📊 Amplitude Event: API Error----?api_name: $varientID, http_status_code: $itemName,  screen_name: $category, user_id: $utmSource,}');
     await amplitude.track(event);
     print('📊 Amplitude Event: API Error');
       } else if (eventType == 'subscriptionBannerClick') {

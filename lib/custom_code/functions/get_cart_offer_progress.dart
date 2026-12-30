@@ -18,15 +18,21 @@ import '/auth/firebase_auth/auth_util.dart';
 double getCartOfferProgress(
   double cartTotal,
   dynamic offerJson,
+  bool isLuckyDraw,
+  double luckyThresholdAmount,
 ) {
-  // print("G1----offerJson--->$offerJson");
-  final maxValue = offerJson is List && offerJson.isNotEmpty
-      ? double.tryParse(
-            offerJson.last["threshold_amount"]?.toString() ?? "0",
-          ) ??
-          0.0
-      : 0.0;
-
+  double maxValue = 0.0;
+  if (isLuckyDraw == true) {
+    maxValue = luckyThresholdAmount;
+  } else {
+    // print("G1----offerJson--->$offerJson");
+    maxValue = offerJson is List && offerJson.isNotEmpty
+        ? double.tryParse(
+              offerJson.last["threshold_amount"]?.toString() ?? "0",
+            ) ??
+            0.0
+        : 0.0;
+  }
   // print("G1----0--->$cartTotal &&& $maxValue");
 
   if (maxValue <= 0 || cartTotal <= 0) {
@@ -39,3 +45,4 @@ double getCartOfferProgress(
 
   return progress;
 }
+

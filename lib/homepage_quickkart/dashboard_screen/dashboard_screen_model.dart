@@ -54,6 +54,8 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   int lastDashboardRefreshKey = 0;
 
   bool isDashboardRefreshing = false;
+    String bannerTypeOffer = 'offer';
+
 
   ///  State fields for stateful widgets in this page.
 

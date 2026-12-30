@@ -26,6 +26,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import 'cart_subscription_screen_model.dart';
 export 'cart_subscription_screen_model.dart';
@@ -568,6 +569,527 @@ class _CartSubscriptionScreenWidgetState
                                                           ),
                                                         ),
                                                       ),
+                                                      if ((getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                              ) !=
+                                                              null) &&
+                                                          (getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.subscription_lucky_img''',
+                                                              ) !=
+                                                              null))
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(
+                                                                      10.0,
+                                                                      10.0,
+                                                                      10.0,
+                                                                      5.0),
+                                                          child: Container(
+                                                            width: MediaQuery
+                                                                        .sizeOf(
+                                                                            context)
+                                                                    .width *
+                                                                1.0,
+                                                            height: 100.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .secondaryBackground,
+                                                            ),
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          8.0),
+                                                              child:
+                                                                  Image.network(
+                                                                getJsonField(
+                                                                  tabBarShowsubcartResponse
+                                                                      .jsonBody,
+                                                                  r'''$.data.subscription_lucky_img''',
+                                                                ).toString(),
+                                                                fit: BoxFit
+                                                                    .fitWidth,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      if ((getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                              ) !=
+                                                              null) &&
+                                                          (false ==
+                                                              getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.is_lucky_eligible''',
+                                                              )))
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(
+                                                                      10.0,
+                                                                      10.0,
+                                                                      10.0,
+                                                                      10.0),
+                                                          child: Container(
+                                                            width: MediaQuery
+                                                                        .sizeOf(
+                                                                            context)
+                                                                    .width *
+                                                                1.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              gradient:
+                                                                  LinearGradient(
+                                                                colors: [
+                                                                  Color(
+                                                                      0xFFFEF7E6),
+                                                                  Color(
+                                                                      0xFFFDF0D3)
+                                                                ],
+                                                                stops: [
+                                                                  0.0,
+                                                                  1.0
+                                                                ],
+                                                                begin:
+                                                                    AlignmentDirectional(
+                                                                        0.0,
+                                                                        -1.0),
+                                                                end:
+                                                                    AlignmentDirectional(
+                                                                        0, 1.0),
+                                                              ),
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          20.0),
+                                                              border:
+                                                                  Border.all(
+                                                                color: Color(
+                                                                    0xFFEFE0A3),
+                                                              ),
+                                                            ),
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                Padding(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .all(
+                                                                              10.0),
+                                                                  child: Row(
+                                                                    mainAxisSize:
+                                                                        MainAxisSize
+                                                                            .max,
+                                                                    children: [
+                                                                      ClipRRect(
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(8.0),
+                                                                        child: Image
+                                                                            .asset(
+                                                                          'assets/images/Gift_box_confetti_final_(2).gif',
+                                                                          width:
+                                                                              70.0,
+                                                                          height:
+                                                                              70.0,
+                                                                          fit: BoxFit
+                                                                              .cover,
+                                                                        ),
+                                                                      ),
+                                                                      Container(
+                                                                        width: valueOrDefault<
+                                                                            double>(
+                                                                          double.parse(MediaQuery.sizeOf(context).width.toString()) -
+                                                                              120,
+                                                                          270.0,
+                                                                        ),
+                                                                        decoration:
+                                                                            BoxDecoration(),
+                                                                        child:
+                                                                            Padding(
+                                                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                                                              10.0,
+                                                                              0.0,
+                                                                              0.0,
+                                                                              0.0),
+                                                                          child:
+                                                                              Column(
+                                                                            mainAxisSize:
+                                                                                MainAxisSize.max,
+                                                                            children: [
+                                                                              Align(
+                                                                                alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                child: Text(
+                                                                                  getJsonField(
+                                                                                    tabBarShowsubcartResponse.jsonBody,
+                                                                                    r'''$.data.header_lucky_message''',
+                                                                                  ).toString(),
+                                                                                  textAlign: TextAlign.start,
+                                                                                  maxLines: 2,
+                                                                                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                        font: GoogleFonts.montserrat(
+                                                                                          fontWeight: FontWeight.w600,
+                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                        ),
+                                                                                        color: FFAppConstants.indigoColor,
+                                                                                        fontSize: 17.0,
+                                                                                        letterSpacing: 0.0,
+                                                                                        fontWeight: FontWeight.w600,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                      ),
+                                                                                ),
+                                                                              ),
+                                                                              Align(
+                                                                                alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                child: Padding(
+                                                                                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                  child: Text(
+                                                                                    getJsonField(
+                                                                                      tabBarShowsubcartResponse.jsonBody,
+                                                                                      r'''$.data.lucky_offer_message''',
+                                                                                    ).toString(),
+                                                                                    textAlign: TextAlign.start,
+                                                                                    maxLines: 4,
+                                                                                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                          font: GoogleFonts.montserrat(
+                                                                                            fontWeight: FontWeight.w600,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                          ),
+                                                                                          color: Color(0xFF2A2924),
+                                                                                          fontSize: 12.0,
+                                                                                          letterSpacing: 0.0,
+                                                                                          fontWeight: FontWeight.w600,
+                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                        ),
+                                                                                  ),
+                                                                                ),
+                                                                              ),
+                                                                            ],
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                                Padding(
+                                                                  padding: EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          10.0,
+                                                                          7.0,
+                                                                          10.0,
+                                                                          5.0),
+                                                                  child:
+                                                                      LinearPercentIndicator(
+                                                                    percent: functions.getCartOfferProgress(
+                                                                        double.tryParse(getJsonField(
+                                                                              tabBarShowsubcartResponse.jsonBody,
+                                                                              r'''$.data.total_price''',
+                                                                            ).toString()) ??
+                                                                            0.0,
+                                                                        FFAppState().emptyJson,
+                                                                        true,
+                                                                        functions.getDoubleValue(getJsonField(
+                                                                          tabBarShowsubcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ).toString())),
+                                                                    lineHeight:
+                                                                        12.0,
+                                                                    animation:
+                                                                        true,
+                                                                    animateFromLastPercent:
+                                                                        true,
+                                                                    progressColor:
+                                                                        Color(
+                                                                            0xFFF5A600),
+                                                                    backgroundColor:
+                                                                        Color(
+                                                                            0xFFE2E2E2),
+                                                                    barRadius: Radius
+                                                                        .circular(
+                                                                            6.0),
+                                                                    padding:
+                                                                        EdgeInsets
+                                                                            .zero,
+                                                                  ),
+                                                                ),
+                                                                Padding(
+                                                                  padding: EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          0.0,
+                                                                          0.0,
+                                                                          0.0,
+                                                                          7.0),
+                                                                  child: Row(
+                                                                    mainAxisSize:
+                                                                        MainAxisSize
+                                                                            .max,
+                                                                    mainAxisAlignment:
+                                                                        (FFMainAxisAlignment.spaceBetween)
+                                                                            .flutterValue,
+                                                                    children: [
+                                                                      Padding(
+                                                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                                                            15.0,
+                                                                            0.0,
+                                                                            0.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            InkWell(
+                                                                          splashColor:
+                                                                              Colors.transparent,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                          hoverColor:
+                                                                              Colors.transparent,
+                                                                          highlightColor:
+                                                                              Colors.transparent,
+                                                                          onTap:
+                                                                              () async {
+                                                                            logFirebaseEvent('CART_SUBSCRIPTION_SCREEN_Text_mil9r6r8_O');
+                                                                            logFirebaseEvent('Text_navigate_to');
+
+                                                                            context.pushNamed(CategoriesScreenWidget.routeName);
+                                                                          },
+                                                                          child:
+                                                                              Text(
+                                                                            'Add more products',
+                                                                            textAlign:
+                                                                                TextAlign.start,
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  font: GoogleFonts.montserrat(
+                                                                                    fontWeight: FontWeight.w600,
+                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                  ),
+                                                                                  color: FFAppConstants.indigoColor,
+                                                                                  fontSize: 12.0,
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FontWeight.w600,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                  decoration: TextDecoration.underline,
+                                                                                ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                      Align(
+                                                                        alignment: AlignmentDirectional(
+                                                                            1.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Padding(
+                                                                          padding: EdgeInsetsDirectional.fromSTEB(
+                                                                              0.0,
+                                                                              5.0,
+                                                                              15.0,
+                                                                              7.0),
+                                                                          child:
+                                                                              Text(
+                                                                            '${FFAppConstants.currancyAED}${getJsonField(
+                                                                              tabBarShowsubcartResponse.jsonBody,
+                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                            ).toString()}',
+                                                                            textAlign:
+                                                                                TextAlign.start,
+                                                                            maxLines:
+                                                                                2,
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  font: GoogleFonts.montserrat(
+                                                                                    fontWeight: FontWeight.w600,
+                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                  ),
+                                                                                  color: FFAppConstants.blackColor0A0A0A,
+                                                                                  fontSize: 10.0,
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FontWeight.w600,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      if ((getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                              ) !=
+                                                              null) &&
+                                                          (false !=
+                                                              getJsonField(
+                                                                tabBarShowsubcartResponse
+                                                                    .jsonBody,
+                                                                r'''$.data.is_lucky_eligible''',
+                                                              )))
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(
+                                                                      10.0,
+                                                                      10.0,
+                                                                      10.0,
+                                                                      10.0),
+                                                          child: Container(
+                                                            width: MediaQuery
+                                                                        .sizeOf(
+                                                                            context)
+                                                                    .width *
+                                                                1.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              gradient:
+                                                                  LinearGradient(
+                                                                colors: [
+                                                                  Color(
+                                                                      0xFFF2FBE7),
+                                                                  Color(
+                                                                      0xFFE0F2C7)
+                                                                ],
+                                                                stops: [
+                                                                  0.0,
+                                                                  1.0
+                                                                ],
+                                                                begin:
+                                                                    AlignmentDirectional(
+                                                                        0.0,
+                                                                        -1.0),
+                                                                end:
+                                                                    AlignmentDirectional(
+                                                                        0, 1.0),
+                                                              ),
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          20.0),
+                                                              border:
+                                                                  Border.all(
+                                                                color: Color(
+                                                                    0xFFD5EBB8),
+                                                              ),
+                                                            ),
+                                                            child: Padding(
+                                                              padding:
+                                                                  EdgeInsets
+                                                                      .all(
+                                                                          10.0),
+                                                              child: Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  ClipRRect(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                            8.0),
+                                                                    child: Image
+                                                                        .asset(
+                                                                      'assets/images/Gemini_Generated_Image.png',
+                                                                      width:
+                                                                          70.0,
+                                                                      height:
+                                                                          70.0,
+                                                                      fit: BoxFit
+                                                                          .cover,
+                                                                    ),
+                                                                  ),
+                                                                  Container(
+                                                                    width: valueOrDefault<
+                                                                        double>(
+                                                                      double.parse(MediaQuery.sizeOf(context)
+                                                                              .width
+                                                                              .toString()) -
+                                                                          120,
+                                                                      270.0,
+                                                                    ),
+                                                                    decoration:
+                                                                        BoxDecoration(),
+                                                                    child:
+                                                                        Padding(
+                                                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                                                          10.0,
+                                                                          0.0,
+                                                                          0.0,
+                                                                          0.0),
+                                                                      child:
+                                                                          Column(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        children: [
+                                                                          Align(
+                                                                            alignment:
+                                                                                AlignmentDirectional(-1.0, 0.0),
+                                                                            child:
+                                                                                Text(
+                                                                              getJsonField(
+                                                                                tabBarShowsubcartResponse.jsonBody,
+                                                                                r'''$.data.header_lucky_message''',
+                                                                              ).toString(),
+                                                                              textAlign: TextAlign.start,
+                                                                              maxLines: 2,
+                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                    font: GoogleFonts.montserrat(
+                                                                                      fontWeight: FontWeight.w600,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                    ),
+                                                                                    color: FFAppConstants.blackColor0A0A0A,
+                                                                                    fontSize: 15.0,
+                                                                                    letterSpacing: 0.0,
+                                                                                    fontWeight: FontWeight.w600,
+                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                  ),
+                                                                            ),
+                                                                          ),
+                                                                          Align(
+                                                                            alignment:
+                                                                                AlignmentDirectional(-1.0, 0.0),
+                                                                            child:
+                                                                                Padding(
+                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                              child: Text(
+                                                                                getJsonField(
+                                                                                  tabBarShowsubcartResponse.jsonBody,
+                                                                                  r'''$.data.lucky_offer_message''',
+                                                                                ).toString(),
+                                                                                textAlign: TextAlign.start,
+                                                                                maxLines: 4,
+                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                      font: GoogleFonts.montserrat(
+                                                                                        fontWeight: FontWeight.w500,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                      ),
+                                                                                      color: Color(0xFF2A2924),
+                                                                                      fontSize: 15.0,
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FontWeight.w500,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                    ),
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
                                                       Column(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
@@ -9131,6 +9653,26 @@ class _CartSubscriptionScreenWidgetState
                                                                                                                             ).toString(),
                                                                                                                             ParamType.String,
                                                                                                                           ),
+                                                                                                                          'isLuckyDrawEnable': serializeParam(
+                                                                                                                            (getJsonField(
+                                                                                                                                      tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                      r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                                    ) !=
+                                                                                                                                    null) &&
+                                                                                                                                (functions.getDoubleValue(functions
+                                                                                                                                        .getDoubleValue(getJsonField(
+                                                                                                                                          tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                          r'''$.data.total_price''',
+                                                                                                                                        ).toString())
+                                                                                                                                        .toString()) >=
+                                                                                                                                    functions.getDoubleValue(functions
+                                                                                                                                        .getDoubleValue(getJsonField(
+                                                                                                                                          tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                                        ).toString())
+                                                                                                                                        .toString())),
+                                                                                                                            ParamType.bool,
+                                                                                                                          ),
                                                                                                                         }.withoutNulls,
                                                                                                                       );
 
@@ -11802,6 +12344,26 @@ class _CartSubscriptionScreenWidgetState
                                                                                                                         r'''$.data.group_id''',
                                                                                                                       ).toString(),
                                                                                                                       ParamType.String,
+                                                                                                                    ),
+                                                                                                                    'isLuckyDrawEnable': serializeParam(
+                                                                                                                      (getJsonField(
+                                                                                                                                tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                              ) !=
+                                                                                                                              null) &&
+                                                                                                                          (functions.getDoubleValue(functions
+                                                                                                                                  .getDoubleValue(getJsonField(
+                                                                                                                                    tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                    r'''$.data.total_price''',
+                                                                                                                                  ).toString())
+                                                                                                                                  .toString()) >=
+                                                                                                                              functions.getDoubleValue(functions
+                                                                                                                                  .getDoubleValue(getJsonField(
+                                                                                                                                    tabBarShowsubcartResponse.jsonBody,
+                                                                                                                                    r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                                  ).toString())
+                                                                                                                                  .toString())),
+                                                                                                                      ParamType.bool,
                                                                                                                     ),
                                                                                                                   }.withoutNulls,
                                                                                                                 );
@@ -14703,6 +15265,12 @@ class _CartSubscriptionScreenWidgetState
                                                                                               logFirebaseEvent('PaymentContainer_update_page_state');
                                                                                               _model.isLoadingIndicator = false;
                                                                                               safeSetState(() {});
+                                                                                              logFirebaseEvent('PaymentContainer_update_app_state');
+                                                                                              FFAppState().screenName = 'subscription';
+                                                                                              safeSetState(() {});
+                                                                                              logFirebaseEvent('PaymentContainer_update_page_state');
+                                                                                              _model.isPaymentDone = true;
+                                                                                              safeSetState(() {});
                                                                                               logFirebaseEvent('PaymentContainer_navigate_to');
 
                                                                                               context.pushNamed(
@@ -14711,19 +15279,33 @@ class _CartSubscriptionScreenWidgetState
                                                                                                   'groupID': serializeParam(
                                                                                                     getJsonField(
                                                                                                       (_model.apiResultSUBC1?.jsonBody ?? ''),
-                                                                                                      r'''$.group_id''',
+                                                                                                      r'''$.data.group_id''',
                                                                                                     ).toString(),
                                                                                                     ParamType.String,
+                                                                                                  ),
+                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                    (getJsonField(
+                                                                                                              tabBarShowsubcartResponse.jsonBody,
+                                                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                                                            ) !=
+                                                                                                            null) &&
+                                                                                                        (functions.getDoubleValue(functions
+                                                                                                                .getDoubleValue(getJsonField(
+                                                                                                                  tabBarShowsubcartResponse.jsonBody,
+                                                                                                                  r'''$.data.total_price''',
+                                                                                                                ).toString())
+                                                                                                                .toString()) >=
+                                                                                                            functions.getDoubleValue(functions
+                                                                                                                .getDoubleValue(getJsonField(
+                                                                                                                  tabBarShowsubcartResponse.jsonBody,
+                                                                                                                  r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                ).toString())
+                                                                                                                .toString())),
+                                                                                                    ParamType.bool,
                                                                                                   ),
                                                                                                 }.withoutNulls,
                                                                                               );
 
-                                                                                              logFirebaseEvent('PaymentContainer_update_app_state');
-                                                                                              FFAppState().screenName = 'subscription';
-                                                                                              safeSetState(() {});
-                                                                                              logFirebaseEvent('PaymentContainer_update_page_state');
-                                                                                              _model.isPaymentDone = true;
-                                                                                              safeSetState(() {});
                                                                                               logFirebaseEvent('PaymentContainer_custom_action');
                                                                                               await actions.facebookEventClass(
                                                                                                 (List<String> var1) {
@@ -17911,7 +18493,7 @@ class _CartSubscriptionScreenWidgetState
                             width: double.infinity,
                             height: FFAppState().selectedDeliveryDate != null &&
                                     FFAppState().selectedDeliveryDate != ''
-                                ? 499.0
+                                ? 497.0
                                 : 400.0,
                             decoration: BoxDecoration(
                               color: Colors.white,

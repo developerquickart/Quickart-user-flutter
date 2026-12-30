@@ -574,6 +574,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               'groupID',
               ParamType.String,
             ),
+            isLuckyDrawEnable: params.getParam(
+              'isLuckyDrawEnable',
+              ParamType.bool,
+            ),
           ),
         ),
         FFRoute(
@@ -609,6 +613,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             groupID: params.getParam(
               'groupID',
               ParamType.String,
+            ),
+            isLuckyDrawEnable: params.getParam(
+              'isLuckyDrawEnable',
+              ParamType.bool,
             ),
           ),
         ),
@@ -1033,11 +1041,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-         FFRoute(
+        FFRoute(
           name: SubscriptionOfferScreenWidget.routeName,
           path: SubscriptionOfferScreenWidget.routePath,
           builder: (context, params) => SubscriptionOfferScreenWidget(
-           
             utmSource: params.getParam(
               'utmSource',
               ParamType.String,
@@ -1064,8 +1071,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-        
-        
+        FFRoute(
+          name: LuckyDrawEntryScreenWidget.routeName,
+          path: LuckyDrawEntryScreenWidget.routePath,
+          builder: (context, params) => LuckyDrawEntryScreenWidget(),
+        )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
 

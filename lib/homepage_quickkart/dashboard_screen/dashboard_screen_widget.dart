@@ -67,7 +67,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
   @override
   void initState() {
     super.initState();
-        FFAppState().addListener(_onAppStateChanged);
+    FFAppState().addListener(_onAppStateChanged);
     _model = createModel(context, () => DashboardScreenModel());
 
     WidgetsBinding.instance.addObserver(this);
@@ -77,10 +77,11 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
- FFAppState().removeListener(_onAppStateChanged);
+    FFAppState().removeListener(_onAppStateChanged);
     super.dispose();
   }
- void _onAppStateChanged() {
+
+  void _onAppStateChanged() {
     final currentKey = FFAppState().dashboardRefreshKey;
 
     if (currentKey == _model.lastDashboardRefreshKey) {
@@ -99,6 +100,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
       _reloadPage();
     });
   }
+
 //Page Load bacome in foreground...G1
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -1875,99 +1877,127 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                 logFirebaseEvent(
                                                                     'DASHBOARD_SCREEN_Image_ie0o2ccf_ON_TAP');
                                                                 if (_model
-                                                                        .bannerTypeRefer ==
+                                                                      .bannerTypeRefer ==
+                                                                  (getJsonField(
+                                                                    imageSliderItem,
+                                                                    r'''$.banner_name''',
+                                                                  )
+                                                                      .toString()
+                                                                      .toLowerCase())) {
+                                                                if (FFAppState()
+                                                                        .usserType !=
+                                                                    'guest') {
+                                                                  logFirebaseEvent(
+                                                                      'Image_share');
+                                                                  await Share
+                                                                      .share(
+                                                                    '${getJsonField(
+                                                                      FFAppState()
+                                                                          .appInfo,
+                                                                      r'''$.referral_message''',
+                                                                    ).toString()}  ${_model.refCodew}',
+                                                                    sharePositionOrigin:
+                                                                        getWidgetBoundingBox(
+                                                                            context),
+                                                                  );
+                                                                  logFirebaseEvent(
+                                                                      'Image_custom_action');
+                                                                  await actions
+                                                                      .facebookEventClass(
+                                                                    _model
+                                                                        .refCodew!,
+                                                                    FFAppState()
+                                                                        .userID,
+                                                                    '0',
+                                                                    0.0,
+                                                                    0,
+                                                                    0.0,
+                                                                    'appShare',
+                                                                    FFAppState()
+                                                                        .emptyJson,
+                                                                    '0',
+                                                                    '0',
+                                                                    '0',
+                                                                    '0',
+                                                                    '0',
+                                                                  );
+                                                                  logFirebaseEvent(
+                                                                      'Image_google_analytics_event');
+                                                                  logFirebaseEvent(
+                                                                    'Share',
+                                                                    parameters: {
+                                                                      'Screen Name':
+                                                                          'Profile',
+                                                                      'Share To':
+                                                                          'Refer a Friend',
+                                                                    },
+                                                                  );
+                                                                } else {
+                                                                  logFirebaseEvent(
+                                                                      'Image_alert_dialog');
+                                                                  await showDialog(
+                                                                    context:
+                                                                        context,
+                                                                    builder:
+                                                                        (dialogContext) {
+                                                                      return Dialog(
+                                                                        elevation:
+                                                                            0,
+                                                                        insetPadding:
+                                                                            EdgeInsets.zero,
+                                                                        backgroundColor:
+                                                                            Colors.transparent,
+                                                                        alignment:
+                                                                            AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
+                                                                        child:
+                                                                            GestureDetector(
+                                                                          onTap:
+                                                                              () {
+                                                                            FocusScope.of(dialogContext).unfocus();
+                                                                            FocusManager.instance.primaryFocus?.unfocus();
+                                                                          },
+                                                                          child:
+                                                                              CustomAlertSignupDailogWidget(
+                                                                            des:
+                                                                                FFAppConstants.guestMsg,
+                                                                            height:
+                                                                                230.0,
+                                                                            title:
+                                                                                ' ',
+                                                                          ),
+                                                                        ),
+                                                                      );
+                                                                    },
+                                                                  );
+                                                                }
+                                                              } else {
+                                                                if (_model
+                                                                        .bannerTypeTrial ==
                                                                     (getJsonField(
                                                                       imageSliderItem,
                                                                       r'''$.banner_name''',
                                                                     )
                                                                         .toString()
                                                                         .toLowerCase())) {
-                                                                  if (FFAppState()
-                                                                          .usserType !=
-                                                                      'guest') {
-                                                                    logFirebaseEvent(
-                                                                        'Image_share');
-                                                                    await Share
-                                                                        .share(
-                                                                      '${getJsonField(
-                                                                        FFAppState()
-                                                                            .appInfo,
-                                                                        r'''$.referral_message''',
-                                                                      ).toString()}  ${_model.refCodew}',
-                                                                      sharePositionOrigin:
-                                                                          getWidgetBoundingBox(
-                                                                              context),
-                                                                    );
-                                                                    logFirebaseEvent(
-                                                                        'Image_custom_action');
-                                                                    await actions
-                                                                        .facebookEventClass(
-                                                                      _model
-                                                                          .refCodew!,
-                                                                      FFAppState()
-                                                                          .userID,
-                                                                      '0',
-                                                                      0.0,
-                                                                      0,
-                                                                      0.0,
-                                                                      'appShare',
-                                                                      FFAppState()
-                                                                          .emptyJson,
-                                                                      '0',
-                                                                      '0',
-                                                                      '0',
-                                                                      '0',
-                                                                      '0',
-                                                                    );
-                                                                    logFirebaseEvent(
-                                                                        'Image_google_analytics_event');
-                                                                    logFirebaseEvent(
-                                                                      'Share',
-                                                                      parameters: {
-                                                                        'Screen Name':
-                                                                            'Profile',
-                                                                        'Share To':
-                                                                            'Refer a Friend',
-                                                                      },
-                                                                    );
-                                                                  } else {
-                                                                    logFirebaseEvent(
-                                                                        'Image_alert_dialog');
-                                                                    await showDialog(
-                                                                      context:
-                                                                          context,
-                                                                      builder:
-                                                                          (dialogContext) {
-                                                                        return Dialog(
-                                                                          elevation:
-                                                                              0,
-                                                                          insetPadding:
-                                                                              EdgeInsets.zero,
-                                                                          backgroundColor:
-                                                                              Colors.transparent,
-                                                                          alignment:
-                                                                              AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
-                                                                          child:
-                                                                              GestureDetector(
-                                                                            onTap:
-                                                                                () {
-                                                                              FocusScope.of(dialogContext).unfocus();
-                                                                              FocusManager.instance.primaryFocus?.unfocus();
-                                                                            },
-                                                                            child:
-                                                                                CustomAlertSignupDailogWidget(
-                                                                              des: FFAppConstants.guestMsg,
-                                                                              height: 230.0,
-                                                                              title: ' ',
-                                                                            ),
-                                                                          ),
-                                                                        );
-                                                                      },
-                                                                    );
-                                                                  }
+                                                                  logFirebaseEvent(
+                                                                      'Image_navigate_to');
+
+                                                                  context.pushNamed(
+                                                                      TrialPackcategoriesWidget
+                                                                          .routeName);
+
+                                                                  logFirebaseEvent(
+                                                                      'Image_google_analytics_event');
+                                                                  logFirebaseEvent(
+                                                                    'TrialPackScreen',
+                                                                    parameters: {
+                                                                      'Screen':
+                                                                          'Trial packScreen',
+                                                                    },
+                                                                  );
                                                                 } else {
                                                                   if (_model
-                                                                          .bannerTypeTrial ==
+                                                                          .bannerTypeOffer ==
                                                                       (getJsonField(
                                                                         imageSliderItem,
                                                                         r'''$.banner_name''',
@@ -1977,18 +2007,31 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                     logFirebaseEvent(
                                                                         'Image_navigate_to');
 
-                                                                    context.pushNamed(
-                                                                        TrialPackcategoriesWidget
-                                                                            .routeName);
-
-                                                                    logFirebaseEvent(
-                                                                        'Image_google_analytics_event');
-                                                                    logFirebaseEvent(
-                                                                      'TrialPackScreen',
-                                                                      parameters: {
-                                                                        'Screen':
-                                                                            'Trial packScreen',
-                                                                      },
+                                                                    context
+                                                                        .pushNamed(
+                                                                      WebViewAppWidget
+                                                                          .routeName,
+                                                                      queryParameters:
+                                                                          {
+                                                                        'webURL':
+                                                                            serializeParam(
+                                                                          getJsonField(
+                                                                            dashboardScreenOneAPIResponse.jsonBody,
+                                                                            r'''$.popup_banner.offer_url''',
+                                                                          ).toString(),
+                                                                          ParamType
+                                                                              .String,
+                                                                        ),
+                                                                        'title':
+                                                                            serializeParam(
+                                                                          getJsonField(
+                                                                            dashboardScreenOneAPIResponse.jsonBody,
+                                                                            r'''$.popup_banner.banner_name''',
+                                                                          ).toString(),
+                                                                          ParamType
+                                                                              .String,
+                                                                        ),
+                                                                      }.withoutNulls,
                                                                     );
                                                                   } else {
                                                                     logFirebaseEvent(
@@ -2055,6 +2098,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                                         'SearchByBannerAnalytics');
                                                                   }
                                                                 }
+                                                              }
                                                               },
                                                               child: ClipRRect(
                                                                 borderRadius:
@@ -5826,204 +5870,204 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                           ),
                           alignment: AlignmentDirectional(0.0, 1.0),
                           child: Align(
-                            alignment: AlignmentDirectional(0.0, 0.0),
+                            alignment: AlignmentDirectional(0.0, 1.0),
                             child: Container(
-                              width: 350.0,
-                              height: 350.0,
+                              width: MediaQuery.sizeOf(context).width * 1.0,
+                              height: 600.0,
                               decoration: BoxDecoration(
-                                color: FFAppConstants.productBgClr,
                                 borderRadius: BorderRadius.circular(20.0),
-                                border: Border.all(
-                                  color: FlutterFlowTheme.of(context).accent1,
-                                  width: 1.0,
-                                ),
                               ),
-                              child: Container(
-                                width: MediaQuery.sizeOf(context).width - 20,
-                                height: 500.0,
-                                child: Stack(
-                                  children: [
-                                    Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        child: Image.asset(
-                                          'assets/images/new_loader.gif',
-                                          width: 50.0,
-                                          height: 50.0,
-                                          fit: BoxFit.cover,
-                                        ),
+                              alignment: AlignmentDirectional(0.0, 1.0),
+                              child: Stack(
+                                children: [
+                                  Align(
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8.0),
+                                      child: Image.asset(
+                                        'assets/images/new_loader.gif',
+                                        width: 50.0,
+                                        height: 50.0,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
-                                    Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Builder(
-                                        builder: (context) => InkWell(
-                                          splashColor: Colors.transparent,
-                                          focusColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          onTap: () async {
-                                            logFirebaseEvent(
-                                                'DASHBOARD_SCREEN_Image_vypich07_ON_TAP');
-                                            logFirebaseEvent(
-                                                'Image_custom_action');
-                                            await actions.facebookEventClass(
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: Builder(
+                                      builder: (context) => InkWell(
+                                        splashColor: Colors.transparent,
+                                        focusColor: Colors.transparent,
+                                        hoverColor: Colors.transparent,
+                                        highlightColor: Colors.transparent,
+                                        onTap: () async {
+                                          logFirebaseEvent(
+                                              'DASHBOARD_SCREEN_Image_vypich07_ON_TAP');
+                                          logFirebaseEvent(
+                                              'Image_custom_action');
+                                          await actions.facebookEventClass(
+                                            getJsonField(
+                                              dashboardScreenOneAPIResponse
+                                                  .jsonBody,
+                                              r'''$.popup_banner.type''',
+                                            ).toString(),
+                                            FFAppState().userID,
+                                            'store',
+                                            0.0,
+                                            0,
+                                            0.0,
+                                            'bannerClick',
+                                            FFAppState().emptyJson,
+                                            'Popup banner',
+                                            '0',
+                                            '0',
+                                            '0',
+                                            '0',
+                                          );
+                                          if (_model.searchType ==
                                               getJsonField(
                                                 dashboardScreenOneAPIResponse
                                                     .jsonBody,
                                                 r'''$.popup_banner.type''',
-                                              ).toString(),
-                                              FFAppState().userID,
-                                              'store',
-                                              0.0,
-                                              0,
-                                              0.0,
-                                              'bannerClick',
-                                              FFAppState().emptyJson,
-                                              'Popup banner',
-                                              '0',
-                                              '0',
-                                              '0',
-                                              '0',
-                                            );
-                                            if (_model.searchType ==
+                                              ).toString()) {
+                                            logFirebaseEvent(
+                                                'Image_navigate_to');
+
+                                            context.pushNamed(
+                                                SearchbyPopupBannerWidget
+                                                    .routeName);
+
+                                            logFirebaseEvent(
+                                                'Image_update_app_state');
+                                            FFAppState().isPopUpShow = false;
+                                            FFAppState().categoryName =
+                                                getJsonField(
+                                              dashboardScreenOneAPIResponse
+                                                  .jsonBody,
+                                              r'''$.popup_banner.banner_name''',
+                                            ).toString();
+                                            FFAppState().catID = getJsonField(
+                                              dashboardScreenOneAPIResponse
+                                                  .jsonBody,
+                                              r'''$.popup_banner.banner_id''',
+                                            ).toString();
+                                            safeSetState(() {});
+                                          } else {
+                                            if (_model.dashboardType ==
                                                 getJsonField(
                                                   dashboardScreenOneAPIResponse
                                                       .jsonBody,
                                                   r'''$.popup_banner.type''',
                                                 ).toString()) {
-                                              logFirebaseEvent(
-                                                  'Image_navigate_to');
-
-                                              context.pushNamed(
-                                                  SearchbyPopupBannerWidget
-                                                      .routeName);
-
-                                              logFirebaseEvent(
-                                                  'Image_update_app_state');
-                                              FFAppState().isPopUpShow = false;
-                                              FFAppState().categoryName =
-                                                  getJsonField(
-                                                dashboardScreenOneAPIResponse
-                                                    .jsonBody,
-                                                r'''$.popup_banner.banner_name''',
-                                              ).toString();
-                                              FFAppState().catID = getJsonField(
-                                                dashboardScreenOneAPIResponse
-                                                    .jsonBody,
-                                                r'''$.popup_banner.banner_id''',
-                                              ).toString();
-                                              safeSetState(() {});
+                                              if (_model.bannerTypeRefer ==
+                                                  (getJsonField(
+                                                    dashboardScreenOneAPIResponse
+                                                        .jsonBody,
+                                                    r'''$.popup_banner.banner_name''',
+                                                  ).toString().toLowerCase())) {
+                                                if (FFAppState().usserType !=
+                                                    'guest') {
+                                                  logFirebaseEvent(
+                                                      'Image_share');
+                                                  await Share.share(
+                                                    '${getJsonField(
+                                                      FFAppState().appInfo,
+                                                      r'''$.referral_message''',
+                                                    ).toString()}  ${_model.refCodew}',
+                                                    sharePositionOrigin:
+                                                        getWidgetBoundingBox(
+                                                            context),
+                                                  );
+                                                  logFirebaseEvent(
+                                                      'Image_custom_action');
+                                                  await actions
+                                                      .facebookEventClass(
+                                                    _model.refCodew!,
+                                                    FFAppState().userID,
+                                                    '0',
+                                                    0.0,
+                                                    0,
+                                                    0.0,
+                                                    'appShare',
+                                                    FFAppState().emptyJson,
+                                                    '0',
+                                                    '0',
+                                                    '0',
+                                                    '0',
+                                                    '0',
+                                                  );
+                                                  logFirebaseEvent(
+                                                      'Image_google_analytics_event');
+                                                  logFirebaseEvent(
+                                                    'Share',
+                                                    parameters: {
+                                                      'Screen Name': 'Profile',
+                                                      'Share To':
+                                                          'Refer a Friend',
+                                                    },
+                                                  );
+                                                } else {
+                                                  logFirebaseEvent(
+                                                      'Image_alert_dialog');
+                                                  await showDialog(
+                                                    context: context,
+                                                    builder: (dialogContext) {
+                                                      return Dialog(
+                                                        elevation: 0,
+                                                        insetPadding:
+                                                            EdgeInsets.zero,
+                                                        backgroundColor:
+                                                            Colors.transparent,
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                    0.0, 0.0)
+                                                                .resolve(
+                                                                    Directionality.of(
+                                                                        context)),
+                                                        child: GestureDetector(
+                                                          onTap: () {
+                                                            FocusScope.of(
+                                                                    dialogContext)
+                                                                .unfocus();
+                                                            FocusManager
+                                                                .instance
+                                                                .primaryFocus
+                                                                ?.unfocus();
+                                                          },
+                                                          child:
+                                                              CustomAlertSignupDailogWidget(
+                                                            des: FFAppConstants
+                                                                .guestMsg,
+                                                            height: 230.0,
+                                                            title: ' ',
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+                                                }
+                                              } else {
+                                                logFirebaseEvent(
+                                                    'Image_update_app_state');
+                                                FFAppState().isPopUpShow =
+                                                    false;
+                                                safeSetState(() {});
+                                              }
                                             } else {
-                                              if (_model.dashboardType ==
+                                              if (_model.trialType ==
                                                   getJsonField(
                                                     dashboardScreenOneAPIResponse
                                                         .jsonBody,
                                                     r'''$.popup_banner.type''',
                                                   ).toString()) {
-                                                if (_model.bannerTypeRefer ==
-                                                    (getJsonField(
-                                                      dashboardScreenOneAPIResponse
-                                                          .jsonBody,
-                                                      r'''$.popup_banner.banner_name''',
-                                                    )
-                                                        .toString()
-                                                        .toLowerCase())) {
-                                                  if (FFAppState().usserType !=
-                                                      'guest') {
-                                                    logFirebaseEvent(
-                                                        'Image_share');
-                                                    await Share.share(
-                                                      '${getJsonField(
-                                                        FFAppState().appInfo,
-                                                        r'''$.referral_message''',
-                                                      ).toString()}  ${_model.refCodew}',
-                                                      sharePositionOrigin:
-                                                          getWidgetBoundingBox(
-                                                              context),
-                                                    );
-                                                    logFirebaseEvent(
-                                                        'Image_custom_action');
-                                                    await actions
-                                                        .facebookEventClass(
-                                                      _model.refCodew!,
-                                                      FFAppState().userID,
-                                                      '0',
-                                                      0.0,
-                                                      0,
-                                                      0.0,
-                                                      'appShare',
-                                                      FFAppState().emptyJson,
-                                                      '0',
-                                                      '0',
-                                                      '0',
-                                                      '0',
-                                                      '0',
-                                                    );
-                                                    logFirebaseEvent(
-                                                        'Image_google_analytics_event');
-                                                    logFirebaseEvent(
-                                                      'Share',
-                                                      parameters: {
-                                                        'Screen Name':
-                                                            'Profile',
-                                                        'Share To':
-                                                            'Refer a Friend',
-                                                      },
-                                                    );
-                                                  } else {
-                                                    logFirebaseEvent(
-                                                        'Image_alert_dialog');
-                                                    await showDialog(
-                                                      context: context,
-                                                      builder: (dialogContext) {
-                                                        return Dialog(
-                                                          elevation: 0,
-                                                          insetPadding:
-                                                              EdgeInsets.zero,
-                                                          backgroundColor:
-                                                              Colors
-                                                                  .transparent,
-                                                          alignment: AlignmentDirectional(
-                                                                  0.0, 0.0)
-                                                              .resolve(
-                                                                  Directionality.of(
-                                                                      context)),
-                                                          child:
-                                                              GestureDetector(
-                                                            onTap: () {
-                                                              FocusScope.of(
-                                                                      dialogContext)
-                                                                  .unfocus();
-                                                              FocusManager
-                                                                  .instance
-                                                                  .primaryFocus
-                                                                  ?.unfocus();
-                                                            },
-                                                            child:
-                                                                CustomAlertSignupDailogWidget(
-                                                              des:
-                                                                  FFAppConstants
-                                                                      .guestMsg,
-                                                              height: 230.0,
-                                                              title: ' ',
-                                                            ),
-                                                          ),
-                                                        );
-                                                      },
-                                                    );
-                                                  }
-                                                } else {
-                                                  logFirebaseEvent(
-                                                      'Image_update_app_state');
-                                                  FFAppState().isPopUpShow =
-                                                      false;
-                                                  safeSetState(() {});
-                                                }
+                                                logFirebaseEvent(
+                                                    'Image_navigate_to');
+
+                                                context.pushNamed(
+                                                    TrialPackcategoriesWidget
+                                                        .routeName);
                                               } else {
-                                                if (_model.trialType ==
+                                                if (_model.offersType ==
                                                     getJsonField(
                                                       dashboardScreenOneAPIResponse
                                                           .jsonBody,
@@ -6033,55 +6077,52 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                       'Image_navigate_to');
 
                                                   context.pushNamed(
-                                                      TrialPackcategoriesWidget
-                                                          .routeName);
-                                                } else {
-                                                  if (_model.offersType ==
-                                                      getJsonField(
-                                                        dashboardScreenOneAPIResponse
-                                                            .jsonBody,
-                                                        r'''$.popup_banner.type''',
-                                                      ).toString()) {
-                                                    logFirebaseEvent(
-                                                        'Image_navigate_to');
-
-                                                    context.pushNamed(
-                                                      WebViewAppWidget
-                                                          .routeName,
-                                                      queryParameters: {
-                                                        'webURL':
-                                                            serializeParam(
-                                                          getJsonField(
-                                                            dashboardScreenOneAPIResponse
-                                                                .jsonBody,
-                                                            r'''$.popup_banner.offer_url''',
-                                                          ).toString(),
-                                                          ParamType.String,
-                                                        ),
-                                                        'title': serializeParam(
-                                                          getJsonField(
-                                                            dashboardScreenOneAPIResponse
-                                                                .jsonBody,
-                                                            r'''$.popup_banner.banner_name''',
-                                                          ).toString(),
-                                                          ParamType.String,
-                                                        ),
-                                                      }.withoutNulls,
-                                                    );
-                                                  }
+                                                    WebViewAppWidget.routeName,
+                                                    queryParameters: {
+                                                      'webURL': serializeParam(
+                                                        getJsonField(
+                                                          dashboardScreenOneAPIResponse
+                                                              .jsonBody,
+                                                          r'''$.popup_banner.offer_url''',
+                                                        ).toString(),
+                                                        ParamType.String,
+                                                      ),
+                                                      'title': serializeParam(
+                                                        getJsonField(
+                                                          dashboardScreenOneAPIResponse
+                                                              .jsonBody,
+                                                          r'''$.popup_banner.banner_name''',
+                                                        ).toString(),
+                                                        ParamType.String,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
                                                 }
                                               }
                                             }
-                                          },
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(20.0),
-                                            child: Image.network(
-                                              getJsonField(
-                                                dashboardScreenOneAPIResponse
-                                                    .jsonBody,
-                                                r'''$.popup_banner.banner_image''',
-                                              ).toString(),
+                                          }
+                                        },
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
+                                          child: Image.network(
+                                            getJsonField(
+                                              dashboardScreenOneAPIResponse
+                                                  .jsonBody,
+                                              r'''$.popup_banner.banner_image''',
+                                            ).toString(),
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width *
+                                                1.0,
+                                            height: MediaQuery.sizeOf(context)
+                                                    .height *
+                                                1.0,
+                                            fit: BoxFit.contain,
+                                            alignment: Alignment(0.0, 1.0),
+                                            errorBuilder:
+                                                (context, error, stackTrace) =>
+                                                    Image.asset(
+                                              'assets/images/error_image.png',
                                               width: MediaQuery.sizeOf(context)
                                                       .width *
                                                   1.0,
@@ -6089,81 +6130,64 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget>
                                                       .height *
                                                   1.0,
                                               fit: BoxFit.contain,
-                                              errorBuilder: (context, error,
-                                                      stackTrace) =>
-                                                  Image.asset(
-                                                'assets/images/error_image.png',
-                                                width:
-                                                    MediaQuery.sizeOf(context)
-                                                            .width *
-                                                        1.0,
-                                                height:
-                                                    MediaQuery.sizeOf(context)
-                                                            .height *
-                                                        1.0,
-                                                fit: BoxFit.contain,
-                                              ),
+                                              alignment: Alignment(0.0, 1.0),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                    Align(
-                                      alignment:
-                                          AlignmentDirectional(1.0, -1.0),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 5.0, 10.0, 0.0),
-                                        child: InkWell(
-                                          splashColor: Colors.transparent,
-                                          focusColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          onTap: () async {
-                                            logFirebaseEvent(
-                                                'DASHBOARD_SCREEN_Container_n1unrex2_ON_T');
-                                            logFirebaseEvent(
-                                                'Container_update_app_state');
-                                            FFAppState().isPopUpShow = false;
-                                            safeSetState(() {});
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(1.0, -1.0),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 5.0, 10.0, 0.0),
+                                      child: InkWell(
+                                        splashColor: Colors.transparent,
+                                        focusColor: Colors.transparent,
+                                        hoverColor: Colors.transparent,
+                                        highlightColor: Colors.transparent,
+                                        onTap: () async {
+                                          logFirebaseEvent(
+                                              'DASHBOARD_SCREEN_Container_n1unrex2_ON_T');
+                                          logFirebaseEvent(
+                                              'Container_update_app_state');
+                                          FFAppState().isPopUpShow = false;
+                                          safeSetState(() {});
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryBackground,
+                                            borderRadius:
+                                                BorderRadius.circular(24.0),
+                                          ),
+                                          child: InkWell(
+                                            splashColor: Colors.transparent,
+                                            focusColor: Colors.transparent,
+                                            hoverColor: Colors.transparent,
+                                            highlightColor: Colors.transparent,
+                                            onTap: () async {
+                                              logFirebaseEvent(
+                                                  'DASHBOARD_SCREEN_Icon_9q6j3npy_ON_TAP');
+                                              logFirebaseEvent(
+                                                  'Icon_update_app_state');
+                                              FFAppState().isPopUpShow = false;
+                                              safeSetState(() {});
+                                            },
+                                            child: Icon(
+                                              Icons.close,
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
-                                              borderRadius:
-                                                  BorderRadius.circular(24.0),
-                                            ),
-                                            child: InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                logFirebaseEvent(
-                                                    'DASHBOARD_SCREEN_Icon_9q6j3npy_ON_TAP');
-                                                logFirebaseEvent(
-                                                    'Icon_update_app_state');
-                                                FFAppState().isPopUpShow =
-                                                    false;
-                                                safeSetState(() {});
-                                              },
-                                              child: Icon(
-                                                Icons.close,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                size: 24.0,
-                                              ),
+                                                      .primaryText,
+                                              size: 24.0,
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

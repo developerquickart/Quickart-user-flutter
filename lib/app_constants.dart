@@ -102,8 +102,8 @@ abstract class FFAppConstants {
   static const String errorMessage = 'c';
   static const String forcefullyUpdate = '0';
   static const String appVersion = '1.0.20';
-  static const String appVersioniOS = '3.8';
-  static const String appVersionAndroid = '3.8';
+  static const String appVersioniOS = '3.9';
+  static const String appVersionAndroid = '3.9';
   static const Color textFieldBorderColor = Color(4292927712);
   static const String isOrderConfirmed = 'Confirmed';
   static const String productNotFound =

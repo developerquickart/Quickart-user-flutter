@@ -18,13 +18,14 @@ const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 /// Start Quickart Group Code
 
 class QuickartGroup {
-  
   // static String getBaseUrl() => 'https://web-production-31cac.up.railway.app/testnodejsapp/';
 static String getBaseUrl() => 'https://zoneapi.quickart.ae/testnodejsapp/';
 // static String getBaseUrl() => 'http://zone-api-env.eba-ubjqnjdd.ap-south-1.elasticbeanstalk.com/testnodejsapp/';
-
-// static String getBaseUrl() => 'https://ckxrmeapgvkllpxjgheg.supabase.co/';
-//  static String getBaseUrl() => 'https://joxuekpahnwqfhpwpyky.supabase.co/';
+  // static String getBaseUrl() =>  'https://inventoryappapicopy-production.up.railway.app/testnodejsapp/';
+  
+// static String getBaseUrl() => 'https://joxuekpahnwqfhpwpyky.supabase.co/';
+//  static String getBaseUrl() => 'https://ckxrmeapgvkllpxjgheg.supabase.co/';
+//  static String getBaseUrl() => 'https://fipunwrfngwnoaersvlb.supabase.co/';
 
   static Map<String, String> headers = {};
   static LoginCall loginCall = LoginCall();
@@ -164,6 +165,8 @@ static String getBaseUrl() => 'https://zoneapi.quickart.ae/testnodejsapp/';
   static GustResentOTPCall gustResentOTPCall = GustResentOTPCall();
   static FreedeliveryproductsCall freedeliveryproductsCall =
       FreedeliveryproductsCall();
+    static GenerateluckyidCall generateluckyidCall = GenerateluckyidCall();
+  static ListluckyidsCall listluckyidsCall = ListluckyidsCall();
 }
 
 class LoginCall {
@@ -358,7 +361,9 @@ class OneAPICall {
   "platform": ${platform == null ? 'null' : '"${platform}"'},
   "zone_id": ${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
-// print('OneAPI Request Body: $ffApiRequestBody'); // Debug print for request body
+    // print(
+    //     'OneAPI Request Body: $ffApiRequestBody'); // Debug print for request body
+    // print('OneAPI URL: ${baseUrl}api/oneapi'); // Debug print for API URL
     return ApiManager.instance.makeApiCall(
       callName: 'oneAPI',
       apiUrl: '${baseUrl}api/oneapi',
@@ -472,6 +477,8 @@ class CateeCall {
   "lat": ${lat == null ? 'null' : '"${lat}"'},
   "lng": ${lng == null ? 'null' : '"${lng}"'}
 }''';
+print(ffApiRequestBody);
+print( '${baseUrl}api/catee');
     return ApiManager.instance.makeApiCall(
       callName: 'Catee',
       apiUrl: '${baseUrl}api/catee',
@@ -813,7 +820,6 @@ class TopsellingCall {
       ) as List?;
 }
 
-
 class FreedeliveryproductsCall {
   Future<ApiCallResponse> call({
     String? userid = '',
@@ -866,6 +872,7 @@ class FreedeliveryproductsCall {
         r'''$.status''',
       ));
 }
+
 class RecentsellingCall {
   Future<ApiCallResponse> call({
     String? userid = '',
@@ -1215,7 +1222,7 @@ class SearchbystoreproductCall {
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'searchbystoreproduct',
-     apiUrl:
+      apiUrl:
           'https://ckxrmeapgvkllpxjgheg.supabase.co/functions/v1/product-search',
       callType: ApiCallType.POST,
       headers: {},
@@ -1461,6 +1468,8 @@ class AppinfoCall {
   "actual_device_id": ${deviceid == null ? 'null' : '"${deviceid}"'},
   "store_id": ${stroreid == null ? 'null' : '"${stroreid}"'}
 }''';
+    // print('App Info Request Body: $ffApiRequestBody'); // Debug print
+    // print('App Info API URL: ${baseUrl}api/app_info'); // Debug print
     return ApiManager.instance.makeApiCall(
       callName: 'appinfo',
       apiUrl: '${baseUrl}api/app_info',
@@ -1539,7 +1548,7 @@ class AddToCartCall {
       alwaysAllowBody: false,
     );
   }
-  
+
   String? message(dynamic response) => castToType<String>(getJsonField(
         response,
         r'''$.message''',
@@ -2131,6 +2140,7 @@ class TotaldeliveriesCall {
         r'''$.date_threshold''',
       ));
 }
+
 class TimeslotCall {
   Future<ApiCallResponse> call({
     String? storeID = '',
@@ -5811,6 +5821,100 @@ class GustResentOTPCall {
         r'''$.code''',
       ));
 }
+class GenerateluckyidCall {
+  Future<ApiCallResponse> call({
+    String? userID = '',
+    String? groupID = '',
+  }) async {
+    final baseUrl = QuickartGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "user_id": ${userID == null ? 'null' : '"${escapeStringForJson(userID)}"'},
+  "group_id": ${groupID == null ? 'null' : '"${escapeStringForJson(groupID)}"'}
+}''';
+print("GenerateluckyidCall request body: $ffApiRequestBody"); // Debug print
+print("${baseUrl}api/generate_lucky_id");
+    return ApiManager.instance.makeApiCall(
+      callName: 'generateluckyid',
+      apiUrl: '${baseUrl}api/generate_lucky_id',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  String? status(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.status''',
+      ));
+  String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+  dynamic? data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+      );
+  String? luckyID(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.data.lucky_id''',
+      ));
+  String? luckyMessage(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.data.lucky_confirmation_message''',
+      ));
+}
+
+class ListluckyidsCall {
+  Future<ApiCallResponse> call({
+    String? userID = '',
+  }) async {
+    final baseUrl = QuickartGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "user_id": ${userID == null ? 'null' : '"${escapeStringForJson(userID)}"'}
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'listluckyids',
+      apiUrl: '${baseUrl}api/list_lucky_ids',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  String? status(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.status''',
+      ));
+  String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+  dynamic? data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+      );
+}
+
 
 /// End Quickart Group Code
 
@@ -5838,6 +5942,9 @@ class GetZoneIDCall {
   "user_id": ${userid == null ? 'null' : '"${escapeStringForJson(userid)}"'},
   "address_id": ${addressID == null ? 'null' : '"${escapeStringForJson(addressID)}"'}
 }''';
+    print("GetZoneIDCall request body: $ffApiRequestBody"); // Debug print
+    print(
+        "GetZoneIDCall request URL: ${baseUrl}functions/v1/resolve-zone-live-new"); // Debug print
     return ApiManager.instance.makeApiCall(
       callName: 'getZoneID',
       apiUrl: '${baseUrl}functions/v1/resolve-zone-live-new',

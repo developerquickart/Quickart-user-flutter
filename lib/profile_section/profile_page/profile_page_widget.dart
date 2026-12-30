@@ -163,11 +163,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
             FocusScope.of(context).unfocus();
             FocusManager.instance.primaryFocus?.unfocus();
           },
-          child: PopScope(
-            canPop: false,
-            child: SafeArea(
-              top: false,
-              bottom: Platform.isAndroid ? true : false,
+          child: SafeArea(
+            top: false,
+            bottom: Platform.isAndroid ? true : false,
+            child: PopScope(
+              canPop: false,
               child: Scaffold(
                 key: scaffoldKey,
                 resizeToAvoidBottomInset: false,
@@ -2296,7 +2296,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                           width:
                                               MediaQuery.sizeOf(context).width *
                                                   1.0,
-                                          height: 142.0,
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                           ),
@@ -2560,6 +2559,121 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                     onTap: () async {
                                                       logFirebaseEvent(
                                                           'PROFILE_PAGE_PAGE_Row_4n3jfkgm_ON_TAP');
+                                                      logFirebaseEvent(
+                                                          'Row_navigate_to');
+
+                                                      context.pushNamed(
+                                                          LuckyDrawEntryScreenWidget
+                                                              .routeName);
+
+                                                      logFirebaseEvent(
+                                                          'Row_google_analytics_event');
+                                                      logFirebaseEvent(
+                                                        'Navigation',
+                                                        parameters: {
+                                                          'Screen Name':
+                                                              'Profile',
+                                                          'Navigate To':
+                                                              'MyluckyDraw',
+                                                        },
+                                                      );
+                                                    },
+                                                    child: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          'My Lucky Draw Entries',
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FFAppConstants
+                                                                    .blackColor666666,
+                                                                fontSize: 13.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
+                                                        FlutterFlowIconButton(
+                                                          borderColor: Colors
+                                                              .transparent,
+                                                          borderRadius: 20.0,
+                                                          borderWidth: 1.0,
+                                                          buttonSize: 28.0,
+                                                          icon: Icon(
+                                                            Icons
+                                                                .arrow_forward_ios,
+                                                            color: FFAppConstants
+                                                                .blackColor0A0A0A,
+                                                            size: 16.0,
+                                                          ),
+                                                          onPressed: () {
+                                                            print(
+                                                                'IconButton pressed ...');
+                                                          },
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              if (FFAppState().usserType !=
+                                                  'guest')
+                                                Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          20.0, 5.0, 20.0, 5.0),
+                                                  child: Container(
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width *
+                                                        1.0,
+                                                    height: 0.3,
+                                                    decoration: BoxDecoration(
+                                                      color: Color(0xFFE0E0E0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              Container(
+                                                height: 40.0,
+                                                decoration: BoxDecoration(),
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          20.0, 0.0, 20.0, 0.0),
+                                                  child: InkWell(
+                                                    splashColor:
+                                                        Colors.transparent,
+                                                    focusColor:
+                                                        Colors.transparent,
+                                                    hoverColor:
+                                                        Colors.transparent,
+                                                    highlightColor:
+                                                        Colors.transparent,
+                                                    onTap: () async {
+                                                      logFirebaseEvent(
+                                                          'PROFILE_PAGE_PAGE_Row_7bjgqmdz_ON_TAP');
                                                       logFirebaseEvent(
                                                           'Row_navigate_to');
 

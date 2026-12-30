@@ -742,6 +742,435 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               ),
                                                             ),
                                                           ),
+                                                          Container(
+                                                            decoration:
+                                                                BoxDecoration(),
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (false !=
+                                                                        getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.is_lucky_eligible''',
+                                                                        )))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        gradient:
+                                                                            LinearGradient(
+                                                                          colors: [
+                                                                            Color(0xFFF2FBE7),
+                                                                            Color(0xFFE0F2C7)
+                                                                          ],
+                                                                          stops: [
+                                                                            0.0,
+                                                                            1.0
+                                                                          ],
+                                                                          begin: AlignmentDirectional(
+                                                                              0.0,
+                                                                              -1.0),
+                                                                          end: AlignmentDirectional(
+                                                                              0,
+                                                                              1.0),
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(20.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFD5EBB8),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding:
+                                                                            EdgeInsets.all(10.0),
+                                                                        child:
+                                                                            Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            ClipRRect(
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                              child: Image.asset(
+                                                                                'assets/images/Gemini_Generated_Image.png',
+                                                                                width: 70.0,
+                                                                                height: 70.0,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
+                                                                            ),
+                                                                            Container(
+                                                                              width: valueOrDefault<double>(
+                                                                                double.parse(MediaQuery.sizeOf(context).width.toString()) - 120,
+                                                                                270.0,
+                                                                              ),
+                                                                              decoration: BoxDecoration(),
+                                                                              child: Padding(
+                                                                                padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                child: Column(
+                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                  children: [
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Text(
+                                                                                        getJsonField(
+                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                          r'''$.data.header_lucky_message''',
+                                                                                        ).toString(),
+                                                                                        textAlign: TextAlign.start,
+                                                                                        maxLines: 2,
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              font: GoogleFonts.montserrat(
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                              color: FFAppConstants.blackColor0A0A0A,
+                                                                                              fontSize: 15.0,
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_offer_message''',
+                                                                                          ).toString(),
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 4,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: Color(0xFF2A2924),
+                                                                                                fontSize: 15.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w500,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (false ==
+                                                                        getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.is_lucky_eligible''',
+                                                                        )))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        gradient:
+                                                                            LinearGradient(
+                                                                          colors: [
+                                                                            Color(0xFFFCF5D0),
+                                                                            Color(0xFFF5E59E)
+                                                                          ],
+                                                                          stops: [
+                                                                            0.0,
+                                                                            1.0
+                                                                          ],
+                                                                          begin: AlignmentDirectional(
+                                                                              0.0,
+                                                                              -1.0),
+                                                                          end: AlignmentDirectional(
+                                                                              0,
+                                                                              1.0),
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(20.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFEFE0A3),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding:
+                                                                            EdgeInsets.all(10.0),
+                                                                        child:
+                                                                            Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            ClipRRect(
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                              child: Image.asset(
+                                                                                'assets/images/Gift_box_confetti_final_(2).gif',
+                                                                                width: 70.0,
+                                                                                height: 70.0,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
+                                                                            ),
+                                                                            Container(
+                                                                              width: valueOrDefault<double>(
+                                                                                double.parse(MediaQuery.sizeOf(context).width.toString()) - 120,
+                                                                                270.0,
+                                                                              ),
+                                                                              decoration: BoxDecoration(),
+                                                                              child: Padding(
+                                                                                padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                child: Column(
+                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                  children: [
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Text(
+                                                                                        getJsonField(
+                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                          r'''$.data.header_lucky_message''',
+                                                                                        ).toString(),
+                                                                                        textAlign: TextAlign.start,
+                                                                                        maxLines: 2,
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              font: GoogleFonts.montserrat(
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                              color: FFAppConstants.blackColor0A0A0A,
+                                                                                              fontSize: 15.0,
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_offer_message''',
+                                                                                          ).toString(),
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 4,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: Color(0xFF2A2924),
+                                                                                                fontSize: 15.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w500,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (false ==
+                                                                        getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.is_lucky_eligible''',
+                                                                        )))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            0.0,
+                                                                            10.0,
+                                                                            15.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF8F1CD),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(15.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFEFE0A3),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Column(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        mainAxisAlignment:
+                                                                            (FFMainAxisAlignment.center).flutterValue,
+                                                                        children: [
+                                                                          Padding(
+                                                                            padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                10.0,
+                                                                                7.0,
+                                                                                10.0,
+                                                                                5.0),
+                                                                            child:
+                                                                                LinearPercentIndicator(
+                                                                              percent: functions.getCartOfferProgress(
+                                                                                  double.tryParse(getJsonField(
+                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                        r'''$.data.lucky_total_price''',
+                                                                                      ).toString()) ??
+                                                                                      0.0,
+                                                                                  FFAppState().emptyJson,
+                                                                                  true,
+                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                    r'''$.data.lucky_max_cart_threshold''',
+                                                                                  ).toString())),
+                                                                              lineHeight: 12.0,
+                                                                              animation: true,
+                                                                              animateFromLastPercent: true,
+                                                                              progressColor: Color(0xFFF5A600),
+                                                                              backgroundColor: Color(0xFFE2E2E2),
+                                                                              barRadius: Radius.circular(6.0),
+                                                                              padding: EdgeInsets.zero,
+                                                                            ),
+                                                                          ),
+                                                                          Padding(
+                                                                            padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0,
+                                                                                5.0),
+                                                                            child:
+                                                                                Row(
+                                                                              mainAxisSize: MainAxisSize.max,
+                                                                              mainAxisAlignment: (FFMainAxisAlignment.spaceBetween).flutterValue,
+                                                                              children: [
+                                                                                Padding(
+                                                                                  padding: EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
+                                                                                  child: InkWell(
+                                                                                    splashColor: Colors.transparent,
+                                                                                    focusColor: Colors.transparent,
+                                                                                    hoverColor: Colors.transparent,
+                                                                                    highlightColor: Colors.transparent,
+                                                                                    onTap: () async {
+                                                                                      logFirebaseEvent('DAILY_CART_SCREEN_Text_2ym5lcc5_ON_TAP');
+                                                                                      logFirebaseEvent('Text_navigate_to');
+
+                                                                                      context.pushNamed(CategoriesScreenWidget.routeName);
+                                                                                    },
+                                                                                    child: Text(
+                                                                                      'Add more products',
+                                                                                      textAlign: TextAlign.start,
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            font: GoogleFonts.montserrat(
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                            color: FFAppConstants.indigoColor,
+                                                                                            fontSize: 12.0,
+                                                                                            letterSpacing: 0.0,
+                                                                                            fontWeight: FontWeight.w600,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            decoration: TextDecoration.underline,
+                                                                                          ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(1.0, 0.0),
+                                                                                  child: Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 15.0, 7.0),
+                                                                                    child: Text(
+                                                                                      '${FFAppConstants.currancyAED}${getJsonField(
+                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                      ).toString()}',
+                                                                                      textAlign: TextAlign.start,
+                                                                                      maxLines: 2,
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            font: GoogleFonts.montserrat(
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                            color: FFAppConstants.blackColor0A0A0A,
+                                                                                            fontSize: 10.0,
+                                                                                            letterSpacing: 0.0,
+                                                                                            fontWeight: FontWeight.w600,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                          ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                              ],
+                                                            ),
+                                                          ),
                                                           Column(
                                                             mainAxisSize:
                                                                 MainAxisSize
@@ -1963,114 +2392,48 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                                                                       children: [
-                                                                                                        Row(
-                                                                                                          mainAxisSize: MainAxisSize.max,
-                                                                                                          mainAxisAlignment: MainAxisAlignment.end,
-                                                                                                          children: [
-                                                                                                            Padding(
-                                                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 2.0, 0.0, 0.0),
-                                                                                                              child: RichText(
-                                                                                                                textScaler: MediaQuery.of(context).textScaler,
-                                                                                                                text: TextSpan(
-                                                                                                                  children: [
-                                                                                                                    TextSpan(
-                                                                                                                      text: FFAppConstants.currancyAED,
-                                                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                                            font: GoogleFonts.montserrat(
-                                                                                                                              fontWeight: FontWeight.w600,
-                                                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                            ),
-                                                                                                                            color: FFAppConstants.blackColor0A0A0A,
-                                                                                                                            fontSize: 13.0,
-                                                                                                                            letterSpacing: 0.0,
-                                                                                                                            fontWeight: FontWeight.w600,
-                                                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                          ),
-                                                                                                                    ),
-                                                                                                                    TextSpan(
-                                                                                                                      text: functions.setDecimalValue(getJsonField(
-                                                                                                                        productModelItem,
-                                                                                                                        r'''$.price''',
-                                                                                                                      ).toString())!,
-                                                                                                                      style: GoogleFonts.montserrat(
-                                                                                                                        color: FFAppConstants.blackColor0A0A0A,
-                                                                                                                        fontWeight: FontWeight.w600,
-                                                                                                                        fontSize: 13.0,
-                                                                                                                      ),
-                                                                                                                    )
-                                                                                                                  ],
-                                                                                                                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                                        font: GoogleFonts.montserrat(
-                                                                                                                          fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                        ),
-                                                                                                                        letterSpacing: 0.0,
-                                                                                                                        fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                      ),
-                                                                                                                ),
-                                                                                                              ),
-                                                                                                            ),
-                                                                                                            Padding(
-                                                                                                              padding: EdgeInsetsDirectional.fromSTEB(3.0, 0.0, 0.0, 0.0),
-                                                                                                              child: Builder(
-                                                                                                                builder: (context) {
-                                                                                                                  if (functions.setDecimalValue(getJsonField(
-                                                                                                                        productModelItem,
-                                                                                                                        r'''$.price''',
-                                                                                                                      ).toString()) !=
-                                                                                                                      functions.setDecimalValue(getJsonField(
-                                                                                                                        productModelItem,
-                                                                                                                        r'''$.mrp''',
-                                                                                                                      ).toString())) {
-                                                                                                                    return RichText(
-                                                                                                                      textScaler: MediaQuery.of(context).textScaler,
-                                                                                                                      text: TextSpan(
-                                                                                                                        children: [
-                                                                                                                          TextSpan(
-                                                                                                                            text: FFAppConstants.currancyAED,
-                                                                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                                                  font: GoogleFonts.montserrat(
-                                                                                                                                    fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                                  ),
-                                                                                                                                  color: FFAppConstants.lightBlack7a7a7a,
-                                                                                                                                  fontSize: 10.0,
-                                                                                                                                  letterSpacing: 0.0,
-                                                                                                                                  fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                        Container(
+                                                                                                          width: 140.0,
+                                                                                                          decoration: BoxDecoration(),
+                                                                                                          child: Row(
+                                                                                                            mainAxisSize: MainAxisSize.max,
+                                                                                                            mainAxisAlignment: MainAxisAlignment.end,
+                                                                                                            children: [
+                                                                                                              Flexible(
+                                                                                                                child: Padding(
+                                                                                                                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 2.0, 0.0, 0.0),
+                                                                                                                  child: RichText(
+                                                                                                                    textScaler: MediaQuery.of(context).textScaler,
+                                                                                                                    text: TextSpan(
+                                                                                                                      children: [
+                                                                                                                        TextSpan(
+                                                                                                                          text: FFAppConstants.currancyAED,
+                                                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                                font: GoogleFonts.montserrat(
+                                                                                                                                  fontWeight: FontWeight.w600,
                                                                                                                                   fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                                  decoration: TextDecoration.lineThrough,
                                                                                                                                 ),
-                                                                                                                          ),
-                                                                                                                          TextSpan(
-                                                                                                                            text: functions.setDecimalValue(getJsonField(
-                                                                                                                              productModelItem,
-                                                                                                                              r'''$.mrp''',
-                                                                                                                            ).toString())!,
-                                                                                                                            style: TextStyle(
-                                                                                                                              color: FFAppConstants.blackColor666666,
-                                                                                                                              fontWeight: FontWeight.bold,
-                                                                                                                              fontSize: 12.0,
-                                                                                                                              decoration: TextDecoration.lineThrough,
-                                                                                                                            ),
-                                                                                                                          )
-                                                                                                                        ],
-                                                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                                              font: GoogleFonts.montserrat(
-                                                                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                color: FFAppConstants.blackColor0A0A0A,
+                                                                                                                                fontSize: 13.0,
+                                                                                                                                letterSpacing: 0.0,
+                                                                                                                                fontWeight: FontWeight.w600,
                                                                                                                                 fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                                                               ),
-                                                                                                                              letterSpacing: 0.0,
-                                                                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                                                            ),
-                                                                                                                      ),
-                                                                                                                    );
-                                                                                                                  } else {
-                                                                                                                    return Text(
-                                                                                                                      '',
+                                                                                                                        ),
+                                                                                                                        TextSpan(
+                                                                                                                          text: functions.setDecimalValue(getJsonField(
+                                                                                                                            productModelItem,
+                                                                                                                            r'''$.price''',
+                                                                                                                          ).toString())!,
+                                                                                                                          style: GoogleFonts.montserrat(
+                                                                                                                            color: FFAppConstants.blackColor0A0A0A,
+                                                                                                                            fontWeight: FontWeight.w600,
+                                                                                                                            fontSize: 13.0,
+                                                                                                                          ),
+                                                                                                                        )
+                                                                                                                      ],
                                                                                                                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                                            font: GoogleFonts.readexPro(
+                                                                                                                            font: GoogleFonts.montserrat(
                                                                                                                               fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                                                               fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                                                             ),
@@ -2078,12 +2441,85 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                             fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                                                             fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                                                           ),
-                                                                                                                    );
-                                                                                                                  }
-                                                                                                                },
+                                                                                                                    ),
+                                                                                                                    textAlign: TextAlign.end,
+                                                                                                                  ),
+                                                                                                                ),
                                                                                                               ),
-                                                                                                            ),
-                                                                                                          ],
+                                                                                                              Padding(
+                                                                                                                padding: EdgeInsetsDirectional.fromSTEB(3.0, 0.0, 0.0, 0.0),
+                                                                                                                child: Builder(
+                                                                                                                  builder: (context) {
+                                                                                                                    if (functions.setDecimalValue(getJsonField(
+                                                                                                                          productModelItem,
+                                                                                                                          r'''$.price''',
+                                                                                                                        ).toString()) !=
+                                                                                                                        functions.setDecimalValue(getJsonField(
+                                                                                                                          productModelItem,
+                                                                                                                          r'''$.mrp''',
+                                                                                                                        ).toString())) {
+                                                                                                                      return RichText(
+                                                                                                                        textScaler: MediaQuery.of(context).textScaler,
+                                                                                                                        text: TextSpan(
+                                                                                                                          children: [
+                                                                                                                            TextSpan(
+                                                                                                                              text: FFAppConstants.currancyAED,
+                                                                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                                    font: GoogleFonts.montserrat(
+                                                                                                                                      fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                                    ),
+                                                                                                                                    color: FFAppConstants.lightBlack7a7a7a,
+                                                                                                                                    fontSize: 10.0,
+                                                                                                                                    letterSpacing: 0.0,
+                                                                                                                                    fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                                    decoration: TextDecoration.lineThrough,
+                                                                                                                                  ),
+                                                                                                                            ),
+                                                                                                                            TextSpan(
+                                                                                                                              text: functions.setDecimalValue(getJsonField(
+                                                                                                                                productModelItem,
+                                                                                                                                r'''$.mrp''',
+                                                                                                                              ).toString())!,
+                                                                                                                              style: TextStyle(
+                                                                                                                                color: FFAppConstants.blackColor666666,
+                                                                                                                                fontWeight: FontWeight.bold,
+                                                                                                                                fontSize: 12.0,
+                                                                                                                                decoration: TextDecoration.lineThrough,
+                                                                                                                              ),
+                                                                                                                            )
+                                                                                                                          ],
+                                                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                                font: GoogleFonts.montserrat(
+                                                                                                                                  fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                                ),
+                                                                                                                                letterSpacing: 0.0,
+                                                                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                              ),
+                                                                                                                        ),
+                                                                                                                      );
+                                                                                                                    } else {
+                                                                                                                      return Text(
+                                                                                                                        '',
+                                                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                                              font: GoogleFonts.readexPro(
+                                                                                                                                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                              ),
+                                                                                                                              letterSpacing: 0.0,
+                                                                                                                              fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                                            ),
+                                                                                                                      );
+                                                                                                                    }
+                                                                                                                  },
+                                                                                                                ),
+                                                                                                              ),
+                                                                                                            ],
+                                                                                                          ),
                                                                                                         ),
                                                                                                         Padding(
                                                                                                           padding: EdgeInsetsDirectional.fromSTEB(0.0, 2.0, 0.0, 0.0),
@@ -4959,7 +5395,9 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                           getJsonField(
                                                                                             dailyCartScreenShowspcatcartResponse.jsonBody,
                                                                                             r'''$.data.offer_product.cart_unlock_offers''',
-                                                                                          )),
+                                                                                          ),
+                                                                                          false,
+                                                                                          0.0),
                                                                                       width: 320.0,
                                                                                       lineHeight: 8.0,
                                                                                       animation: true,
@@ -18534,6 +18972,18 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                               );
 
                                                                                                               if ((_model.apiResults5yy66?.succeeded ?? true)) {
+                                                                                                                logFirebaseEvent('ApplePayContainer_update_app_state');
+                                                                                                                FFAppState().selectedDeliveryDate = '';
+                                                                                                                FFAppState().selectedDeliveryTimeSlot = '';
+                                                                                                                FFAppState().socityName = '';
+                                                                                                                FFAppState().isDeliveryPartnerTipSelected = '0';
+                                                                                                                safeSetState(() {});
+                                                                                                                logFirebaseEvent('ApplePayContainer_update_page_state');
+                                                                                                                _model.isLoadingIndicator = false;
+                                                                                                                safeSetState(() {});
+                                                                                                                logFirebaseEvent('ApplePayContainer_update_page_state');
+                                                                                                                _model.isPaymentDone = true;
+                                                                                                                safeSetState(() {});
                                                                                                                 logFirebaseEvent('ApplePayContainer_navigate_to');
 
                                                                                                                 context.pushNamed(
@@ -19653,21 +20103,25 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                       ).toString(),
                                                                                                                       ParamType.String,
                                                                                                                     ),
+                                                                                                                    'isLuckyDrawEnable': serializeParam(
+                                                                                                                      (getJsonField(
+                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                              ) !=
+                                                                                                                              null) &&
+                                                                                                                          (functions.getDoubleValue(getJsonField(
+                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                                r'''$.data.total_price''',
+                                                                                                                              ).toString()) >=
+                                                                                                                              functions.getDoubleValue(getJsonField(
+                                                                                                                                dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                                r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                              ).toString())),
+                                                                                                                      ParamType.bool,
+                                                                                                                    ),
                                                                                                                   }.withoutNulls,
                                                                                                                 );
 
-                                                                                                                logFirebaseEvent('ApplePayContainer_update_app_state');
-                                                                                                                FFAppState().selectedDeliveryDate = '';
-                                                                                                                FFAppState().selectedDeliveryTimeSlot = '';
-                                                                                                                FFAppState().socityName = '';
-                                                                                                                FFAppState().isDeliveryPartnerTipSelected = '0';
-                                                                                                                safeSetState(() {});
-                                                                                                                logFirebaseEvent('ApplePayContainer_update_page_state');
-                                                                                                                _model.isLoadingIndicator = false;
-                                                                                                                safeSetState(() {});
-                                                                                                                logFirebaseEvent('ApplePayContainer_update_page_state');
-                                                                                                                _model.isPaymentDone = true;
-                                                                                                                safeSetState(() {});
                                                                                                                 logFirebaseEvent('ApplePayContainer_custom_action');
                                                                                                                 await actions.facebookEventClass(
                                                                                                                   (List<String> var1) {
@@ -23407,6 +23861,18 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             _model.isPaymentDone = false;
                                                                                                             safeSetState(() {});
                                                                                                             if ((_model.apiResults5yy6Copy?.succeeded ?? true)) {
+                                                                                                              logFirebaseEvent('ApplePayContainer_update_app_state');
+                                                                                                              FFAppState().selectedDeliveryDate = '';
+                                                                                                              FFAppState().selectedDeliveryTimeSlot = '';
+                                                                                                              FFAppState().socityName = '';
+                                                                                                              FFAppState().isDeliveryPartnerTipSelected = '0';
+                                                                                                              safeSetState(() {});
+                                                                                                              logFirebaseEvent('ApplePayContainer_update_page_state');
+                                                                                                              _model.isLoadingIndicator = false;
+                                                                                                              safeSetState(() {});
+                                                                                                              logFirebaseEvent('ApplePayContainer_update_page_state');
+                                                                                                              _model.isPaymentDone = true;
+                                                                                                              safeSetState(() {});
                                                                                                               logFirebaseEvent('ApplePayContainer_navigate_to');
 
                                                                                                               context.pushNamed(
@@ -24526,21 +24992,25 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
                                                                                                                   ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    (getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                            ) !=
+                                                                                                                            null) &&
+                                                                                                                        (functions.getDoubleValue(getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.total_price''',
+                                                                                                                            ).toString()) >=
+                                                                                                                            functions.getDoubleValue(getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                            ).toString())),
+                                                                                                                    ParamType.bool,
+                                                                                                                  ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
 
-                                                                                                              logFirebaseEvent('ApplePayContainer_update_app_state');
-                                                                                                              FFAppState().selectedDeliveryDate = '';
-                                                                                                              FFAppState().selectedDeliveryTimeSlot = '';
-                                                                                                              FFAppState().socityName = '';
-                                                                                                              FFAppState().isDeliveryPartnerTipSelected = '0';
-                                                                                                              safeSetState(() {});
-                                                                                                              logFirebaseEvent('ApplePayContainer_update_page_state');
-                                                                                                              _model.isLoadingIndicator = false;
-                                                                                                              safeSetState(() {});
-                                                                                                              logFirebaseEvent('ApplePayContainer_update_page_state');
-                                                                                                              _model.isPaymentDone = true;
-                                                                                                              safeSetState(() {});
                                                                                                               logFirebaseEvent('ApplePayContainer_custom_action');
                                                                                                               await actions.facebookEventClass(
                                                                                                                 (List<String> var1) {
@@ -28881,6 +29351,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
                                                                                                                   ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ) !=
+                                                                                                                        null,
+                                                                                                                    ParamType.bool,
+                                                                                                                  ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
 
@@ -32836,6 +33314,18 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             );
 
                                                                                                             if ((_model.apiResultsyy?.succeeded ?? true)) {
+                                                                                                              logFirebaseEvent('Container_update_page_state');
+                                                                                                              _model.isLoadingIndicator = false;
+                                                                                                              safeSetState(() {});
+                                                                                                              logFirebaseEvent('Container_update_app_state');
+                                                                                                              FFAppState().selectedDeliveryDate = '';
+                                                                                                              FFAppState().selectedDeliveryTimeSlot = '';
+                                                                                                              FFAppState().socityName = '';
+                                                                                                              FFAppState().isDeliveryPartnerTipSelected = '0';
+                                                                                                              safeSetState(() {});
+                                                                                                              logFirebaseEvent('Container_update_page_state');
+                                                                                                              _model.isPaymentDone = true;
+                                                                                                              safeSetState(() {});
                                                                                                               logFirebaseEvent('Container_navigate_to');
 
                                                                                                               context.pushNamed(
@@ -33955,21 +34445,25 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
                                                                                                                   ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    (getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                            ) !=
+                                                                                                                            null) &&
+                                                                                                                        (functions.getDoubleValue(getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.total_price''',
+                                                                                                                            ).toString()) >=
+                                                                                                                            functions.getDoubleValue(getJsonField(
+                                                                                                                              dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                              r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                            ).toString())),
+                                                                                                                    ParamType.bool,
+                                                                                                                  ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
 
-                                                                                                              logFirebaseEvent('Container_update_page_state');
-                                                                                                              _model.isLoadingIndicator = false;
-                                                                                                              safeSetState(() {});
-                                                                                                              logFirebaseEvent('Container_update_app_state');
-                                                                                                              FFAppState().selectedDeliveryDate = '';
-                                                                                                              FFAppState().selectedDeliveryTimeSlot = '';
-                                                                                                              FFAppState().socityName = '';
-                                                                                                              FFAppState().isDeliveryPartnerTipSelected = '0';
-                                                                                                              safeSetState(() {});
-                                                                                                              logFirebaseEvent('Container_update_page_state');
-                                                                                                              _model.isPaymentDone = true;
-                                                                                                              safeSetState(() {});
                                                                                                               logFirebaseEvent('Container_custom_action');
                                                                                                               await actions.facebookEventClass(
                                                                                                                 (List<String> var1) {
@@ -37709,6 +38203,18 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                           _model.isPaymentDone = false;
                                                                                                           safeSetState(() {});
                                                                                                           if ((_model.apiResults5yCopy2?.succeeded ?? true)) {
+                                                                                                            logFirebaseEvent('Container_update_page_state');
+                                                                                                            _model.isLoadingIndicator = false;
+                                                                                                            safeSetState(() {});
+                                                                                                            logFirebaseEvent('Container_update_app_state');
+                                                                                                            FFAppState().selectedDeliveryDate = '';
+                                                                                                            FFAppState().selectedDeliveryTimeSlot = '';
+                                                                                                            FFAppState().socityName = '';
+                                                                                                            FFAppState().isDeliveryPartnerTipSelected = '0';
+                                                                                                            safeSetState(() {});
+                                                                                                            logFirebaseEvent('Container_update_page_state');
+                                                                                                            _model.isPaymentDone = true;
+                                                                                                            safeSetState(() {});
                                                                                                             logFirebaseEvent('Container_navigate_to');
 
                                                                                                             context.pushNamed(
@@ -38828,21 +39334,25 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                   ).toString(),
                                                                                                                   ParamType.String,
                                                                                                                 ),
+                                                                                                                'isLuckyDrawEnable': serializeParam(
+                                                                                                                  (getJsonField(
+                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                            r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                          ) !=
+                                                                                                                          null) &&
+                                                                                                                      (functions.getDoubleValue(getJsonField(
+                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                            r'''$.data.total_price''',
+                                                                                                                          ).toString()) >=
+                                                                                                                          functions.getDoubleValue(getJsonField(
+                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                            r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                          ).toString())),
+                                                                                                                  ParamType.bool,
+                                                                                                                ),
                                                                                                               }.withoutNulls,
                                                                                                             );
 
-                                                                                                            logFirebaseEvent('Container_update_page_state');
-                                                                                                            _model.isLoadingIndicator = false;
-                                                                                                            safeSetState(() {});
-                                                                                                            logFirebaseEvent('Container_update_app_state');
-                                                                                                            FFAppState().selectedDeliveryDate = '';
-                                                                                                            FFAppState().selectedDeliveryTimeSlot = '';
-                                                                                                            FFAppState().socityName = '';
-                                                                                                            FFAppState().isDeliveryPartnerTipSelected = '0';
-                                                                                                            safeSetState(() {});
-                                                                                                            logFirebaseEvent('Container_update_page_state');
-                                                                                                            _model.isPaymentDone = true;
-                                                                                                            safeSetState(() {});
                                                                                                             logFirebaseEvent('Container_custom_action');
                                                                                                             await actions.facebookEventClass(
                                                                                                               (List<String> var1) {
@@ -44604,6 +45114,22 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                               ).toString(),
                                                                                                               ParamType.String,
                                                                                                             ),
+                                                                                                            'isLuckyDrawEnable': serializeParam(
+                                                                                                              (getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                      ) !=
+                                                                                                                      null) &&
+                                                                                                                  (functions.getDoubleValue(getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.total_price''',
+                                                                                                                      ).toString()) >=
+                                                                                                                      functions.getDoubleValue(getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                      ).toString())),
+                                                                                                              ParamType.bool,
+                                                                                                            ),
                                                                                                           }.withoutNulls,
                                                                                                         );
 
@@ -49454,6 +49980,22 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                   r'''$.data.group_id''',
                                                                                                                 ).toString(),
                                                                                                                 ParamType.String,
+                                                                                                              ),
+                                                                                                              'isLuckyDrawEnable': serializeParam(
+                                                                                                                (getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ) !=
+                                                                                                                        null) &&
+                                                                                                                    (functions.getDoubleValue(getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.total_price''',
+                                                                                                                        ).toString()) >=
+                                                                                                                        functions.getDoubleValue(getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ).toString())),
+                                                                                                                ParamType.bool,
                                                                                                               ),
                                                                                                             }.withoutNulls,
                                                                                                           );
@@ -54353,6 +54895,12 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                     );
 
                                                                                                     if ((_model.apiResult77?.succeeded ?? true)) {
+                                                                                                      logFirebaseEvent('Container_wait__delay');
+                                                                                                      await Future.delayed(
+                                                                                                        Duration(
+                                                                                                          milliseconds: 500,
+                                                                                                        ),
+                                                                                                      );
                                                                                                       logFirebaseEvent('Container_navigate_to');
 
                                                                                                       context.pushNamed(
@@ -54365,15 +54913,25 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             ).toString(),
                                                                                                             ParamType.String,
                                                                                                           ),
+                                                                                                          'isLuckyDrawEnable': serializeParam(
+                                                                                                            (getJsonField(
+                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                      r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                    ) !=
+                                                                                                                    null) &&
+                                                                                                                (functions.getDoubleValue(getJsonField(
+                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                      r'''$.data.total_price''',
+                                                                                                                    ).toString()) >=
+                                                                                                                    functions.getDoubleValue(getJsonField(
+                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                      r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                    ).toString())),
+                                                                                                            ParamType.bool,
+                                                                                                          ),
                                                                                                         }.withoutNulls,
                                                                                                       );
 
-                                                                                                      logFirebaseEvent('Container_wait__delay');
-                                                                                                      await Future.delayed(
-                                                                                                        Duration(
-                                                                                                          milliseconds: 500,
-                                                                                                        ),
-                                                                                                      );
                                                                                                       logFirebaseEvent('Container_update_app_state');
                                                                                                       FFAppState().screenName = 'daily';
                                                                                                       FFAppState().deliveryPartnerInstructionAvoid = '';
@@ -59210,21 +59768,6 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                       );
 
                                                                                                       if ((_model.apiResult22?.succeeded ?? true)) {
-                                                                                                        logFirebaseEvent('Container_navigate_to');
-
-                                                                                                        context.pushNamed(
-                                                                                                          OrderSuccessFailScreenWidget.routeName,
-                                                                                                          queryParameters: {
-                                                                                                            'groupID': serializeParam(
-                                                                                                              getJsonField(
-                                                                                                                (_model.apiResult22?.jsonBody ?? ''),
-                                                                                                                r'''$.data.group_id''',
-                                                                                                              ).toString(),
-                                                                                                              ParamType.String,
-                                                                                                            ),
-                                                                                                          }.withoutNulls,
-                                                                                                        );
-
                                                                                                         logFirebaseEvent('Container_wait__delay');
                                                                                                         await Future.delayed(
                                                                                                           Duration(
@@ -59249,6 +59792,37 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                         FFAppState().socityName = '';
                                                                                                         FFAppState().isDeliveryPartnerTipSelected = '0';
                                                                                                         FFAppState().update(() {});
+                                                                                                        logFirebaseEvent('Container_navigate_to');
+
+                                                                                                        context.pushNamed(
+                                                                                                          OrderSuccessFailScreenWidget.routeName,
+                                                                                                          queryParameters: {
+                                                                                                            'groupID': serializeParam(
+                                                                                                              getJsonField(
+                                                                                                                (_model.apiResult22?.jsonBody ?? ''),
+                                                                                                                r'''$.data.group_id''',
+                                                                                                              ).toString(),
+                                                                                                              ParamType.String,
+                                                                                                            ),
+                                                                                                            'isLuckyDrawEnable': serializeParam(
+                                                                                                              (getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                      ) !=
+                                                                                                                      null) &&
+                                                                                                                  (functions.getDoubleValue(getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.total_price''',
+                                                                                                                      ).toString()) >=
+                                                                                                                      functions.getDoubleValue(getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                      ).toString())),
+                                                                                                              ParamType.bool,
+                                                                                                            ),
+                                                                                                          }.withoutNulls,
+                                                                                                        );
+
                                                                                                         logFirebaseEvent('Container_update_page_state');
                                                                                                         _model.selectedPaymentMethod = 'Pay Now';
                                                                                                         _model.isWalletCheckBoxSelected = 'remove';

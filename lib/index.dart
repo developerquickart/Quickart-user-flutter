@@ -114,3 +114,5 @@ export '/product_detailsand_categories/search_product/searchby_popup_banner/sear
 export '/web_view_app/web_view_app_widget.dart' show WebViewAppWidget;
 export '/product_detailsand_categories/subscription_offer_screen/subscription_offer_screen_widget.dart'
     show SubscriptionOfferScreenWidget;
+export '/profile_section/lucky_draw_entry_screen/lucky_draw_entry_screen_widget.dart'
+    show LuckyDrawEntryScreenWidget;
